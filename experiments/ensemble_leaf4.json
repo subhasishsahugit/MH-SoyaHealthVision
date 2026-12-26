@@ -1,0 +1,15 @@
+{
+  "accuracy": 0.8736616702355461,
+  "macro_f1": 0.8920217209690894,
+  "correct": 408,
+  "n": 467,
+  "ci_lo": 0.841541755888651,
+  "ci_hi": 0.9014989293361885,
+  "p_vs_published": 0.4607782707643589,
+  "classes": [
+    "healthy",
+    "mosaic_virus",
+    "pest_attack",
+    "rust"
+  ]
+}

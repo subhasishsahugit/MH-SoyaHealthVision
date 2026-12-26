@@ -1,0 +1,11 @@
+task,cls,source_dir,images
+leaf,frog_eye_leaf_spot,data/images/leaf/frog_eye_leaf_spot,169
+leaf,healthy,data/images/leaf/healthy,204
+leaf,mosaic_virus,data/images/leaf/mosaic_virus,707
+leaf,pest_attack,data/images/leaf/pest_attack,582
+leaf,rust,data/images/leaf/rust,852
+leaf,septoria_brown_spot,data/images/leaf/septoria_brown_spot,268
+uav,healthy,data/images/uav/healthy,280
+uav,mosaic_virus,data/images/uav/mosaic_virus,772
+uav,pest_attack,data/images/uav/pest_attack,790
+uav,rust,data/images/uav/rust,1000

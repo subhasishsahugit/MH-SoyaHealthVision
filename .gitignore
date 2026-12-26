@@ -1,0 +1,87 @@
+# =============================================================================
+# MH-SoyaHealthVision (MHsoy2) — Root .gitignore
+# =============================================================================
+
+# --- Secrets & local configuration ---
+local.properties
+.env
+.env.*
+*.jks
+*.keystore
+opencode.jsonc
+
+# --- Raw, cached, and external image datasets (hosted via DOIs) ---
+data/images/
+data/cache/
+revision_v2/external_data/
+revision_v2/wave3b_runs/cache_*/
+
+# --- Large trained weights, ONNX binaries & APKs (>100 MiB / regenerable) ---
+*.pt
+*.pth
+*.onnx
+*.onnx.data
+*.apk
+*.aab
+experiments/long_runs/
+
+# --- Android / Gradle build outputs ---
+android_app/.gradle/
+android_app/.kotlin/
+android_app/build/
+android_app/app/build/
+android_app/.idea/
+android_app/*.iml
+android_app/captures/
+android_app/.externalNativeBuild/
+android_app/.cxx/
+
+# --- Python, Jupyter & IDE caches ---
+__pycache__/
+*.py[cod]
+*.pyo
+.ipynb_checkpoints/
+.venv/
+venv/
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# --- LaTeX / Tectonic toolchain & build artifacts ---
+paper/tools/
+paper/*.aux
+paper/*.bbl
+paper/*.blg
+paper/*.log
+paper/*.out
+paper/*.toc
+paper/*.fls
+paper/*.fdb_latexmk
+
+# --- Internal audit/QA reports, scratch dumps & backup drafts ---
+_old_manuscript_backups/
+*_AUDIT*.txt
+CRITIQUE_RESOLUTION_AUDIT.txt
+FINAL_POLISH_QA.txt
+FINAL_QA_AUDIT_REPORT.txt
+PROJECT_AUDIT_REPORT.txt
+SUBMISSION_PACKAGE_AUDIT.txt
+WAVE*.txt
+cli_audit_summary.txt
+code_inspection_dump.txt
+*.bak.*
+*.backup.*
+*.pre-dedup.*
+*.pre_*.tex
+*.pre_trim.*
+*.before-revision.*
+mh-soyahealthvis.run1.ipynb
+experiments/nb_dump.py
+MHsoy2_Master_Audit_All_In_One.pdf
+MHsoy2_Notebooks_Audit.pdf
+paper/page_6.png
+paper/page_6_verified.png
+paper/main.before-revision.pdf
+slide_previews/
+slide_previews_v2/

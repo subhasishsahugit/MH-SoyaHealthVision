@@ -1,0 +1,56 @@
+{
+  "n": 567,
+  "classes": [
+    "healthy",
+    "mosaic_virus",
+    "pest_attack",
+    "rust"
+  ],
+  "rows": [
+    {
+      "name": "convnext_tiny",
+      "accuracy": 0.9876543209876543,
+      "macro_f1": 0.9899721295606582
+    },
+    {
+      "name": "swin_t",
+      "accuracy": 0.9929453262786596,
+      "macro_f1": 0.9942720852881541
+    },
+    {
+      "name": "mobilevitv2_100",
+      "accuracy": 0.9947089947089947,
+      "macro_f1": 0.9957113200946218
+    },
+    {
+      "name": "conv+swin",
+      "accuracy": 0.9911816578483245,
+      "macro_f1": 0.9928366383774354,
+      "errors": 5
+    },
+    {
+      "name": "conv+mobi",
+      "accuracy": 0.9911816578483245,
+      "macro_f1": 0.9928366383774354,
+      "errors": 5
+    },
+    {
+      "name": "swin+mobi",
+      "accuracy": 0.9929453262786596,
+      "macro_f1": 0.9942720852881541,
+      "errors": 4
+    },
+    {
+      "name": "conv+swin+mobi",
+      "accuracy": 0.9929453262786596,
+      "macro_f1": 0.9942720852881541,
+      "errors": 4
+    }
+  ],
+  "ensemble_ci": [
+    0.9858906525573192,
+    0.9982363315696648
+  ],
+  "published": 99.3,
+  "p_vs_published": 0.6349151793182568
+}
