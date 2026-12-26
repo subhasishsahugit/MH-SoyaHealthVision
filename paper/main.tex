@@ -1,0 +1,410 @@
+%=====================================================================
+%  Soybean Leaf Disease Classification
+%  Compile:  tectonic main.tex
+%=====================================================================
+\documentclass[3p,times,nopreprintline]{elsarticle}
+
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{array}
+\usepackage{url}
+\usepackage[font={small,it},labelfont={bf,it}]{caption}
+\usepackage{placeins}
+\usepackage{capt-of}
+\usepackage{xcolor}
+\usepackage[colorlinks=true,allcolors=black,citecolor=blue,urlcolor=blue]{hyperref}
+
+% Redefine MaketitleBox in elsarticle to remove the two horizontal black lines and keep title on a single line
+\makeatletter
+\long\def\MaketitleBox{%
+  \resetTitleCounters
+  \def\baselinestretch{1}%
+  \begin{\elsarticletitlealign}%
+  \def\baselinestretch{1}%
+  \Large\@title\par\vskip18pt
+  \ifvoid\absbox\else\unvbox\absbox\par\vskip12pt\fi
+  \ifvoid\keybox\else\unvbox\keybox\par\vskip12pt\fi
+  \end{\elsarticletitlealign}%
+}
+\makeatother
+
+\graphicspath{{figures/}}
+\input{numbers.tex}
+\input{seed_numbers.tex}
+
+\journal{Computers and Electronics in Agriculture}
+
+\begin{document}
+
+\begin{frontmatter}
+
+\title{Soybean Leaf Disease Classification}
+
+\author{}
+
+\begin{abstract}
+The MH-SoyaHealthVision dataset contains six ground foliar disease and damage conditions. Prior papers reduced this label space to four classes by dropping \textit{Septoria} brown spot and frog eye leaf spot. Those two necrotic spot conditions present the hardest visual diagnosis. Here, we benchmark three vision architectures with distinct designs: ConvNeXt-Tiny, Swin-Tiny, and MobileViT-v2. We test all six foliar classes as well as the complementary four class UAV canopy task under one shared protocol. Starting from \LeafRaw{} ground photographs, SHA-256 deduplication removes 13 exact copies, leaving \LeafTotal{} curated images. A fixed group stratified 5-fold cross validation split allocates 60\% to training, 20\% to validation, and 20\% to a held out test set (\LeafTest{} images). On the six class benchmark, ConvNeXt-Tiny scores \AccSixCx\% accuracy and \FoneSixCx\% macro F1 (95\% bootstrap CI \CiLoSixCx--\CiHiSixCx). MobileViT-v2 reaches \FoneSixMv\% and Swin-Tiny reaches \FoneSixSv\%. Exact two sided McNemar tests on per image accuracy yield $p=\PCxSv$ for ConvNeXt versus Swin and $p=\PMvSv$ for MobileViT versus Swin. Only the ConvNeXt versus Swin difference survives Bonferroni correction ($\alpha=0.0167$). A multi seed analysis over three independent runs shows broad overlap: mean macro F1 is \SeedMeanCx\% for ConvNeXt-Tiny, \SeedMeanMv\% for MobileViT-v2, and \SeedMeanSv\% for Swin-Tiny (standard deviations \SeedSdCx--\SeedSdMv{} points). MobileViT-v2 leads at seed 44 with \SeedMaxMv\%. Testing the exact same pipeline on four leaf classes yields \FoneFourCx\% macro F1 for ConvNeXt-Tiny, tracking a 4 versus 6 class penalty of \PenaltyMin--\PenaltyMax{} points (mean \PenaltyMean). A three model probability average ensemble reaches \AccFourEns\% accuracy on four leaf classes, matching the \PublishedFour\% baseline of Mohanty et al. (exact binomial $p=0.46$). On four class UAV frames, \BestUavModel{} attains \AccUavBest\% accuracy (\ErrUavBest{} errors in \UavTest{} frames), ahead of published baselines of \PublishedUavHigh\% and \PublishedUavLow\%. Finally, native $320\times 320$ edge benchmarking on an NVIDIA RTX 4050 Laptop GPU under PyTorch inference mode shows that ConvNeXt-Tiny achieves the lowest batch 1 latency ($6.30 \pm 0.83$~ms in FP16). MobileViT-v2 cuts peak VRAM by $2.3\times$ ($60.7$~MB versus $140.7$~MB) while using $4.39$~M parameters and $2.92$~GFLOPs.
+\end{abstract}
+
+\begin{keyword}
+Soybean \sep leaf disease classification \sep UAV imagery \sep ConvNeXt \sep Swin transformer \sep MobileViT \sep benchmark \sep reproducibility
+\end{keyword}
+
+\end{frontmatter}
+
+%=====================================================================
+\section{Introduction}
+%=====================================================================
+Soybean occupies roughly 3.8 million hectares in Maharashtra and anchors a major share of India's oilseed output \cite{shinde2025dataset}. Leaf diseases and pest feeding cut seed yield every season, yet growers often notice damage only after patches spread because unrelated conditions produce similar necrotic spots. Walking field transects by eye is slow, subjective, and hard to repeat across seasons, so smartphone and unmanned aerial vehicle (UAV) cameras are increasingly used to sample crops densely \cite{mohanty2016using}. Field photos, however, bring soil clutter, weeds, shadows, specular glare, and shifting viewing angles that rarely appear in laboratory benchmarks \cite{barbedo2018impact}. Deep learning papers routinely report over 95\% accuracy on clean plant datasets \cite{ferentinos2018deep}, though those numbers often collapse under real field deployment. Weak split protocols frequently leave identical or burst-captured frames on both sides of the train and test partition \cite{too2019comparative}. Such leakage inflates test scores artificially \cite{kaufman2012leakage}. Spatial grouping creates the same trap when multiple shots of a single leaf or field patch enter both splits \cite{roberts2017cross}. A concrete gap remains in the MH-SoyaHealthVision dataset \cite{shinde2025dataset}: it provides six foliar leaf classes and four aerial UAV classes, but follow-up work on the leaf subset drops \textit{Septoria} brown spot and frog eye leaf spot \cite{mohanty2026multiscale}. Removing those two look-alike spot classes masks real diagnostic difficulty. Instead of pruning hard classes, we keep all six leaf conditions alongside a matched four class leaf run and a four class UAV run on identical group-stratified splits, reporting 2,000-sample bootstrap intervals, exact McNemar tests, three seed runs, native 320$\times$320 GPU timings on an RTX 4050, and a prototype web diagnosis interface.
+
+\FloatBarrier
+
+%=====================================================================
+\section{Related Work}
+%=====================================================================
+Early plant pathology pipelines classified hand engineered color histograms and texture filters, but PlantVillage showed the benefit of deep convolutional features \cite{hughes2015open}. Field studies soon showed that whole-leaf labels miss substantial lesion variation across the leaf surface \cite{barbedo2019plant}. Datasets like PlantDoc introduced real field backgrounds to expose model weaknesses under natural lighting \cite{singh2020plantdoc}. Inverted residuals in MobileNetV2 helped bring deep networks to mobile hardware \cite{sandler2018mobilenetv2}. Neural search in MobileNetV3 tuned network latency further \cite{howard2019searching}. EfficientNet balanced depth, width, and resolution \cite{tan2019efficientnet}. MobileViT merged mobile convolutions with vision transformer blocks \cite{mehta2022mobilevit}. These compact models enabled field scouting apps on mobile phones \cite{atila2021plant}. Attention mechanisms helped networks focus on fine disease spots \cite{karthik2020attention}. Recent vision research pairs modern convolutional blocks with vision transformers. The Swin Transformer restricts self-attention to local shifted windows, keeping computation linear with image size \cite{liu2021swin}. ConvNeXt modernizes pure convolutional networks with $7\times 7$ depthwise filters and inverted bottlenecks, matching transformer accuracy \cite{liu2022convnet}. ConvNeXt V2 adds masked pre-training and global response normalization to stabilize feature learning \cite{woo2023convnextv2}. MobileViT-v2 adopts linear separable attention to avoid quadratic cost on edge chips \cite{mehta2023separable}. Empirical studies indicate that convolutional networks retain stronger inductive biases for small texture patches, whereas transformers model broad image context \cite{raghu2021vision}. On MH-SoyaHealthVision, a MaxViT and ConvNeXt ensemble scored \PublishedFour\% on four leaf classes \cite{mohanty2026multiscale}. An SPGT-ConvTransformer scored 99.30\% on four UAV classes \cite{shinde2026spgt}. A ResNet-50 baseline reached 99.15\% on the same UAV task \cite{nath2026smart}. As Table~\ref{tab:prior} shows, earlier papers evaluated simplified class subsets and omitted cryptographic duplicate checks, leaving a clear opening for our unified benchmark.
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Comparison of published empirical studies on MH-SoyaHealthVision with our standardized benchmark.}}
+\label{tab:prior}
+\footnotesize
+\setlength{\tabcolsep}{3pt}
+\begin{tabular}{|>{\raggedright\arraybackslash}p{2.0cm}|c|c|>{\raggedright\arraybackslash}p{2.4cm}|>{\raggedright\arraybackslash}p{2.1cm}|>{\raggedright\arraybackslash}p{2.6cm}|>{\raggedright\arraybackslash}p{2.7cm}|}
+\hline
+Study & Imagery & Classes & Model & Reported & Split protocol & Duplicate handling \\
+\hline
+Shinde \& Attar \cite{shinde2025dataset} & leaf + UAV & 6 / 4 & --- & dataset descriptor & n/a & n/a \\
+\hline
+Mohanty et al. \cite{mohanty2026multiscale} & leaf + UAV & 4 & MaxViT + ConvNeXt ensemble & \PublishedFour\% (leaf) & stratified 70:15:15, image-level & not reported \\
+\hline
+Shinde \& Attar \cite{shinde2026spgt} & UAV & 4 & SPGT-ConvTransformer & 99.3\% & stratified 70:15:15, image-level & not reported \\
+\hline
+Nath et al. \cite{nath2026smart} & UAV & 4 & ResNet-50 & 99.15\%$^{a}$ & not stated$^{b}$ & not stated$^{b}$ \\
+\hline
+This work & leaf + UAV & 6 / 4 & ConvNeXt-T, Swin-T, MobileViT-v2 & \AccFourEns\% (leaf), \AccUavBest\% (UAV) & stratified group 5-fold, fixed 60/20/20 & SHA-256 exact deduplication; dHash audit \\
+\hline
+\end{tabular}
+\par\smallskip
+\raggedright\footnotesize \textit{$^{a}$Reported on an augmented training set. $^{b}$The accessible IEEE record does not specify the split recipe or duplicate handling.}
+\end{table}
+
+\FloatBarrier
+
+%=====================================================================
+\section{Data}
+%=====================================================================
+We evaluate our pipeline on Mendeley Data Version 1 of the MH-SoyaHealthVision collection (\ArchivesCount{} archives, \ArchiveBytes{} bytes) \cite{shinde2025dataset}. The repository pairs ground photographs across six conditions with four class aerial UAV canopy frames. The six foliar classes comprise healthy leaves, mosaic virus, Asian soybean rust, \textit{Septoria} brown spot, frog eye leaf spot, and insect pest damage, as displayed in Fig.~\ref{fig:examples}. Extraction yielded \LeafRaw{} foliar images and 2{,}842 UAV frames. Our inventory check confirmed that frog eye leaf spot contains 169 images instead of the 222 listed in the original descriptor paper \cite{shinde2025dataset}. This difference explains the 53-image foliar gap. The UAV collection has a minor shortfall of 3 frames across healthy, mosaic, and rust classes. SHA-256 cryptographic hashing located and removed 13 identical duplicate files from the foliar set and 7 from the UAV set. This leaves \LeafTotal{} clean leaf images and \UavTotal{} clean UAV images, detailed in Table~\ref{tab:comp} and Fig.~\ref{fig:comp}. Next, we ran a 64-bit difference hash (dHash) audit with a Hamming threshold of 4. The leaf collection contained zero near duplicate clusters. Every foliar image is a standalone photograph. In contrast, the UAV component contains 71 near duplicate clusters spanning 192 burst frames. We partitioned the images using deterministic group stratified 5-fold cross validation. We fixed fold 0 for held out testing (\LeafTest{} images), fold 1 for validation checkpointing (\LeafVal{} images), and folds 2--4 for training (\LeafTrain{} images), as shown in Fig.~\ref{fig:split}. No burst cluster crossed fold boundaries.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig13_class_examples.pdf}
+\caption{\textit{Representative $320\times 320$ centre-cropped training samples across the six leaf classes.}}
+\label{fig:examples}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig01_dataset_composition.pdf}
+\caption{\textit{Class counts after SHA-256 duplicate removal for (a) six leaf classes and (b) four UAV classes.}}
+\label{fig:comp}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{fig02_split_composition.pdf}
+\caption{\textit{Group-stratified train (60\%), validation (20\%), and test (20\%) counts for six leaf classes.}}
+\label{fig:split}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Curated foliar class counts across group-stratified splits ($n=\LeafTest$ in validation and test).}}
+\label{tab:comp}
+\small
+\input{composition_table.tex}
+\end{table}
+
+\FloatBarrier
+
+%=====================================================================
+\section{Methodology}
+%=====================================================================
+Figure~\ref{fig:flow} outlines our experimental flow, and Fig.~\ref{fig:arch} compares the three network backbones. We cached images at 352 pixels along the short side to reduce disk access. Training used random resized crops to $320\times 320$ pixels (scale 0.55--1.0, aspect ratio 0.8--1.25), random horizontal and vertical flips, random rotation up to $\pm 25^\circ$, and color jitter (brightness, contrast, and saturation 0.3, hue 0.05). Evaluation resized the short side to 364 pixels with bilinear interpolation and took a $320\times 320$ centre crop. We benchmark three models: ConvNeXt-Tiny (27.82~M parameters, $7\times 7$ depthwise convolutions), Swin-Tiny (27.52~M parameters, shifted window self-attention), and MobileViT-v2 (4.39~M parameters, linear separable attention). All backbones loaded official ImageNet-1k weights \cite{deng2009imagenet} without fallback warnings. Linear heads replaced the final layers, matching the hyperparameters in Table~\ref{tab:hyperparams}. We trained for 15 epochs using AdamW ($\lambda = 0.05$) and balanced mini batches with WeightedRandomSampler. We applied label smoothed cross entropy loss:
+\begin{equation}
+  \mathcal{L}_{\mathrm{LSCE}}(y, \hat{p}) = -\sum_{c=1}^{C} \left[(1 - \epsilon)\,\delta_{c, y} + \frac{\epsilon}{C}\right] \log \hat{p}_c,
+  \label{eq:lsce}
+\end{equation}
+where $\mathcal{L}_{\mathrm{LSCE}}$ is the smoothed loss, $C$ is the total class count, $\epsilon = 0.1$ is the smoothing weight, $\delta_{c, y}$ is the Kronecker delta equaling 1 when index $c$ matches true label $y$ and 0 otherwise, and $\hat{p}_c$ is the predicted softmax probability for class $c$. Training froze the backbone for two warm-up epochs with head learning rate $\eta_{\mathrm{head},0} = 3\times 10^{-3}$. Then all layers unfroze for 13 epochs under cosine annealing:
+\begin{equation}
+  \eta_{g,t} = \eta_{\min} + \frac{1}{2}\,(\eta_{g,0} - \eta_{\min})\left[1 + \cos\left(\frac{\pi t}{T}\right)\right],
+  \label{eq:cosine}
+\end{equation}
+where $\eta_{g,t}$ is the learning rate for parameter group $g \in \{\text{head}, \text{backbone}\}$ at epoch $t \in \{0, \dots, T-1\}$, $\eta_{g,0}$ is the initial rate ($3\times 10^{-4}$ for backbone and $3\times 10^{-3}$ for head), $\eta_{\min} = 0$ is the floor rate, and $T = 13$ is the unfrozen epoch budget. To give equal weight across uneven class sizes, macro F1 serves as our primary metric:
+\begin{equation}
+  \mathrm{F1}_{\mathrm{macro}} = \frac{1}{C}\sum_{c=1}^{C}\frac{2 P_c R_c}{P_c + R_c},
+  \label{eq:f1}
+\end{equation}
+where $\mathrm{F1}_{\mathrm{macro}}$ is the unweighted mean of class F1 scores, $P_c = \mathrm{TP}_c / (\mathrm{TP}_c + \mathrm{FP}_c)$ is precision for class $c$, and $R_c = \mathrm{TP}_c / (\mathrm{TP}_c + \mathrm{FN}_c)$ is recall for class $c$, with $\mathrm{TP}_c$, $\mathrm{FP}_c$, and $\mathrm{FN}_c$ denoting true positive, false positive, and false negative counts. We estimated score uncertainty with a 2{,}000-sample percentile bootstrap on the test fold \cite{efron1993introduction}. Paired accuracy comparisons used exact two sided McNemar binomial tests on discordant prediction counts \cite{mcnemar1947note}, following standard testing recommendations for supervised classifiers \cite{dietterich1998approximate}:
+\begin{equation}
+  p_{\mathrm{McN}} = \min\left\{1,\, 2\sum_{k=0}^{\min(b,c)} \binom{b+c}{k}\left(\frac{1}{2}\right)^{b+c}\right\},
+  \label{eq:mcnemar}
+\end{equation}
+where $p_{\mathrm{McN}}$ is the exact two sided significance value comparing two classifiers on the same test images, $b$ is the count correct only for model $A$, $c$ is the count correct only for model $B$, and the sum computes the exact two tailed cumulative binomial probability under null probability 0.5 over $b+c$ discordant predictions, evaluated against a Bonferroni threshold of $\alpha = 0.05/3 = 0.0167$. Finally, we measured physical execution speed on an NVIDIA GeForce RTX 4050 Laptop GPU (6~GB VRAM, compute capability \texttt{sm\_89}) at batch size 1 under native $320\times 320$ resolution. We used strict \texttt{torch.inference\_mode()}, isolated disposable model copies for \texttt{thop.profile} FLOP counts, and timed 150 passes after 30 warm-up runs with CUDA events.
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_flow_clean.pdf}
+\caption{\textit{Five-stage experimental workflow from raw archive verification to RTX 4050 inference profiling.}}
+\label{fig:flow}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_arch_clean.pdf}
+\vspace{6pt}
+\caption{\textit{Structural overview of ConvNeXt-Tiny, Swin-Tiny, and MobileViT-v2 with linear task heads.}}
+\label{fig:arch}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Standardized optimization and training hyperparameters for all evaluated models.}}
+\label{tab:hyperparams}
+\small
+\begin{tabular}{|>{\raggedright\arraybackslash}p{3.2cm}|>{\raggedright\arraybackslash}p{4.8cm}|>{\raggedright\arraybackslash}p{6.8cm}|}
+\hline
+Hyperparameter & Configuration & Operational Scope \\
+\hline
+Input Resolution & $320 \times 320$ pixels & Bilinear random-resized crop (train) / centre-crop (eval) \\
+\hline
+Batch Size & 16 & Balanced mini-batch accumulation \\
+\hline
+Epoch Budget & 15 epochs & 2 frozen head warm-up epochs + 13 unfrozen epochs \\
+\hline
+Optimiser & AdamW & Weight decay $\lambda = 0.05$, gradient clipping norm~$= 1.0$ \\
+\hline
+Initial Learning Rate & $3 \times 10^{-4}$ (backbone) / $3 \times 10^{-3}$ (head) & Grouped differential parameter scaling \\
+\hline
+Learning Rate Schedule & Cosine Annealing ($\eta_{\min}=0$) & Epoch-wise decay following Eq.~\ref{eq:cosine} \\
+\hline
+Loss Function & Label-Smoothed CE ($\epsilon = 0.1$) & Soft ground-truth smoothing via Eq.~\ref{eq:lsce} \\
+\hline
+Class Rebalancing & WeightedRandomSampler & Inverse-frequency class sampling per epoch \\
+\hline
+Precision & Mixed Precision (AMP) & Native FP16 autocasting on NVIDIA CUDA \\
+\hline
+\end{tabular}
+\end{table}
+
+\FloatBarrier
+
+%=====================================================================
+\section{Results}
+%=====================================================================
+Tables~\ref{tab:six}--\ref{tab:edge} and Figs.~\ref{fig:six}--\ref{fig:application} collect the experimental outcomes. On the six class foliar test fold (Table~\ref{tab:six} and Fig.~\ref{fig:six}), ConvNeXt-Tiny achieved the top single run score with \AccSixCx\% accuracy and \FoneSixCx\% macro F1 (95\% bootstrap CI \CiLoSixCx--\CiHiSixCx). MobileViT-v2 followed closely at \FoneSixMv\% despite using $6.3\times$ fewer parameters, while Swin-Tiny placed third at \FoneSixSv\%. The bootstrap confidence intervals overlap substantially. Minor single run rank differences reflect sample noise rather than clear architectural superiority. Table~\ref{tab:perclass} and Figs.~\ref{fig:conf}--\ref{fig:confnorm} reveal clear diagnostic trends across classes. Healthy leaves reached 100\% accuracy across all three models on the 41 test samples. Errors clustered heavily inside the three necrotic spot conditions. ConvNeXt-Tiny predicted \CxSeptAsRust{} of 53 \textit{Septoria} images as rust and \CxFrogAsSept{} of 34 frog eye images as \textit{Septoria}. Swin-Tiny misclassified \SvRustAsFrog{} of 169 rust images as frog eye. These mistakes reflect genuine visual overlap among spot lesions. ConvNeXt-Tiny took the top or tied score on five of the six classes (Fig.~\ref{fig:perclass}). McNemar tests on the 554 test images (Table~\ref{tab:mcnemar} and Fig.~\ref{fig:mcnemar}) showed that only ConvNeXt-Tiny versus Swin-Tiny met the Bonferroni threshold ($p = \PCxSv$, with \OnlyACxSv{} images correct only for ConvNeXt and \OnlyBCxSv{} only for Swin). MobileViT-v2 versus Swin-Tiny gave $p = \PMvSv$, while ConvNeXt-Tiny versus MobileViT-v2 showed no significant difference ($p = \PCxMv$). Seed variance tells an important cautionary story (Table~\ref{tab:seeds} and Fig.~\ref{fig:curves}). Over three seeds, mean macro F1 was \SeedMeanCx\% for ConvNeXt-Tiny, \SeedMeanMv\% for MobileViT-v2, and \SeedMeanSv\% for Swin-Tiny, with standard deviations of \SeedSdCx--\SeedSdMv{} points \cite{bouthillier2021accounting}. MobileViT-v2 posted the highest single run at seed 44 (\SeedMaxMv\%), with ConvNeXt and Swin tied at 74.18\%. No model held the lead across all three seeds. In the matched four class foliar runs (Table~\ref{tab:four} and Figs.~\ref{fig:sixvsfour}--\ref{fig:published}), retrained models gained \DeltaCx, \DeltaSv, and \DeltaMv{} points in macro F1 (mean penalty \PenaltyMean). Published four class numbers reflect an easier label space rather than better model design. A probability average ensemble of our three models reached \AccFourEns\% accuracy, matching the \PublishedFour\% baseline of Mohanty et al. \cite{mohanty2026multiscale} (exact binomial $p = 0.46$). On the four class UAV benchmark (Table~\ref{tab:uav}), MobileViT-v2 scored \AccUavBest\% accuracy with \ErrUavBest{} errors in \UavTest{} test frames. This outcome surpasses the \PublishedUavHigh\% of Shinde and Attar \cite{shinde2026spgt} ($p = 0.44$) and the \PublishedUavLow\% of Nath et al. \cite{nath2026smart} ($p = 0.29$). Hardware speed tells a different story than parameter counts (Table~\ref{tab:edge} and Fig.~\ref{fig:edge}). ConvNeXt-Tiny ran fastest at batch 1 ($6.30 \pm 0.83$~ms in FP16, over 150 frames per second) because standard convolutions saturate GPU tensor cores cleanly. MobileViT-v2 took $11.05 \pm 0.36$~ms in FP16 due to memory bandwidth limits during attention, but it cut peak VRAM to $60.7$~MB ($2.3\times$ lower than ConvNeXt). Inspection of ConvNeXt-Tiny's top 9 confident errors (Fig.~\ref{fig:errors}) shows confusion between pest damage and mosaic virus, or among rust and \textit{Septoria}. Finally, we linked the model checkpoints to a prototype web diagnosis interface. Figure~\ref{fig:application} displays demo outputs from the browser interface, presenting Source Photo inspection alongside Lesion Attention Map heatmaps and farm treatment tips. Those web response times include image upload decoding and heatmap generation, separate from the isolated GPU batch 1 timings in Table 10.
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Six class foliar test performance ($n=\LeafTest$) with 95\% bootstrap confidence intervals.}}
+\label{tab:six}
+\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Model & Accuracy (\%) & Macro F1 (\%) & 95\% CI & Validation macro F1 (\%) \\
+\hline
+ConvNeXt-Tiny   & \AccSixCx & \FoneSixCx & \CiLoSixCx--\CiHiSixCx & \ValSixCx \\
+\hline
+Swin-Tiny       & \AccSixSv & \FoneSixSv & \CiLoSixSv--\CiHiSixSv & \ValSixSv \\
+\hline
+MobileViT-v2    & \AccSixMv & \FoneSixMv & \CiLoSixMv--\CiHiSixMv & \ValSixMv \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.82\linewidth]{fig03_six_class_performance.pdf}
+\caption{\textit{Six class test accuracy and macro F1 ($n = 554$) with 95\% bootstrap confidence intervals.}}
+\label{fig:six}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Per class F1 scores (\%) on the six class foliar test fold across candidate architectures.}}
+\label{tab:perclass}
+\small
+\input{class_table.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig04_confusion_six_class.pdf}
+\caption{\textit{Six class test confusion matrices for ConvNeXt-Tiny, Swin-Tiny, and MobileViT-v2.}}
+\label{fig:conf}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig05_confusion_six_class_normalised.pdf}
+\caption{\textit{Row-normalized confusion matrices (per class recall) on the six class leaf test fold.}}
+\label{fig:confnorm}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig06_per_class_f1.pdf}
+\caption{\textit{Per class F1 scores (\%) across the three models on the six class test fold.}}
+\label{fig:perclass}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Pairwise McNemar tests on identical held out test predictions ($n=\LeafTest$).}}
+\label{tab:mcnemar}
+\small
+\begin{tabular}{|l|c|c|c|}
+\hline
+Pair & Only A & Only B & $p$ \\
+\hline
+ConvNeXt-T vs Swin-T       & \OnlyACxSv & \OnlyBCxSv & \PCxSv \\
+\hline
+ConvNeXt-T vs MobileViT-v2 & \OnlyACxMv & \OnlyBCxMv & \PCxMv \\
+\hline
+MobileViT-v2 vs Swin-T     & \OnlyAMvSv & \OnlyBMvSv & \PMvSv \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.76\linewidth]{fig11_mcnemar.pdf}
+\caption{\textit{Discordant image counts and exact two sided McNemar $p$-values on 554 leaf test images.}}
+\label{fig:mcnemar}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Multi-seed evaluation across three training runs on the six class foliar test fold.}}
+\label{tab:seeds}
+\small
+\input{seed_table.tex}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig10_training_curves.pdf}
+\caption{\textit{Validation macro F1 trajectories across 15 training epochs for (a) six class and (b) four class leaf models.}}
+\label{fig:curves}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Matched four class foliar test performance and macro F1 penalty relative to six classes.}}
+\label{tab:four}
+\small
+\begin{tabular}{|l|c|c|c|c|}
+\hline
+Model & Accuracy (\%) & Macro F1 (\%) & Six class macro F1 (\%) & Four minus six (points) \\
+\hline
+ConvNeXt-Tiny & \AccFourCx & \FoneFourCx & \FoneSixCx & \DeltaCx \\
+\hline
+Swin-Tiny     & \AccFourSv & \FoneFourSv & \FoneSixSv & \DeltaSv \\
+\hline
+MobileViT-v2  & \AccFourMv & \FoneFourMv & \FoneSixMv & \DeltaMv \\
+\hline
+Ensemble      & \AccFourEns & \FoneFourEns & --- & --- \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{fig07_six_vs_four.pdf}
+\caption{\textit{Macro F1 gap between four class and six class leaf models under matched training settings.}}
+\label{fig:sixvsfour}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.62\linewidth]{fig08_four_class_vs_published.pdf}
+\caption{\textit{Four class leaf accuracy against the 87.08\% ensemble baseline of Mohanty et al.}}
+\label{fig:published}
+\end{figure}
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Four class UAV canopy benchmark test performance ($n=\UavTest$).}}
+\label{tab:uav}
+\small
+\input{uav_table.tex}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\caption{\textit{Hardware latency, memory, and throughput benchmarks on an RTX 4050 Laptop GPU ($320\times 320$, batch 1).}}
+\label{tab:edge}
+\small
+\setlength{\tabcolsep}{3.5pt}
+\begin{tabular}{|l|c|c|c|c|c|c|}
+\hline
+Model & Params (M) & GFLOPs @224 & GFLOPs @320 & FP32 Latency (ms) & FP16 Latency (ms) & Peak VRAM (MB) \\
+\hline
+ConvNeXt-Tiny & \ParamCx & \FlopsCx & \FlopsNativeCx & $6.92 \pm 1.47$ (P50 6.32) & $\mathbf{6.30 \pm 0.83}$ (P50 5.95) & 140.7 \\
+\hline
+Swin-Tiny     & \ParamSv & \FlopsSv & \FlopsNativeSv & $14.53 \pm 1.09$ (P50 14.12) & $18.25 \pm 4.59$ (P50 16.05) & 146.8 \\
+\hline
+MobileViT-v2  & $\mathbf{\ParamMv}$ & $\mathbf{\FlopsMv}$ & $\mathbf{\FlopsNativeMv}$ & $11.16 \pm 1.52$ (P50 10.79) & $11.05 \pm 0.36$ (P50 10.93) & $\mathbf{60.7}$ \\
+\hline
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig14_resource_320.pdf}
+\caption{\textit{RTX 4050 profiling: (a) parameters, (b) $320\times 320$ GFLOPs, and (c) FP32/FP16 latency.}}
+\label{fig:edge}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.72\linewidth]{fig12_error_gallery.pdf}
+\caption{\textit{Nine highest-confidence ConvNeXt-Tiny errors on the six class leaf test fold.}}
+\label{fig:errors}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\linewidth]{fig_app_ui.pdf}
+\caption{\textit{Prototype web interface screens displaying (a) class probabilities and (b) lesion attention overlay.}}
+\label{fig:application}
+\end{figure}
+
+\FloatBarrier
+
+%=====================================================================
+\section{Contribution}
+%=====================================================================
+Keeping \textit{Septoria} brown spot and frog eye leaf spot lowers macro F1 by 12.34 to 15.50 points across all three backbones relative to the four class leaf subset. That gap comes from separate models evaluated over different label spaces, yet it shows why four class accuracy cannot stand in for full six class field diagnosis. On the four class leaf task, a probability average ensemble of our three 15-epoch models reaches 87.37\% accuracy, one test image above the 87.08\% ensemble of Mohanty et al. (exact binomial $p = 0.46$). Aerial UAV frames separate far more cleanly than close-up leaves: MobileViT-v2 reaches 99.47\% (3 errors in 567 frames) against 99.30\% for Shinde and Attar ($p = 0.44$) and 99.15\% for Nath et al. ($p = 0.29$). None of these one or two image margins is statistically distinct at current test sizes, so all comparisons with published numbers are point estimates on leakage-checked splits. Across three training seeds on the six class leaf fold, architecture averages differ by less than two points (72.21\% to 74.17\%, standard deviations 1.69 to 2.07), and MobileViT-v2 moves ahead of ConvNeXt-Tiny at seed 44 (74.47\% versus 74.18\%). Under a 15-epoch budget on 2,769 leaf images, the three models perform within run-to-run noise. Native $320\times 320$ profiling on an RTX 4050 GPU also shows that parameter counts do not predict inference speed: ConvNeXt-Tiny runs in $6.30 \pm 0.83$ ms (FP16) despite 27.82 M weights, while MobileViT-v2 takes $11.05 \pm 0.36$ ms because depthwise and separable attention kernels saturate memory bandwidth at batch size 1, though it cuts peak VRAM from 140.7 MB to 60.7 MB. Because all data come from a single Indian state without lesion masks or severity labels, cross-region generalization and lesion-level grading remain open outside this benchmark.
+
+\FloatBarrier
+
+%=====================================================================
+\section{Conclusion}
+%=====================================================================
+Evaluated on a duplicate-audited 60/20/20 split of MH-SoyaHealthVision, ConvNeXt-Tiny reached 77.62\% accuracy and 75.85\% macro F1 across six leaf classes, ahead of MobileViT-v2 (74.15\%) and Swin-Tiny (71.13\%) on seed 42, though three-seed variance (72.21\% to 74.17\% mean macro F1) leaves the ranking unstable. Restoring \textit{Septoria} brown spot and frog eye leaf spot introduces an average 13.61 point drop in macro F1 relative to matched four class training, isolating the cost of omitting hard necrotic classes in earlier work. On the four class subsets, our ensemble scored 87.37\% on leaf images and MobileViT-v2 reached 99.47\% on UAV frames, placing both within one or two images of published baselines. Batch-1 profiling at $320\times 320$ on an RTX 4050 GPU favors ConvNeXt-Tiny for raw frame rate (6.30 ms FP16) and MobileViT-v2 for memory-tight hardware (60.7 MB peak VRAM, 2.92 GFLOPs). Next steps include full five-fold cross validation across all tasks, multi-region field sampling, pixel-level lesion masks to disambiguate spot classes, and INT8 latency testing directly on mobile phones and drone processors.
+
+\FloatBarrier
+
+%=====================================================================
+\section*{Data and Code Availability}
+%=====================================================================
+The benchmark data comes from Mendeley Data Version 1 (DOI \href{https://doi.org/10.17632/hkbgh5s3b7.1}{10.17632/hkbgh5s3b7.1}) under a CC BY 4.0 license. The executed Jupyter notebooks, frozen split files, saved prediction arrays, trained checkpoints, figure generation scripts, and complete environment manifests (\texttt{runs/environment.txt}: Python 3.13.16, PyTorch 2.14.1+cu130, torchvision 0.29.1+cu130, timm 1.0.30, CUDA 13.0, cuDNN 92400 on an NVIDIA GeForce RTX 4050 Laptop GPU) accompany this submission to allow exact computational reproduction.
+
+\FloatBarrier
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+
+\end{document}
