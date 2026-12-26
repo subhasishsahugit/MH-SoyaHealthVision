@@ -1,0 +1,137 @@
+{
+  "mask_coverage": {
+    "frog_eye_leaf_spot": {
+      "mean_cov_pct": 54.20545372596154,
+      "fallback_count": 141,
+      "n": 169
+    },
+    "healthy": {
+      "mean_cov_pct": 57.90932808670343,
+      "fallback_count": 157,
+      "n": 204
+    },
+    "mosaic_virus": {
+      "mean_cov_pct": 52.63471029567989,
+      "fallback_count": 658,
+      "n": 706
+    },
+    "pest_attack": {
+      "mean_cov_pct": 53.61948250649913,
+      "fallback_count": 521,
+      "n": 577
+    },
+    "rust": {
+      "mean_cov_pct": 55.67678786057692,
+      "fallback_count": 678,
+      "n": 845
+    },
+    "septoria_brown_spot": {
+      "mean_cov_pct": 53.59163289995336,
+      "fallback_count": 238,
+      "n": 268
+    }
+  },
+  "gbdt_reencode": {
+    "acc": 26.714801444043324,
+    "macro_f1": 18.564395709277704,
+    "healthy_f1": 3.7735849056603774
+  },
+  "zeroshot_clean_on_leafonly": {
+    "convnext_tiny": {
+      "acc": 75.63176895306859,
+      "macro_f1_6": 73.27552229713402,
+      "macro_f1_5dis": 68.17159061198248,
+      "healthy_f1": 98.79518072289156,
+      "healthy_prec": 97.61904761904762,
+      "healthy_rec": 100.0
+    },
+    "mobilevitv2_100": {
+      "acc": 71.11913357400722,
+      "macro_f1_6": 69.7523746229605,
+      "macro_f1_5dis": 63.702849547552596,
+      "healthy_f1": 100.0,
+      "healthy_prec": 100.0,
+      "healthy_rec": 100.0
+    }
+  },
+  "runs": [
+    {
+      "acc": 74.90974729241877,
+      "macro_f1_6": 72.84879388168952,
+      "macro_f1_5dis": 67.6595165134491,
+      "healthy_f1": 98.79518072289156,
+      "healthy_prec": 97.61904761904762,
+      "healthy_rec": 100.0,
+      "run_name": "leaf6_reencode_convnext_tiny",
+      "arch": "convnext_tiny",
+      "val_f1": 73.04156940752799,
+      "train_s": 475.7675622999959,
+      "experiment": "reencode"
+    },
+    {
+      "acc": 72.56317689530685,
+      "macro_f1_6": 71.30176208940968,
+      "macro_f1_5dis": 65.56211450729162,
+      "healthy_f1": 100.0,
+      "healthy_prec": 100.0,
+      "healthy_rec": 100.0,
+      "run_name": "leaf6_reencode_mobilevitv2_100",
+      "arch": "mobilevitv2_100",
+      "val_f1": 73.0913871619368,
+      "train_s": 396.0892443000048,
+      "experiment": "reencode"
+    },
+    {
+      "acc": 76.53429602888086,
+      "macro_f1_6": 75.8279299152361,
+      "macro_f1_5dis": 71.23447975370502,
+      "healthy_f1": 98.79518072289156,
+      "healthy_prec": 97.61904761904762,
+      "healthy_rec": 100.0,
+      "run_name": "leaf6_leafonly_convnext_tiny",
+      "arch": "convnext_tiny",
+      "val_f1": 73.4274803371156,
+      "train_s": 451.7446057999914,
+      "experiment": "leafonly"
+    },
+    {
+      "acc": 72.3826714801444,
+      "macro_f1_6": 71.37695918809173,
+      "macro_f1_5dis": 65.6523510257101,
+      "healthy_f1": 100.0,
+      "healthy_prec": 100.0,
+      "healthy_rec": 100.0,
+      "run_name": "leaf6_leafonly_mobilevitv2_100",
+      "arch": "mobilevitv2_100",
+      "val_f1": 72.54176386689353,
+      "train_s": 381.5644353000098,
+      "experiment": "leafonly"
+    },
+    {
+      "acc": 60.64981949458483,
+      "macro_f1_6": 59.2861464404807,
+      "macro_f1_5dis": 51.61956620476732,
+      "healthy_f1": 97.61904761904762,
+      "healthy_prec": 95.34883720930233,
+      "healthy_rec": 100.0,
+      "run_name": "leaf6_bgonly_convnext_tiny",
+      "arch": "convnext_tiny",
+      "val_f1": 60.34968274943113,
+      "train_s": 418.45382559999416,
+      "experiment": "bgonly"
+    },
+    {
+      "acc": 58.664259927797836,
+      "macro_f1_6": 58.22837753130926,
+      "macro_f1_5dis": 50.115016892992806,
+      "healthy_f1": 98.79518072289156,
+      "healthy_prec": 97.61904761904762,
+      "healthy_rec": 100.0,
+      "run_name": "leaf6_bgonly_mobilevitv2_100",
+      "arch": "mobilevitv2_100",
+      "val_f1": 63.07298899705581,
+      "train_s": 349.86823269999877,
+      "experiment": "bgonly"
+    }
+  ]
+}

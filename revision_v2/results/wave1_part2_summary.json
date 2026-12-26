@@ -1,0 +1,20 @@
+{
+  "task5": [
+    "convnext_tiny: T=1.085 | Acc=77.62%, F1=75.85%, Prec=75.15%, Rec=76.90%, MCC=0.7148, Kappa=0.7145, AUC=0.9459 | ECE 0.0605->0.0614, Brier 0.3343->0.3312, NLL 0.6780->0.6755",
+    "swin_t: T=1.015 | Acc=71.84%, F1=71.13%, Prec=70.18%, Rec=74.40%, MCC=0.6518, Kappa=0.6477, AUC=0.9510 | ECE 0.0731->0.0732, Brier 0.3684->0.3678, NLL 0.6936->0.6939",
+    "mobilevitv2_100: T=1.037 | Acc=75.81%, F1=74.08%, Prec=73.17%, Rec=75.64%, MCC=0.6937, Kappa=0.6928, AUC=0.9384 | ECE 0.0458->0.0482, Brier 0.3469->0.3466, NLL 0.6961->0.6968",
+    "3-Model Calibrated Ensemble (leaf6): Acc=77.98%, MacroF1=76.54%, ECE=0.0646, NLL=0.6124",
+    "Confident Learning: disputed=55/554 (9.93%)",
+    "  Top pairs: [((np.str_('rust'), np.str_('septoria_brown_spot')), 9), ((np.str_('pest_attack'), np.str_('rust')), 7), ((np.str_('rust'), np.str_('frog_eye_leaf_spot')), 6), ((np.str_('frog_eye_leaf_spot'), np.str_('septoria_brown_spot')), 5), ((np.str_('pest_attack'), np.str_('mosaic_virus')), 5), ((np.str_('septoria_brown_spot'), np.str_('rust')), 5)]"
+  ],
+  "task6": [
+    "convnext_tiny: Clean(Acc=77.62%, H_Rec=100.00%) | Worst_H_Rec=gaussian_blur(97.56%, Acc=44.95%)",
+    "swin_t: Clean(Acc=71.84%, H_Rec=100.00%) | Worst_H_Rec=gaussian_blur(80.49%, Acc=37.91%)",
+    "mobilevitv2_100: Clean(Acc=75.81%, H_Rec=100.00%) | Worst_H_Rec=gaussian_blur(97.56%, Acc=44.77%)"
+  ],
+  "task7": [
+    "convnext_tiny (n=120): DelAUC_GradCAM=0.3293, DelAUC_Random=0.3464, FaithfulnessGap=0.0171",
+    "swin_t (n=120): DelAUC_GradCAM=0.4760, DelAUC_Random=0.3320, FaithfulnessGap=-0.1440",
+    "mobilevitv2_100 (n=120): DelAUC_GradCAM=0.2835, DelAUC_Random=0.3753, FaithfulnessGap=0.0918"
+  ]
+}

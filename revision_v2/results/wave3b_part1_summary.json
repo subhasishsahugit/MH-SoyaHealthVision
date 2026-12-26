@@ -1,0 +1,1140 @@
+{
+  "mhsoy2_assets_count": 27,
+  "mhsoy2_assets_sample": [
+    "fig01_dataset_composition.png",
+    "fig02_split_composition.png",
+    "fig03_six_class_performance.png",
+    "fig04_confusion_six_class.png",
+    "fig05_confusion_six_class_normalised.png",
+    "fig06_per_class_f1.png",
+    "fig07_six_vs_four.png",
+    "fig08_four_class_vs_published.png",
+    "fig09_edge_cost.png",
+    "fig10_training_curves.png",
+    "fig11_mcnemar.png",
+    "fig12_error_gallery.png",
+    "fig13_class_examples.png",
+    "slide_previews\\slide_001.png",
+    "slide_previews\\slide_002.png"
+  ],
+  "dup_leaf": {
+    "task": "leaf",
+    "n_images": 2782,
+    "exact_groups": 13,
+    "exact_pairs": 13,
+    "exact_same_cls_groups": 0,
+    "exact_conflict_groups": [
+      {
+        "classes": [
+          "frog_eye_leaf_spot",
+          "mosaic_virus"
+        ],
+        "files": [
+          "frog_eye_leaf_spot:leaf_frog_eye_leaf_spot_20241001_170242_e35ae171.jpg",
+          "mosaic_virus:leaf_mosaic_virus_20241001_170242_0da55bad.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_112955_db3e7a34.jpg",
+          "pest_attack:leaf_pest_attack_20240914_112955_68495524.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_112959_9fc6e948.jpg",
+          "pest_attack:leaf_pest_attack_20240914_112959_d594b419.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_113024_e60a4cef.jpg",
+          "pest_attack:leaf_pest_attack_20240914_113024_27a761dd.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_114755_28bc5c0b.jpg",
+          "pest_attack:leaf_pest_attack_20240914_114755_24aa74f5.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_114808_e1a35481.jpg",
+          "pest_attack:leaf_pest_attack_20240914_114808_787cfcb1.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165851_f94cfc3c.jpg",
+          "rust:leaf_rust_20241001_165851_ee9f569c.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165915_c41efef8.jpg",
+          "rust:leaf_rust_20241001_165915_1e866ed5.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165937_28dd14bb.jpg",
+          "rust:leaf_rust_20241001_165937_f4cb503e.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165940_05b4bbc1.jpg",
+          "rust:leaf_rust_20241001_165940_67c5c27d.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_170032_9ad8fc77.jpg",
+          "rust:leaf_rust_20241001_170032_19669b6b.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20241002_115111_ec488d03.jpg",
+          "rust:leaf_rust_20241002_115111_9d7ee5ff.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "files": [
+          "mosaic_virus:leaf_mosaic_virus_20241002_115330_bbe2a0e3.jpg",
+          "rust:leaf_rust_20241002_115330_9a48fff8.jpg"
+        ]
+      }
+    ],
+    "dhash4_clusters": 13,
+    "dhash4_same": 0,
+    "dhash4_conflicts": [
+      {
+        "classes": [
+          "frog_eye_leaf_spot",
+          "mosaic_virus"
+        ],
+        "n": 2,
+        "sample": [
+          "frog_eye_leaf_spot:leaf_frog_eye_leaf_spot_20241001_170242_e35ae171.jpg",
+          "mosaic_virus:leaf_mosaic_virus_20241001_170242_0da55bad.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_112955_db3e7a34.jpg",
+          "pest_attack:leaf_pest_attack_20240914_112955_68495524.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_112959_9fc6e948.jpg",
+          "pest_attack:leaf_pest_attack_20240914_112959_d594b419.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_113024_e60a4cef.jpg",
+          "pest_attack:leaf_pest_attack_20240914_113024_27a761dd.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_114755_28bc5c0b.jpg",
+          "pest_attack:leaf_pest_attack_20240914_114755_24aa74f5.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_114808_e1a35481.jpg",
+          "pest_attack:leaf_pest_attack_20240914_114808_787cfcb1.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165851_f94cfc3c.jpg",
+          "rust:leaf_rust_20241001_165851_ee9f569c.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165915_c41efef8.jpg",
+          "rust:leaf_rust_20241001_165915_1e866ed5.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165937_28dd14bb.jpg",
+          "rust:leaf_rust_20241001_165937_f4cb503e.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165940_05b4bbc1.jpg",
+          "rust:leaf_rust_20241001_165940_67c5c27d.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_170032_9ad8fc77.jpg",
+          "rust:leaf_rust_20241001_170032_19669b6b.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241002_115111_ec488d03.jpg",
+          "rust:leaf_rust_20241002_115111_9d7ee5ff.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241002_115330_bbe2a0e3.jpg",
+          "rust:leaf_rust_20241002_115330_9a48fff8.jpg"
+        ]
+      }
+    ],
+    "dhash8_clusters": 13,
+    "dhash8_same": 0,
+    "dhash8_conflicts": [
+      {
+        "classes": [
+          "frog_eye_leaf_spot",
+          "mosaic_virus"
+        ],
+        "n": 2,
+        "sample": [
+          "frog_eye_leaf_spot:leaf_frog_eye_leaf_spot_20241001_170242_e35ae171.jpg",
+          "mosaic_virus:leaf_mosaic_virus_20241001_170242_0da55bad.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_112955_db3e7a34.jpg",
+          "pest_attack:leaf_pest_attack_20240914_112955_68495524.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_112959_9fc6e948.jpg",
+          "pest_attack:leaf_pest_attack_20240914_112959_d594b419.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_113024_e60a4cef.jpg",
+          "pest_attack:leaf_pest_attack_20240914_113024_27a761dd.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_114755_28bc5c0b.jpg",
+          "pest_attack:leaf_pest_attack_20240914_114755_24aa74f5.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20240914_114808_e1a35481.jpg",
+          "pest_attack:leaf_pest_attack_20240914_114808_787cfcb1.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165851_f94cfc3c.jpg",
+          "rust:leaf_rust_20241001_165851_ee9f569c.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165915_c41efef8.jpg",
+          "rust:leaf_rust_20241001_165915_1e866ed5.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165937_28dd14bb.jpg",
+          "rust:leaf_rust_20241001_165937_f4cb503e.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_165940_05b4bbc1.jpg",
+          "rust:leaf_rust_20241001_165940_67c5c27d.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241001_170032_9ad8fc77.jpg",
+          "rust:leaf_rust_20241001_170032_19669b6b.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241002_115111_ec488d03.jpg",
+          "rust:leaf_rust_20241002_115111_9d7ee5ff.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:leaf_mosaic_virus_20241002_115330_bbe2a0e3.jpg",
+          "rust:leaf_rust_20241002_115330_9a48fff8.jpg"
+        ]
+      }
+    ]
+  },
+  "dup_uav": {
+    "task": "uav",
+    "n_images": 2842,
+    "exact_groups": 7,
+    "exact_pairs": 7,
+    "exact_same_cls_groups": 3,
+    "exact_conflict_groups": [
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "files": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20231215155242_0106_D_000008_d4373117.jpg",
+          "pest_attack:uav_pest_attack_DJI_20231215155242_0106_D_000008_ede45739.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "files": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20240908122125_0034_D_000046_80def0d6.jpg",
+          "pest_attack:uav_pest_attack_DJI_20240908122125_0034_D_000046_937cab13.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "files": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20240908122125_0034_D_000047_5987e7b4.jpg",
+          "pest_attack:uav_pest_attack_DJI_20240908122125_0034_D_000047_5fdcbfb2.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "files": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20240908122125_0034_D_000048_69e0bdec.jpg",
+          "pest_attack:uav_pest_attack_DJI_20240908122125_0034_D_000048_81f77a48.jpg"
+        ]
+      }
+    ],
+    "dhash4_clusters": 77,
+    "dhash4_same": 73,
+    "dhash4_conflicts": [
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20231215155242_0106_D_000008_d4373117.jpg",
+          "pest_attack:uav_pest_attack_DJI_20231215155242_0106_D_000008_ede45739.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20240908122125_0034_D_000046_80def0d6.jpg",
+          "pest_attack:uav_pest_attack_DJI_20240908122125_0034_D_000046_937cab13.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20240908122125_0034_D_000047_5987e7b4.jpg",
+          "pest_attack:uav_pest_attack_DJI_20240908122125_0034_D_000047_5fdcbfb2.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20240908122125_0034_D_000048_69e0bdec.jpg",
+          "pest_attack:uav_pest_attack_DJI_20240908122125_0034_D_000048_81f77a48.jpg"
+        ]
+      }
+    ],
+    "dhash8_clusters": 107,
+    "dhash8_same": 102,
+    "dhash8_conflicts": [
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20231215155242_0106_D_000008_d4373117.jpg",
+          "pest_attack:uav_pest_attack_DJI_20231215155242_0106_D_000008_ede45739.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20240908122125_0034_D_000046_80def0d6.jpg",
+          "pest_attack:uav_pest_attack_DJI_20240908122125_0034_D_000046_937cab13.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20240908122125_0034_D_000047_5987e7b4.jpg",
+          "pest_attack:uav_pest_attack_DJI_20240908122125_0034_D_000047_5fdcbfb2.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "mosaic_virus",
+          "pest_attack"
+        ],
+        "n": 2,
+        "sample": [
+          "mosaic_virus:uav_mosaic_virus_DJI_20240908122125_0034_D_000048_69e0bdec.jpg",
+          "pest_attack:uav_pest_attack_DJI_20240908122125_0034_D_000048_81f77a48.jpg"
+        ]
+      },
+      {
+        "classes": [
+          "pest_attack",
+          "rust"
+        ],
+        "n": 2,
+        "sample": [
+          "pest_attack:uav_pest_attack_DJI_20240908124421_0038_D_000142_6b0149df.jpg",
+          "rust:uav_rust_DJI_20231230160935_0103_D_000042_032b7047.jpg"
+        ]
+      }
+    ]
+  },
+  "res_hnsr": {
+    "convnext_tiny": {
+      "5fold_base": {
+        "acc": 77.46450277775963,
+        "acc_sd": 0.48437230479425547,
+        "f1": 75.41219901582284,
+        "f1_sd": 0.7845923821821663,
+        "ece": 0.059677787735307165
+      },
+      "5fold_res_nll": {
+        "acc": 78.00634543448601,
+        "acc_sd": 0.5695714034811757,
+        "f1": 76.2075059099537,
+        "f1_sd": 1.149398384825182,
+        "rust": 78.61167942971458,
+        "sept": 63.31690867946105,
+        "frog": 56.351790792798305,
+        "ece": 0.052651699862512766
+      },
+      "5fold_res_f1": {
+        "acc": 77.82577473707576,
+        "acc_sd": 0.597548245222343,
+        "f1": 76.1553385866796,
+        "f1_sd": 1.01676261540287,
+        "rust": 78.36884882278335,
+        "sept": 62.978877291353,
+        "frog": 56.96384288781023,
+        "ece": 0.049723326410538414
+      },
+      "oof_n": 2769,
+      "oof_base": {
+        "acc": 77.46478873239437,
+        "f1": 75.46802423299427
+      },
+      "oof_res_nll": {
+        "acc": 78.00650054171182,
+        "f1": 76.22569221122241,
+        "mcnemar_p": 0.12385305946180147,
+        "n01": 49,
+        "n10": 34
+      },
+      "oof_res_f1": {
+        "acc": 77.825929938606,
+        "f1": 76.16376040704606,
+        "mcnemar_p": 0.3261341711919829,
+        "n01": 47,
+        "n10": 37
+      },
+      "nb_nll_opt": {
+        "f1": {
+          "diff": 0.7953068941308714,
+          "t": 1.5401919504495536,
+          "p": 0.19835740114509448
+        },
+        "sept": {
+          "diff": -1.1595108836781847,
+          "t": -0.42309558335166136,
+          "p": 0.6939817796267892
+        },
+        "frog": {
+          "diff": 5.028549647296221,
+          "t": 1.5074425630079344,
+          "p": 0.2061790630370666
+        }
+      },
+      "nb_f1_opt": {
+        "f1": {
+          "diff": 0.7431395708567834,
+          "t": 1.370575866877484,
+          "p": 0.24238589820915574
+        },
+        "sept": {
+          "diff": -1.4975422717862301,
+          "t": -0.4360011818680644,
+          "p": 0.6853345915131458
+        },
+        "frog": {
+          "diff": 5.640601742308159,
+          "t": 1.3598162065792008,
+          "p": 0.24548739604812975
+        }
+      }
+    },
+    "mobilevitv2_100": {
+      "5fold_base": {
+        "acc": 75.58705061332671,
+        "acc_sd": 1.1028493634258636,
+        "f1": 74.00556425720997,
+        "f1_sd": 1.569036401639065,
+        "ece": 0.04920682386458322
+      },
+      "5fold_res_nll": {
+        "acc": 76.16486378858997,
+        "acc_sd": 0.8963865781776877,
+        "f1": 74.38202077487946,
+        "f1_sd": 1.5993153475120507,
+        "rust": 76.15632598457496,
+        "sept": 60.97084720395594,
+        "frog": 52.96625939513198,
+        "ece": 0.04131878992572988
+      },
+      "5fold_res_f1": {
+        "acc": 76.27336288443084,
+        "acc_sd": 1.1863366434919767,
+        "f1": 74.4852473024069,
+        "f1_sd": 1.5481643670724643,
+        "rust": 76.14700377748022,
+        "sept": 60.8196245406949,
+        "frog": 53.43028190039331,
+        "ece": 0.06674149054258008
+      },
+      "oof_n": 2769,
+      "oof_base": {
+        "acc": 75.5868544600939,
+        "f1": 74.1136329370521
+      },
+      "oof_res_nll": {
+        "acc": 76.1646803900325,
+        "f1": 74.55962139318996,
+        "mcnemar_p": 0.12929258395357332,
+        "n01": 57,
+        "n10": 41
+      },
+      "oof_res_f1": {
+        "acc": 76.273022751896,
+        "f1": 74.64746435862286,
+        "mcnemar_p": 0.07848502733901798,
+        "n01": 62,
+        "n10": 43
+      },
+      "nb_nll_opt": {
+        "f1": {
+          "diff": 0.3764565176694902,
+          "t": 1.1049137455572209,
+          "p": 0.3311851836898323
+        },
+        "sept": {
+          "diff": 2.487183258812739,
+          "t": 1.2041911481890306,
+          "p": 0.2948974647612513
+        },
+        "frog": {
+          "diff": -1.0382220389269192,
+          "t": -0.5308041069485795,
+          "p": 0.6236579777357056
+        }
+      },
+      "nb_f1_opt": {
+        "f1": {
+          "diff": 0.47968304519692423,
+          "t": 1.0970383691562222,
+          "p": 0.3342326669719983
+        },
+        "sept": {
+          "diff": 2.3359605955516995,
+          "t": 1.703067630701641,
+          "p": 0.1637652228958467
+        },
+        "frog": {
+          "diff": -0.5741995336655918,
+          "t": -0.255186245019361,
+          "p": 0.8111632130721383
+        }
+      }
+    }
+  },
+  "external": {
+    "meta": {
+      "plantdoc": {
+        "doi_or_url": "https://github.com/pratikkayal/PlantDoc-Dataset",
+        "license": "CC BY 4.0",
+        "n_raw": 65,
+        "n_dedup_valid": 56
+      },
+      "mendeley_6fhphxg297": {
+        "doi": "10.17632/6fhphxg297.2",
+        "license": "{'id': '01d9c749-3c4d-4431-9df3-620b2dcfe144', 'description': 'You can share, copy and modify this dataset so long as you give appropriate credit, provide a link to the CC BY license, and indicate if changes were made, but you may not do so in a way that suggests the rights holder has endorsed you or your use of the dataset. Note that further permission may be required for any content within the dataset that is identified as belonging to a third party.', 'url': 'http://creativecommons.org/licenses/by/4.0', 'category': 'Creative', 'short_name': 'CC BY 4.0', 'full_name': 'Creative Commons Attribution 4.0 International'}",
+        "mapped_counts": {
+          "healthy": 96,
+          "rust": 92
+        },
+        "excluded_classes": "BB (Bacterial Blight), CLB (Cercospora Leaf Blight), SDS (Sudden Death Syndrome)",
+        "n_valid": 188
+      },
+      "mendeley_bycbh73438": {
+        "doi": "10.17632/bycbh73438.1",
+        "license": "{'id': '01d9c749-3c4d-4431-9df3-620b2dcfe144', 'description': 'You can share, copy and modify this dataset so long as you give appropriate credit, provide a link to the CC BY license, and indicate if changes were made, but you may not do so in a way that suggests the rights holder has endorsed you or your use of the dataset. Note that further permission may be required for any content within the dataset that is identified as belonging to a third party.', 'url': 'http://creativecommons.org/licenses/by/4.0', 'category': 'Creative', 'short_name': 'CC BY 4.0', 'full_name': 'Creative Commons Attribution 4.0 International'}",
+        "mapped_counts": {
+          "healthy": 383,
+          "pest_attack": 400
+        },
+        "n_valid": 783
+      }
+    },
+    "exif": {
+      "PlantDoc_Soyabean": {
+        "makes": {
+          "None": 9,
+          "Canon": 5,
+          "NIKON CORPORATION": 3,
+          "Apple": 1,
+          "NIKON": 1
+        },
+        "models": {
+          "No_EXIF": 35,
+          "None": 9,
+          "Canon EOS REBEL T2i": 2,
+          "NIKON D80": 2,
+          "Canon EOS 30D": 1
+        }
+      },
+      "Mendeley_6fhphxg297_HR": {
+        "makes": {
+          "motorola": 96,
+          "Canon": 91,
+          "None": 1
+        },
+        "models": {
+          "moto z4": 96,
+          "Canon EOS 7D Mark II": 91,
+          "None": 1
+        }
+      },
+      "Mendeley_bycbh73438_HP": {
+        "makes": {},
+        "models": {
+          "No_EXIF": 200
+        }
+      }
+    },
+    "eval": {
+      "PlantDoc_Soyabean": {
+        "convnext_tiny": {
+          "n": 56,
+          "unconstrained_acc": 76.78571428571429,
+          "ext_healthy_recall": 76.78571428571429,
+          "healthy_pred_breakdown": {
+            "septoria_brown_spot": 3,
+            "healthy": 43,
+            "mosaic_virus": 10
+          },
+          "mapped_acc": 100.0,
+          "mapped_macro_f1": 100.0,
+          "mapped_per_class_recall": {
+            "healthy": 100.0
+          },
+          "mapped_ece_raw": 0.0,
+          "mapped_ece_cal": 0.0,
+          "mapped_nll_cal": 0.7976365685462952
+        },
+        "swin_t": {
+          "n": 56,
+          "unconstrained_acc": 76.78571428571429,
+          "ext_healthy_recall": 76.78571428571429,
+          "healthy_pred_breakdown": {
+            "septoria_brown_spot": 1,
+            "healthy": 43,
+            "pest_attack": 1,
+            "mosaic_virus": 10,
+            "rust": 1
+          },
+          "mapped_acc": 100.0,
+          "mapped_macro_f1": 100.0,
+          "mapped_per_class_recall": {
+            "healthy": 100.0
+          },
+          "mapped_ece_raw": 0.0,
+          "mapped_ece_cal": 0.0,
+          "mapped_nll_cal": 0.8283281326293945
+        },
+        "mobilevitv2_100": {
+          "n": 56,
+          "unconstrained_acc": 48.214285714285715,
+          "ext_healthy_recall": 48.214285714285715,
+          "healthy_pred_breakdown": {
+            "septoria_brown_spot": 6,
+            "healthy": 27,
+            "mosaic_virus": 17,
+            "pest_attack": 5,
+            "rust": 1
+          },
+          "mapped_acc": 100.0,
+          "mapped_macro_f1": 100.0,
+          "mapped_per_class_recall": {
+            "healthy": 100.0
+          },
+          "mapped_ece_raw": 0.0,
+          "mapped_ece_cal": 0.0,
+          "mapped_nll_cal": 1.4451035261154175
+        },
+        "convnext_tiny_acqinv": {
+          "n": 56,
+          "unconstrained_acc": 67.85714285714286,
+          "ext_healthy_recall": 67.85714285714286,
+          "healthy_pred_breakdown": {
+            "septoria_brown_spot": 5,
+            "mosaic_virus": 12,
+            "healthy": 38,
+            "rust": 1
+          },
+          "mapped_acc": 100.0,
+          "mapped_macro_f1": 100.0,
+          "mapped_per_class_recall": {
+            "healthy": 100.0
+          },
+          "mapped_ece_raw": 0.0,
+          "mapped_ece_cal": 0.0,
+          "mapped_nll_cal": 0.9641934633255005
+        },
+        "3model_cal_ensemble": {
+          "n": 56,
+          "unconstrained_acc": 75.0,
+          "ext_healthy_recall": 75.0,
+          "healthy_pred_breakdown": {
+            "septoria_brown_spot": 4,
+            "healthy": 42,
+            "mosaic_virus": 9,
+            "rust": 1
+          },
+          "mapped_acc": 100.0,
+          "mapped_macro_f1": 100.0,
+          "mapped_per_class_recall": {
+            "healthy": 100.0
+          },
+          "mapped_ece_raw": 0.0,
+          "mapped_ece_cal": 0.0,
+          "mapped_nll_cal": 0.8795773386955261
+        }
+      },
+      "Mendeley_6fhphxg297_HR": {
+        "convnext_tiny": {
+          "n": 188,
+          "unconstrained_acc": 35.1063829787234,
+          "ext_healthy_recall": 19.791666666666664,
+          "healthy_pred_breakdown": {
+            "healthy": 19,
+            "pest_attack": 29,
+            "mosaic_virus": 40,
+            "septoria_brown_spot": 8
+          },
+          "mapped_acc": 88.29787234042553,
+          "mapped_macro_f1": 88.26466916354556,
+          "mapped_per_class_recall": {
+            "healthy": 81.25,
+            "rust": 95.65217391304348
+          },
+          "mapped_ece_raw": 0.07007630676665204,
+          "mapped_ece_cal": 0.08107525015130955,
+          "mapped_nll_cal": 0.30338025093078613
+        },
+        "swin_t": {
+          "n": 188,
+          "unconstrained_acc": 44.680851063829785,
+          "ext_healthy_recall": 32.29166666666667,
+          "healthy_pred_breakdown": {
+            "healthy": 31,
+            "pest_attack": 26,
+            "mosaic_virus": 38,
+            "septoria_brown_spot": 1
+          },
+          "mapped_acc": 96.27659574468085,
+          "mapped_macro_f1": 96.27649039413745,
+          "mapped_per_class_recall": {
+            "healthy": 93.75,
+            "rust": 98.91304347826086
+          },
+          "mapped_ece_raw": 0.10641778593367718,
+          "mapped_ece_cal": 0.10836644851146861,
+          "mapped_nll_cal": 0.19211773574352264
+        },
+        "mobilevitv2_100": {
+          "n": 188,
+          "unconstrained_acc": 35.1063829787234,
+          "ext_healthy_recall": 23.958333333333336,
+          "healthy_pred_breakdown": {
+            "pest_attack": 39,
+            "healthy": 23,
+            "septoria_brown_spot": 9,
+            "mosaic_virus": 23,
+            "rust": 2
+          },
+          "mapped_acc": 89.8936170212766,
+          "mapped_macro_f1": 89.89333106980166,
+          "mapped_per_class_recall": {
+            "healthy": 87.5,
+            "rust": 92.3913043478261
+          },
+          "mapped_ece_raw": 0.06821458548941511,
+          "mapped_ece_cal": 0.06814699509042374,
+          "mapped_nll_cal": 0.2650753855705261
+        },
+        "convnext_tiny_acqinv": {
+          "n": 188,
+          "unconstrained_acc": 31.914893617021278,
+          "ext_healthy_recall": 14.583333333333334,
+          "healthy_pred_breakdown": {
+            "healthy": 14,
+            "pest_attack": 29,
+            "mosaic_virus": 48,
+            "septoria_brown_spot": 5
+          },
+          "mapped_acc": 89.36170212765957,
+          "mapped_macro_f1": 89.31818181818181,
+          "mapped_per_class_recall": {
+            "healthy": 81.25,
+            "rust": 97.82608695652173
+          },
+          "mapped_ece_raw": 0.08163893444741024,
+          "mapped_ece_cal": 0.08747192836822347,
+          "mapped_nll_cal": 0.2698826193809509
+        },
+        "3model_cal_ensemble": {
+          "n": 188,
+          "unconstrained_acc": 38.82978723404255,
+          "ext_healthy_recall": 27.083333333333332,
+          "healthy_pred_breakdown": {
+            "healthy": 26,
+            "pest_attack": 28,
+            "mosaic_virus": 39,
+            "septoria_brown_spot": 3
+          },
+          "mapped_acc": 92.5531914893617,
+          "mapped_macro_f1": 92.54981884057972,
+          "mapped_per_class_recall": {
+            "healthy": 88.54166666666666,
+            "rust": 96.73913043478261
+          },
+          "mapped_ece_raw": 0.08461741754349242,
+          "mapped_ece_cal": 0.08461741754349242,
+          "mapped_nll_cal": 0.22395458817481995
+        }
+      },
+      "Mendeley_bycbh73438_HP": {
+        "convnext_tiny": {
+          "n": 783,
+          "unconstrained_acc": 47.509578544061306,
+          "ext_healthy_recall": 97.12793733681463,
+          "healthy_pred_breakdown": {
+            "healthy": 372,
+            "mosaic_virus": 8,
+            "septoria_brown_spot": 3
+          },
+          "mapped_acc": 48.53128991060026,
+          "mapped_macro_f1": 32.67411865864144,
+          "mapped_per_class_recall": {
+            "healthy": 99.21671018276761,
+            "pest_attack": 0.0
+          },
+          "mapped_ece_raw": 0.4875746472889741,
+          "mapped_ece_cal": 0.4805833186530823,
+          "mapped_nll_cal": 1.8485403060913086
+        },
+        "swin_t": {
+          "n": 783,
+          "unconstrained_acc": 46.487867177522354,
+          "ext_healthy_recall": 95.03916449086162,
+          "healthy_pred_breakdown": {
+            "healthy": 364,
+            "mosaic_virus": 17,
+            "pest_attack": 2
+          },
+          "mapped_acc": 48.53128991060026,
+          "mapped_macro_f1": 32.891185759402816,
+          "mapped_per_class_recall": {
+            "healthy": 98.9556135770235,
+            "pest_attack": 0.25
+          },
+          "mapped_ece_raw": 0.4578523133449627,
+          "mapped_ece_cal": 0.45612413178306277,
+          "mapped_nll_cal": 1.6786103248596191
+        },
+        "mobilevitv2_100": {
+          "n": 783,
+          "unconstrained_acc": 45.721583652618136,
+          "ext_healthy_recall": 92.42819843342036,
+          "healthy_pred_breakdown": {
+            "healthy": 354,
+            "mosaic_virus": 11,
+            "pest_attack": 8,
+            "septoria_brown_spot": 10
+          },
+          "mapped_acc": 49.169859514687104,
+          "mapped_macro_f1": 36.20332459875532,
+          "mapped_per_class_recall": {
+            "healthy": 96.34464751958225,
+            "pest_attack": 4.0
+          },
+          "mapped_ece_raw": 0.3966479002287561,
+          "mapped_ece_cal": 0.388682065871788,
+          "mapped_nll_cal": 1.31131112575531
+        },
+        "convnext_tiny_acqinv": {
+          "n": 783,
+          "unconstrained_acc": 48.020434227330774,
+          "ext_healthy_recall": 96.8668407310705,
+          "healthy_pred_breakdown": {
+            "healthy": 371,
+            "mosaic_virus": 10,
+            "septoria_brown_spot": 2
+          },
+          "mapped_acc": 50.191570881226056,
+          "mapped_macro_f1": 35.57051227951726,
+          "mapped_per_class_recall": {
+            "healthy": 100.0,
+            "pest_attack": 2.5
+          },
+          "mapped_ece_raw": 0.4583684518114969,
+          "mapped_ece_cal": 0.453547062697234,
+          "mapped_nll_cal": 1.716199278831482
+        },
+        "3model_cal_ensemble": {
+          "n": 783,
+          "unconstrained_acc": 47.509578544061306,
+          "ext_healthy_recall": 97.12793733681463,
+          "healthy_pred_breakdown": {
+            "healthy": 372,
+            "mosaic_virus": 11
+          },
+          "mapped_acc": 48.91443167305236,
+          "mapped_macro_f1": 32.84734133790737,
+          "mapped_per_class_recall": {
+            "healthy": 100.0,
+            "pest_attack": 0.0
+          },
+          "mapped_ece_raw": 0.4505127204789056,
+          "mapped_ece_cal": 0.4505127204789056,
+          "mapped_nll_cal": 1.5356749296188354
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,16 @@
+{
+  "a1": [
+    "Total curated leaf images scanned: 2769",
+    "  frog_eye_leaf_spot (N=169): (Galaxy F34 5G, E346BXXS5CXH1): 169",
+    "  healthy (N=204): (SM-A135F, A135FXXS3BWA2): 194; (SM-A135F, Windows Photo Editor 10.0.10011.16384): 10",
+    "  mosaic_virus (N=706): (Galaxy F34 5G, E346BXXS5CXH1): 605; (Galaxy F34 5G, E346BXXU4CXE1): 101",
+    "  pest_attack (N=577): (Galaxy F34 5G, E346BXXS5CXH1): 501; (Galaxy F34 5G, E346BXXU4CXE1): 76",
+    "  rust (N=845): (Galaxy F34 5G, E346BXXS5CXH1): 805; (Galaxy F34 5G, E346BXXU4CXE1): 40",
+    "  septoria_brown_spot (N=268): (Galaxy F34 5G, E346BXXS5CXH1): 234; (Galaxy F34 5G, E346BXXU4CXE1): 34"
+  ],
+  "a3": [
+    "Swin-Tiny layer shapes at 320x320: {'features[-2]': (1, 10, 10, 768), 'features[-1]': (1, 10, 10, 768)}",
+    "features[-1] (shape=(1, 10, 10, 768)): DelAUC_CAM=0.3308, DelAUC_Rnd=0.3335, Gap=0.0028",
+    "features[-2] (shape=(1, 10, 10, 768)): DelAUC_CAM=0.3110, DelAUC_Rnd=0.3320, Gap=0.0210"
+  ]
+}
