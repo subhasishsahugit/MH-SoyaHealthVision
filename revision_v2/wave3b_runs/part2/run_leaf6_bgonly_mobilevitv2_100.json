@@ -1,0 +1,12 @@
+{
+  "acc": 58.664259927797836,
+  "macro_f1_6": 58.22837753130926,
+  "macro_f1_5dis": 50.115016892992806,
+  "healthy_f1": 98.79518072289156,
+  "healthy_prec": 97.61904761904762,
+  "healthy_rec": 100.0,
+  "run_name": "leaf6_bgonly_mobilevitv2_100",
+  "arch": "mobilevitv2_100",
+  "val_f1": 63.07298899705581,
+  "train_s": 349.86823269999877
+}

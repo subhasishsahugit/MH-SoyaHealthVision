@@ -1,0 +1,12 @@
+{
+  "acc": 76.53429602888086,
+  "macro_f1_6": 75.8279299152361,
+  "macro_f1_5dis": 71.23447975370502,
+  "healthy_f1": 98.79518072289156,
+  "healthy_prec": 97.61904761904762,
+  "healthy_rec": 100.0,
+  "run_name": "leaf6_leafonly_convnext_tiny",
+  "arch": "convnext_tiny",
+  "val_f1": 73.4274803371156,
+  "train_s": 451.7446057999914
+}

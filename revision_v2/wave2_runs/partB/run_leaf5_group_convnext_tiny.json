@@ -1,0 +1,27 @@
+{
+  "run_name": "leaf5_group_convnext_tiny",
+  "arch": "convnext_tiny",
+  "resolution": 320,
+  "params_M": 27.823973,
+  "train_s": 457.03731329999937,
+  "peak_vram_gb": 2.286238670349121,
+  "val_f1": 70.56470779952213,
+  "test_acc": 73.87914230019493,
+  "test_f1": 69.0772072147707,
+  "test_5dis_f1": null,
+  "per_cls_f1": {
+    "frog_eye_leaf_spot": 56.09756097560976,
+    "mosaic_virus": 85.51236749116607,
+    "pest_attack": 73.21428571428571,
+    "rust": 75.38940809968847,
+    "septoria_brown_spot": 55.172413793103445
+  },
+  "mcc": 0.6573342873262282,
+  "kappa": 0.6562212442488498,
+  "auc": 0.9215514132464969,
+  "T": 1.117872714996338,
+  "ece_raw": 0.06580629172148528,
+  "ece_cal": 0.03945385154924892,
+  "n_test": 513,
+  "errors": 134
+}

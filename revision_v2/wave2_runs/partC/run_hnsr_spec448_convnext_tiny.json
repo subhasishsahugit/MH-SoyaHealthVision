@@ -1,0 +1,25 @@
+{
+  "run_name": "hnsr_spec448_convnext_tiny",
+  "arch": "convnext_tiny",
+  "resolution": 448,
+  "params_M": 27.822435,
+  "train_s": 1756.6421999000013,
+  "peak_vram_gb": 2.345364570617676,
+  "val_f1": 75.57290923786431,
+  "test_acc": 81.25,
+  "test_f1": 75.62935860149483,
+  "test_5dis_f1": null,
+  "per_cls_f1": {
+    "frog_eye_leaf_spot": 70.58823529411765,
+    "rust": 87.87878787878788,
+    "septoria_brown_spot": 68.42105263157895
+  },
+  "mcc": 0.639341260736626,
+  "kappa": 0.6379279863280098,
+  "auc": 0.9276692597597457,
+  "T": 1.0372742414474487,
+  "ece_raw": 0.04007340013049544,
+  "ece_cal": 0.04432147205807267,
+  "n_test": 256,
+  "errors": 48
+}

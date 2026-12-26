@@ -1,0 +1,12 @@
+{
+  "acc": 72.3826714801444,
+  "macro_f1_6": 71.37695918809173,
+  "macro_f1_5dis": 65.6523510257101,
+  "healthy_f1": 100.0,
+  "healthy_prec": 100.0,
+  "healthy_rec": 100.0,
+  "run_name": "leaf6_leafonly_mobilevitv2_100",
+  "arch": "mobilevitv2_100",
+  "val_f1": 72.54176386689353,
+  "train_s": 381.5644353000098
+}
