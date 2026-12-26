@@ -1,0 +1,918 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="color-scheme" content="light dark">
+  <title>MHsoy2 | Soybean Foliar &amp; UAV Pathology Benchmark</title>
+  <meta name="description" content="A parameter-diverse deep learning benchmark on the MH-SoyaHealthVision dataset for soybean pathology identification.">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%232a9d8f' stroke-width='2'%3E%3Cpath d='M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z'/%3E%3Cpath d='M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12'/%3E%3C/svg%3E">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Screen reader accessible announcement for table sorting -->
+  <div id="table-live-status" class="visually-hidden-status" role="status" aria-live="polite"></div>
+
+  <!-- Minimal Navigation Bar -->
+  <nav class="navbar" aria-label="Main Navigation">
+    <div class="container nav-container">
+      <a href="#hero" class="nav-brand">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+          <path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z"/>
+          <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12"/>
+        </svg>
+        <span>MHsoy2</span>
+        <span class="nav-brand-badge">Benchmark</span>
+      </a>
+
+      <ul class="nav-menu" role="menubar">
+        <li role="none"><a href="#studio" class="nav-link" role="menuitem">Recognition Studio</a></li>
+        <li role="none"><a href="#leaderboard" class="nav-link" role="menuitem">Leaderboard</a></li>
+        <li role="none"><a href="#methodology" class="nav-link" role="menuitem">Protocol</a></li>
+        <li role="none"><a href="#diagnostics" class="nav-link" role="menuitem">Diagnostics</a></li>
+        <li role="none"><a href="#presentation" class="nav-link" role="menuitem">Keynote Deck</a></li>
+        <li role="none"><a href="#publication" class="nav-link" role="menuitem">Publication</a></li>
+      </ul>
+
+      <div class="nav-actions">
+        <button id="themeToggle" class="btn-icon" aria-label="Toggle display theme" type="button">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="5"/>
+            <path d="M12 1v2M12 21v2M4.22 4.22l1.42 1.42M18.36 18.36l1.42 1.42M1 12h2M21 12h2M4.22 19.78l1.42-1.42M18.36 5.64l1.42-1.42"/>
+          </svg>
+        </button>
+        <a href="assets/pdf/MHsoy2_manuscript.pdf" class="btn btn-secondary btn-sm" target="_blank" rel="noopener">
+          <span>Manuscript (PDF)</span>
+        </a>
+        <button class="btn-icon nav-toggle" aria-label="Open menu" aria-expanded="false" type="button">
+          <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="6" x2="21" y2="6"></line>
+            <line x1="3" y1="18" x2="21" y2="18"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Editorial Hero Section -->
+  <header id="hero" class="hero">
+    <div class="container">
+      <div class="hero-pill">
+        <span class="dot"></span>
+        <span>Soybean Leaf Disease Classification</span>
+      </div>
+
+      <h1 class="hero-title">
+        Soybean Leaf Disease Classification<br>Pathology Benchmark
+      </h1>
+
+      <p class="hero-description">
+        An empirical benchmark of ConvNeXt-Tiny, Swin-T, and MobileViT-v2 on MH-SoyaHealthVision, addressing the 13.61-point macro-F1 penalty incurred by restoring <em>Septoria</em> brown spot and frog-eye leaf spot to the diagnostic label space.
+      </p>
+
+      <div class="hero-buttons">
+        <a href="#studio" class="btn btn-primary">
+          Launch Recognition Studio
+        </a>
+        <a href="#leaderboard" class="btn btn-secondary">
+          View Benchmark Data
+        </a>
+      </div>
+
+      <!-- Benchmark Metric Strip -->
+      <div class="metric-strip">
+        <div class="metric-item">
+          <div class="metric-val">5,604</div>
+          <div class="metric-label">Curated Field Images</div>
+          <div class="metric-sub">0 cross-fold burst leakage</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">77.62<span class="unit">%</span></div>
+          <div class="metric-label">6-Class Top Accuracy</div>
+          <div class="metric-sub">ConvNeXt-Tiny (75.85% F1 • 6.30 ms)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">87.37<span class="unit">%</span></div>
+          <div class="metric-label">4-Class Ensemble</div>
+          <div class="metric-sub">+0.29% over published ref</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">99.47<span class="unit">%</span></div>
+          <div class="metric-label">UAV Top Accuracy</div>
+          <div class="metric-sub">MobileViT-v2 (Only 3 errors)</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">13.61<span class="unit">pt</span></div>
+          <div class="metric-label">Full Space Penalty</div>
+          <div class="metric-sub">Measured difficulty cost</div>
+        </div>
+        <div class="metric-item">
+          <div class="metric-val">4.39<span class="unit">M</span></div>
+          <div class="metric-label">Edge Parameters</div>
+          <div class="metric-sub">MobileViT-v2 (2.92 GFLOPs @320)</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Live Foliar Pathology Recognition Studio -->
+  <section id="studio" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Interactive Diagnostic Tool</span>
+        <h2 class="section-title">Live Disease Recognition Studio</h2>
+        <p class="section-subtitle">
+          Upload any soybean leaf image or capture a live frame with your camera. The integrated neural network classifies the condition, generates a lesion attention map, and provides targeted agronomic recommendations.
+        </p>
+      </div>
+
+      <div class="studio-canvas">
+        <!-- Top Toolbar -->
+        <div class="studio-toolbar">
+          <div style="display:flex; align-items:center; gap:12px;">
+            <span style="font-size:0.8125rem; font-weight:600; color:var(--system-text-secondary); text-transform:uppercase; letter-spacing:0.04em;">Model Backbone:</span>
+            <div id="modelSegmentedControl" class="segmented-control" role="tablist">
+              <button class="active" data-value="convnext_tiny" role="tab" aria-selected="true" type="button">ConvNeXt-Tiny (77.6% Acc)</button>
+              <button data-value="mobilevitv2_100" role="tab" aria-selected="false" type="button">MobileViT-v2 (4.39M Edge)</button>
+              <button data-value="uav4" role="tab" aria-selected="false" type="button">UAV Drone Canopy (99.5%)</button>
+            </div>
+            <!-- Hidden native select for script compatibility -->
+            <select id="demoModelSelect" style="display:none;">
+              <option value="convnext_tiny" selected>ConvNeXt-Tiny</option>
+              <option value="mobilevitv2_100">MobileViT-v2</option>
+              <option value="uav4">UAV Drone</option>
+            </select>
+          </div>
+
+          <div id="serverStatusBar" class="badge-apple green">
+            <span class="dot" style="width:6px; height:6px; border-radius:50%; background:currentColor;"></span>
+            <span id="serverStatusText">Connecting to PyTorch Engine...</span>
+          </div>
+        </div>
+
+        <div class="studio-grid">
+          <!-- Left Pane: Viewport & Source Controls -->
+          <div class="studio-viewport">
+            <div class="viewport-stage">
+              <img id="demoPreviewImg" src="assets/samples/sample_leaf_rust.jpg" alt="Leaf inspection canvas">
+              
+              <!-- Floating Heatmap Segmented Control -->
+              <div id="heatmapToggleBar" class="viewport-controls" style="display:none;">
+                <button id="btnViewOriginal" class="viewport-btn active" type="button">Source Photo</button>
+                <button id="btnViewHeatmap" class="viewport-btn" type="button">Lesion Attention Map</button>
+              </div>
+
+              <!-- Loading Spinner -->
+              <div id="analyzingSpinner" class="analyzing-glass" style="display:none;">
+                <div class="apple-spinner"></div>
+                <span>Neural Network Evaluating...</span>
+              </div>
+            </div>
+
+            <!-- Upload Dropzone -->
+            <div id="demoDropzone" class="dropzone-apple">
+              <input type="file" id="demoFileInput" accept="image/*" aria-label="Choose image file">
+              <div style="font-size:0.875rem; font-weight:600; color:var(--system-text-primary);">
+                Drop image here, or browse files
+              </div>
+              <div style="font-size:0.75rem; color:var(--system-text-tertiary); margin-top:2px;">
+                Supports high-resolution JPG, PNG, and WebP
+              </div>
+            </div>
+
+            <!-- Action Buttons -->
+            <div style="display:flex; gap:10px; flex-wrap:wrap;">
+              <button id="btnTriggerUpload" class="btn btn-secondary btn-sm" style="flex:1; min-width:120px;" type="button">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/>
+                </svg>
+                Select Photo
+              </button>
+              <button id="btnTriggerCamera" class="btn btn-secondary btn-sm" style="flex:1; min-width:120px;" type="button">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <path d="M23 19a2 2 0 0 1-2 2H3a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2h4l2-3h6l2 3h4a2 2 0 0 1 2 2z"/>
+                  <circle cx="12" cy="13" r="4"/>
+                </svg>
+                Use Camera
+              </button>
+              <button id="btnRunInference" class="btn btn-primary btn-sm" style="flex:1; min-width:140px;" type="button">
+                <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                  <circle cx="12" cy="12" r="10"/>
+                  <polygon points="10 8 16 12 10 16 10 8" fill="currentColor"/>
+                </svg>
+                Diagnose Image
+              </button>
+            </div>
+            <div id="uploadFeedback" style="font-size:0.8125rem; font-weight:500; color:var(--system-green); display:none; text-align:center;"></div>
+
+            <!-- Curated Test Samples -->
+            <div>
+              <div style="font-size:0.75rem; font-weight:500; color:var(--system-text-tertiary); margin-bottom:6px;">
+                Curated Field Samples:
+              </div>
+              <div id="demoThumbStrip" class="sample-row">
+                <div class="sample-chip active" data-sample="sample_leaf_rust" title="Soybean Rust">
+                  <img src="assets/samples/sample_leaf_rust.jpg" alt="Rust">
+                </div>
+                <div class="sample-chip" data-sample="sample_leaf_frogeye" title="Frog-Eye Leaf Spot">
+                  <img src="assets/samples/sample_leaf_frogeye.jpg" alt="Frog-Eye">
+                </div>
+                <div class="sample-chip" data-sample="sample_leaf_septoria" title="Septoria Brown Spot">
+                  <img src="assets/samples/sample_leaf_septoria.jpg" alt="Septoria">
+                </div>
+                <div class="sample-chip" data-sample="sample_leaf_mosaic" title="Mosaic Virus">
+                  <img src="assets/samples/sample_leaf_mosaic.jpg" alt="Mosaic">
+                </div>
+                <div class="sample-chip" data-sample="sample_leaf_pest" title="Pest Attack">
+                  <img src="assets/samples/sample_leaf_pest.jpg" alt="Pest">
+                </div>
+                <div class="sample-chip" data-sample="sample_leaf_healthy" title="Healthy Foliage">
+                  <img src="assets/samples/sample_leaf_healthy.jpg" alt="Healthy">
+                </div>
+                <div class="sample-chip" data-sample="sample_uav_rust" title="UAV Aerial Rust">
+                  <img src="assets/samples/sample_uav_rust.jpg" alt="UAV Rust">
+                </div>
+                <div class="sample-chip" data-sample="sample_uav_healthy" title="UAV Aerial Healthy">
+                  <img src="assets/samples/sample_uav_healthy.jpg" alt="UAV Healthy">
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Diagnostic Inspector Pane -->
+          <div class="studio-inspector">
+            <div class="inspector-header">
+              <div class="inspector-caption">Primary Diagnosis</div>
+              <div id="demoDiagnosisName" class="inspector-title">Asian Soybean Rust</div>
+              <div id="demoPathogenText" class="inspector-pathogen">Phakopsora pachyrhizi (Aggressive Fungal)</div>
+            </div>
+
+            <!-- Confidence Row -->
+            <div class="confidence-card">
+              <div>
+                <div style="font-size:0.75rem; font-weight:600; color:var(--system-text-tertiary); text-transform:uppercase;">Model Confidence</div>
+                <div id="demoScoreVal" class="confidence-val">88.5%</div>
+                <div id="demoModelAgreement">
+                  <span class="badge-apple green">Consensus: ConvNeXt &amp; MobileViT Agree</span>
+                </div>
+              </div>
+              <div style="text-align:right;">
+                <span id="demoSeverityBadge" class="badge-apple red">Severity: Critical</span>
+                <div id="demoLatencyBadge" style="font-size:0.75rem; color:var(--system-text-tertiary); margin-top:6px; font-feature-settings:'tnum' 1;">
+                  Inference: 14.2 ms
+                </div>
+              </div>
+            </div>
+
+            <!-- Probability Spectrum -->
+            <div>
+              <div style="font-size:0.75rem; font-weight:600; color:var(--system-text-tertiary); text-transform:uppercase; margin-bottom:8px; display:flex; justify-content:space-between;">
+                <span>Softmax Distribution</span>
+                <span id="demoBackendBadge" class="badge-apple neutral">Live PyTorch Weights</span>
+              </div>
+              <div id="demoBarsContainer" class="spectrum-list">
+                <!-- Dynamically populated by script.js -->
+              </div>
+            </div>
+
+            <!-- Actionable Treatment Card -->
+            <div class="treatment-card">
+              <h4>Recommended Agricultural Triage:</h4>
+              <p id="demoActionText" style="font-size:0.875rem; color:var(--system-text-secondary); margin-bottom:10px;">
+                Critical fungal pustules detected. High risk of rapid defoliation under high humidity. Immediate application of triazole/strobilurin fungicides (e.g., Azoxystrobin + Difenoconazole or Pyraclostrobin) is recommended.
+              </p>
+              <div id="demoPreventionText" style="font-size:0.8125rem; color:var(--system-text-tertiary); padding-top:8px; border-top:0.5px solid var(--system-separator);">
+                <strong>Preventive scouting:</strong> Begin monitoring lower canopy at R1 (first flower). Spray upon first regional detection.
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Methodology & Scientific Motivation -->
+  <section id="methodology" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Scientific Methodology</span>
+        <h2 class="section-title">The 13.61-Point Complexity Penalty</h2>
+        <p class="section-subtitle">
+          Why published soybean benchmarks omit <em>Septoria</em> brown spot and frog-eye leaf spot, and what happens when the full clinical label space is evaluated honestly.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div>
+          <div class="card-inset">
+            <h3 style="font-size:1.25rem; margin-bottom:12px;">The Literature's Omission</h3>
+            <p>
+              Ground-level foliar imagery in the <em>MH-SoyaHealthVision</em> dataset (Shinde &amp; Attar, 2025) contains six condition classes. However, subsequent literature (e.g., Mohanty et al., 2026) discarded <em>Septoria brown spot</em> and <em>frog-eye leaf spot</em>, reporting inflated &gt;87% accuracies on a simplified four-class subset.
+            </p>
+            <div class="callout-apple">
+              <strong>The Measured Cost:</strong> When running identical, parameter-diverse models under a unified split protocol, retaining Septoria and Frog-eye drops macro-F1 by <strong>12.34 to 15.50 points (mean 13.61)</strong> across all backbones.
+            </div>
+            <p style="margin-top:12px;">
+              All three necrotic diseases produce visually confounding lesions. Removing them conceals the primary agricultural challenge that automated scouting tools face in the field.
+            </p>
+          </div>
+
+          <div class="card-inset" style="margin-top:20px;">
+            <h3 style="font-size:1.25rem; margin-bottom:12px;">Data Hygiene &amp; Split Integrity</h3>
+            <ul style="padding-left:20px; color:var(--system-text-secondary); line-height:1.75; font-size:0.9375rem;">
+              <li><strong>Exact Deduplication:</strong> Removed 20 byte-for-byte duplicate images (13 leaf, 7 UAV), reducing the raw pool from 5,624 to 5,604 images.</li>
+              <li><strong>Burst Cluster Isolation:</strong> Grouped 71 UAV temporal flight bursts (192 images) into singular split folds to eliminate cross-fold frame leakage.</li>
+              <li><strong>Three-Way Partition:</strong> 60% Train (1,661), 20% Validation (554), 20% Held-out Test (554).</li>
+              <li><strong>Checkpoint Rule:</strong> Best checkpoints selected on validation F1 only; test fold held out until final scoring.</li>
+            </ul>
+          </div>
+        </div>
+
+        <div>
+          <!-- Figure 7: 6-Class vs 4-Class -->
+          <div class="figure-frame">
+            <img src="assets/figures/fig07_six_vs_four.png" alt="Fig 7: Four-class versus six-class macro-F1 penalty" loading="lazy">
+            <div class="figure-caption">
+              <strong>Figure 1 &bull; The 6-Class vs 4-Class Penalty.</strong> Macro-F1 across ConvNeXt-Tiny, Swin-T, and MobileViT-v2. Restoring Septoria brown spot and frog-eye leaf spot incurs an unavoidable 12.34 to 15.50 point drop in macro-F1.
+            </div>
+          </div>
+
+          <!-- Figure 13: Example Symptoms -->
+          <div class="figure-frame">
+            <img src="assets/figures/fig13_class_examples.png" alt="Fig 13: Example field photos for all 6 leaf classes" loading="lazy">
+            <div class="figure-caption">
+              <strong>Figure 2 &bull; Visual Pathology.</strong> Field photographs illustrating how rust, Septoria, and frog-eye share confusing necrotic brown spots.
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Interactive Leaderboard & Benchmark Tables -->
+  <section id="leaderboard" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Empirical Benchmark</span>
+        <h2 class="section-title">Model Performance Leaderboard</h2>
+        <p class="section-subtitle">
+          Comparing parameter-diverse architectures under identical optimization recipes (AdamW, Cosine schedule, resolution 320&times;320).
+        </p>
+      </div>
+
+      <!-- Segmented Tab Navigation -->
+      <div style="display:flex; justify-content:center; margin-bottom:24px;">
+        <div class="segmented-control" role="tablist">
+          <button class="active" data-target="tab-leaf6" role="tab" aria-selected="true" type="button">6-Class Leaf</button>
+          <button data-target="tab-leaf4" role="tab" aria-selected="false" type="button">4-Class vs Published</button>
+          <button data-target="tab-uav4" role="tab" aria-selected="false" type="button">4-Class UAV</button>
+          <button data-target="tab-seeds" role="tab" aria-selected="false" type="button">Seed Variance (3 Seeds)</button>
+          <button data-target="tab-edge" role="tab" aria-selected="false" type="button">Edge Compute</button>
+        </div>
+      </div>
+
+      <!-- Tab 1: 6-Class Leaf Table -->
+      <div id="tab-leaf6" class="tab-panel active" role="tabpanel">
+        <div tabindex="0" role="region" aria-labelledby="leaf6-table-caption" class="table-wrapper">
+          <table class="data-table sortable">
+            <caption id="leaf6-table-caption">Primary Six-Class Ground Leaf Benchmark (Held-out Test Fold, n = 554)</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="string"><button type="button">Architecture</button></th>
+                <th scope="col" data-type="number" aria-sort="descending"><button type="button">Accuracy (%)</button></th>
+                <th scope="col" data-type="number"><button type="button">Macro-F1 (%)</button></th>
+                <th scope="col" data-type="string"><button type="button">95% Bootstrap CI</button></th>
+                <th scope="col" data-type="number"><button type="button">Val F1 (%)</button></th>
+                <th scope="col" data-type="number"><button type="button">Params (M)</button></th>
+                <th scope="col" data-type="number"><button type="button">GFLOPs @320</button></th>
+                <th scope="col" data-type="number"><button type="button">FP16 Latency</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <strong>ConvNeXt-Tiny</strong>
+                  <span class="badge-apple green" style="margin-left:6px;">Top Rank</span>
+                </th>
+                <td data-label="Accuracy" data-value="77.62"><strong>77.62%</strong></td>
+                <td data-label="Macro-F1" data-value="75.85"><strong>75.85%</strong></td>
+                <td data-label="Bootstrap CI" data-value="71.74">71.74 – 79.61</td>
+                <td data-label="Val F1" data-value="75.88">75.88%</td>
+                <td data-label="Params (M)" data-value="27.82">27.82</td>
+                <td data-label="GFLOPs @320" data-value="9.12">9.12</td>
+                <td data-label="FP16 Latency" data-value="6.30">6.30 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <strong>MobileViT-v2-100</strong>
+                  <span class="badge-apple blue" style="margin-left:6px;">Edge Efficient</span>
+                </th>
+                <td data-label="Accuracy" data-value="75.81">75.81%</td>
+                <td data-label="Macro-F1" data-value="74.15">74.15%</td>
+                <td data-label="Bootstrap CI" data-value="70.24">70.24 – 78.09</td>
+                <td data-label="Val F1" data-value="75.19">75.19%</td>
+                <td data-label="Params (M)" data-value="4.39"><strong>4.39</strong></td>
+                <td data-label="GFLOPs @320" data-value="2.92"><strong>2.92</strong></td>
+                <td data-label="FP16 Latency" data-value="11.05">11.05 ms</td>
+              </tr>
+              <tr>
+                <th scope="row">
+                  <strong>Swin-Tiny</strong>
+                </th>
+                <td data-label="Accuracy" data-value="71.84">71.84%</td>
+                <td data-label="Macro-F1" data-value="71.13">71.13%</td>
+                <td data-label="Bootstrap CI" data-value="67.14">67.14 – 74.86</td>
+                <td data-label="Val F1" data-value="74.49">74.49%</td>
+                <td data-label="Params (M)" data-value="27.52">27.52</td>
+                <td data-label="GFLOPs @320" data-value="9.93">9.93</td>
+                <td data-label="FP16 Latency" data-value="18.25">18.25 ms</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 2: 4-Class Leaf Table -->
+      <div id="tab-leaf4" class="tab-panel" role="tabpanel">
+        <div tabindex="0" role="region" aria-labelledby="leaf4-table-caption" class="table-wrapper">
+          <table class="data-table sortable">
+            <caption id="leaf4-table-caption">Four-Class Leaf Benchmark vs Published SOTA (n = 467)</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="string"><button type="button">Model / Pipeline</button></th>
+                <th scope="col" data-type="number" aria-sort="descending"><button type="button">Accuracy (%)</button></th>
+                <th scope="col" data-type="number"><button type="button">Macro-F1 (%)</button></th>
+                <th scope="col" data-type="string"><button type="button">Delta vs Published</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <strong>3-Model Probability Ensemble</strong>
+                  <span class="badge-apple green" style="margin-left:6px;">New SOTA</span>
+                </th>
+                <td data-label="Accuracy" data-value="87.37"><strong>87.37%</strong></td>
+                <td data-label="Macro-F1" data-value="89.20"><strong>89.20%</strong></td>
+                <td data-label="Delta"><strong>+0.29%</strong> above Mohanty et al. (87.08%)</td>
+              </tr>
+              <tr>
+                <th scope="row">Published Baseline (Mohanty et al., 2026)</th>
+                <td data-label="Accuracy" data-value="87.08">87.08%</td>
+                <td data-label="Macro-F1" data-value="0.0">-</td>
+                <td data-label="Delta">Reference literature baseline</td>
+              </tr>
+              <tr>
+                <th scope="row">ConvNeXt-Tiny (Single)</th>
+                <td data-label="Accuracy" data-value="86.94">86.94%</td>
+                <td data-label="Macro-F1" data-value="88.86">88.86%</td>
+                <td data-label="Delta">-0.14% (within 1 image error margin)</td>
+              </tr>
+              <tr>
+                <th scope="row">Swin-Tiny</th>
+                <td data-label="Accuracy" data-value="84.37">84.37%</td>
+                <td data-label="Macro-F1" data-value="86.63">86.63%</td>
+                <td data-label="Delta">-2.71%</td>
+              </tr>
+              <tr>
+                <th scope="row">MobileViT-v2-100</th>
+                <td data-label="Accuracy" data-value="84.15">84.15%</td>
+                <td data-label="Macro-F1" data-value="86.49">86.49%</td>
+                <td data-label="Delta">-2.93% (with 6x fewer parameters)</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 3: 4-Class UAV Table -->
+      <div id="tab-uav4" class="tab-panel" role="tabpanel">
+        <div tabindex="0" role="region" aria-labelledby="uav4-table-caption" class="table-wrapper">
+          <table class="data-table sortable">
+            <caption id="uav4-table-caption">Four-Class UAV Aerial Canopy Benchmark (n = 567)</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="string"><button type="button">Model</button></th>
+                <th scope="col" data-type="number" aria-sort="descending"><button type="button">Accuracy (%)</button></th>
+                <th scope="col" data-type="number"><button type="button">Macro-F1 (%)</button></th>
+                <th scope="col" data-type="number"><button type="button">Test Errors</button></th>
+                <th scope="col" data-type="string"><button type="button">Published Delta</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">
+                  <strong>MobileViT-v2-100</strong>
+                  <span class="badge-apple green" style="margin-left:6px;">Top UAV</span>
+                </th>
+                <td data-label="Accuracy" data-value="99.47"><strong>99.47%</strong></td>
+                <td data-label="Macro-F1" data-value="99.57"><strong>99.57%</strong></td>
+                <td data-label="Errors" data-value="3"><strong>3 errors</strong></td>
+                <td data-label="Delta"><strong>+0.17% to +0.32%</strong> over literature</td>
+              </tr>
+              <tr>
+                <th scope="row">Swin-Tiny</th>
+                <td data-label="Accuracy" data-value="99.29">99.29%</td>
+                <td data-label="Macro-F1" data-value="99.43">99.43%</td>
+                <td data-label="Errors" data-value="4">4 errors</td>
+                <td data-label="Delta">Matches published high (99.30%)</td>
+              </tr>
+              <tr>
+                <th scope="row">Published Reference (Shinde et al., 2026)</th>
+                <td data-label="Accuracy" data-value="99.30">99.30%</td>
+                <td data-label="Macro-F1" data-value="0.0">-</td>
+                <td data-label="Errors" data-value="4">4 errors</td>
+                <td data-label="Delta">Previous reference benchmark</td>
+              </tr>
+              <tr>
+                <th scope="row">ConvNeXt-Tiny</th>
+                <td data-label="Accuracy" data-value="98.77">98.77%</td>
+                <td data-label="Macro-F1" data-value="99.00">99.00%</td>
+                <td data-label="Errors" data-value="7">7 errors</td>
+                <td data-label="Delta">-0.53%</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 4: Seed Variance Table -->
+      <div id="tab-seeds" class="tab-panel" role="tabpanel">
+        <div tabindex="0" role="region" aria-labelledby="seeds-caption" class="table-wrapper">
+          <table class="data-table sortable">
+            <caption id="seeds-caption">Seed Variance on 6-Class Task (Seeds 42, 43, 44)</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="string"><button type="button">Architecture</button></th>
+                <th scope="col" data-type="number" aria-sort="descending"><button type="button">Mean Macro-F1 (%)</button></th>
+                <th scope="col" data-type="number"><button type="button">Std Deviation</button></th>
+                <th scope="col" data-type="string"><button type="button">Min–Max Range</button></th>
+                <th scope="col" data-type="string"><button type="button">Ranking Flip</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">ConvNeXt-Tiny</th>
+                <td data-label="Mean F1" data-value="74.17"><strong>74.17%</strong></td>
+                <td data-label="SD" data-value="1.69">&plusmn;1.69</td>
+                <td data-label="Range">72.47 – 75.85%</td>
+                <td data-label="Flip">Rank 1 at seeds 42, 43</td>
+              </tr>
+              <tr>
+                <th scope="row">MobileViT-v2-100</th>
+                <td data-label="Mean F1" data-value="73.12">73.12%</td>
+                <td data-label="SD" data-value="2.07">&plusmn;2.07</td>
+                <td data-label="Range">70.73 – 74.47%</td>
+                <td data-label="Flip"><strong style="color:var(--system-green);">Rank 1 at seed 44 (74.47%)</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">Swin-Tiny</th>
+                <td data-label="Mean F1" data-value="72.21">72.21%</td>
+                <td data-label="SD" data-value="1.71">&plusmn;1.71</td>
+                <td data-label="Range">71.13 – 74.18%</td>
+                <td data-label="Flip">Rank 2 at seed 43</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tab 5: Edge Compute Table -->
+      <div id="tab-edge" class="tab-panel" role="tabpanel">
+        <div tabindex="0" role="region" aria-labelledby="edge-caption" class="table-wrapper">
+          <table class="data-table sortable">
+            <caption id="edge-caption">Edge Hardware Profiling on RTX 4050 (Native 320&times;320, torch.inference_mode)</caption>
+            <thead>
+              <tr>
+                <th scope="col" data-type="string"><button type="button">Model</button></th>
+                <th scope="col" data-type="number"><button type="button">Parameters (M)</button></th>
+                <th scope="col" data-type="number"><button type="button">GFLOPs @ 224px</button></th>
+                <th scope="col" data-type="number"><button type="button">GFLOPs @ 320px</button></th>
+                <th scope="col" data-type="number"><button type="button">FP32 Latency @ 320px</button></th>
+                <th scope="col" data-type="number"><button type="button">FP16 Latency @ 320px</button></th>
+                <th scope="col" data-type="number"><button type="button">Peak VRAM (MB)</button></th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">MobileViT-v2-100</th>
+                <td data-label="Params" data-value="4.39"><strong>4.39 M</strong></td>
+                <td data-label="GFLOPs @224" data-value="1.46"><strong>1.46</strong></td>
+                <td data-label="GFLOPs @320" data-value="2.92"><strong>2.92</strong></td>
+                <td data-label="FP32 Lat" data-value="11.16">11.16 ms</td>
+                <td data-label="FP16 Lat" data-value="11.05">11.05 ms</td>
+                <td data-label="Peak VRAM" data-value="60.7"><strong>60.7 MB</strong></td>
+              </tr>
+              <tr>
+                <th scope="row">ConvNeXt-Tiny</th>
+                <td data-label="Params" data-value="27.82">27.82 M</td>
+                <td data-label="GFLOPs @224" data-value="4.47">4.47</td>
+                <td data-label="GFLOPs @320" data-value="9.12">9.12</td>
+                <td data-label="FP32 Lat" data-value="6.92"><strong>6.92 ms</strong></td>
+                <td data-label="FP16 Lat" data-value="6.30"><strong>6.30 ms</strong></td>
+                <td data-label="Peak VRAM" data-value="140.7">140.7 MB</td>
+              </tr>
+              <tr>
+                <th scope="row">Swin-Tiny</th>
+                <td data-label="Params" data-value="27.52">27.52 M</td>
+                <td data-label="GFLOPs @224" data-value="4.50">4.50</td>
+                <td data-label="GFLOPs @320" data-value="9.93">9.93</td>
+                <td data-label="FP32 Lat" data-value="14.53">14.53 ms</td>
+                <td data-label="FP16 Lat" data-value="18.25">18.25 ms</td>
+                <td data-label="Peak VRAM" data-value="146.8">146.8 MB</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Diagnostics & Confusion Matrix Explorer -->
+  <section id="diagnostics" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Per-Class Analysis</span>
+        <h2 class="section-title">Diagnostic Pathology &amp; Error Audit</h2>
+        <p class="section-subtitle">
+          Interactively examine the confusion matrix and understand why visual similarity between rust pustules, Septoria lesions, and pest chewing confuses even deep classifiers.
+        </p>
+      </div>
+
+      <div class="card-inset">
+        <!-- Matrix Controls Toolbar -->
+        <div style="display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:16px; margin-bottom:20px; padding-bottom:16px; border-bottom:0.5px solid var(--system-separator);">
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label for="cmModelSelect" style="font-size:0.8125rem; font-weight:600; color:var(--system-text-secondary); text-transform:uppercase;">Architecture:</label>
+            <div id="cmModelSegmented" class="segmented-control" role="tablist">
+              <button class="active" data-value="convnext_tiny" role="tab" aria-selected="true" type="button">ConvNeXt-Tiny</button>
+              <button data-value="mobilevitv2_100" role="tab" aria-selected="false" type="button">MobileViT-v2</button>
+              <button data-value="swin_t" role="tab" aria-selected="false" type="button">Swin-T</button>
+            </div>
+            <!-- Hidden native select for script compatibility -->
+            <select id="cmModelSelect" style="display:none;">
+              <option value="convnext_tiny" selected>ConvNeXt-Tiny</option>
+              <option value="mobilevitv2_100">MobileViT-v2</option>
+              <option value="swin_t">Swin-T</option>
+            </select>
+          </div>
+
+          <div style="display:flex; align-items:center; gap:10px;">
+            <label for="cmModeSelect" style="font-size:0.8125rem; font-weight:600; color:var(--system-text-secondary); text-transform:uppercase;">Metric:</label>
+            <div id="cmModeSegmented" class="segmented-control" role="tablist">
+              <button class="active" data-value="norm" role="tab" aria-selected="true" type="button">Normalized Recall (%)</button>
+              <button data-value="raw" role="tab" aria-selected="false" type="button">Raw Image Count</button>
+            </div>
+            <select id="cmModeSelect" style="display:none;">
+              <option value="norm" selected>Normalized Recall</option>
+              <option value="raw">Raw Count</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Rendered Matrix -->
+        <div id="cmTableContainer" style="overflow-x:auto; padding:10px 0;">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+
+      <div class="grid-2" style="margin-top:24px;">
+        <!-- Per-Class F1 Inset -->
+        <div class="card-inset">
+          <h3 style="font-size:1.15rem; margin-bottom:12px;">Per-Class F1 Score Breakdown (%)</h3>
+          <div tabindex="0" role="region" aria-labelledby="perclass-caption" class="table-wrapper">
+            <table class="data-table">
+              <caption id="perclass-caption">Held-Out Test Set Per-Class F1 (n = 554)</caption>
+              <thead>
+                <tr>
+                  <th scope="col">Condition</th>
+                  <th scope="col">Test (n)</th>
+                  <th scope="col">ConvNeXt-T</th>
+                  <th scope="col">MobileViT-v2</th>
+                  <th scope="col">Swin-T</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row">Healthy</th>
+                  <td data-label="n">41</td>
+                  <td data-label="ConvNeXt"><strong>100.0%</strong></td>
+                  <td data-label="MobileViT"><strong>100.0%</strong></td>
+                  <td data-label="Swin">98.8%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Mosaic virus</th>
+                  <td data-label="n">141</td>
+                  <td data-label="ConvNeXt"><strong>88.3%</strong></td>
+                  <td data-label="MobileViT">85.5%</td>
+                  <td data-label="Swin">84.4%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Soybean rust</th>
+                  <td data-label="n">169</td>
+                  <td data-label="ConvNeXt"><strong>76.6%</strong></td>
+                  <td data-label="MobileViT"><strong>76.6%</strong></td>
+                  <td data-label="Swin">70.7%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Pest attack</th>
+                  <td data-label="n">116</td>
+                  <td data-label="ConvNeXt"><strong>74.1%</strong></td>
+                  <td data-label="MobileViT">71.4%</td>
+                  <td data-label="Swin">67.8%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Frog-eye leaf spot</th>
+                  <td data-label="n">34</td>
+                  <td data-label="ConvNeXt">59.7%</td>
+                  <td data-label="MobileViT"><strong>60.0%</strong></td>
+                  <td data-label="Swin">52.9%</td>
+                </tr>
+                <tr>
+                  <th scope="row">Septoria brown spot</th>
+                  <td data-label="n">53</td>
+                  <td data-label="ConvNeXt"><strong>56.4%</strong></td>
+                  <td data-label="MobileViT">51.4%</td>
+                  <td data-label="Swin">52.2%</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <!-- Figure 12: Error Gallery -->
+        <div class="figure-frame">
+          <img src="assets/figures/fig12_error_gallery.png" alt="Fig 12: High-confidence error gallery" loading="lazy">
+          <div class="figure-caption">
+            <strong>Figure 3 &bull; Confident Misclassifications.</strong> Examination of the 9 most confident errors made by ConvNeXt-Tiny. All 9 involve pest attack, rust, or Septoria, confirming that insect chewing and mottled feeding patterns mimic viral mottle.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Executive Slide Deck Presentation -->
+  <section id="presentation" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Executive Briefing</span>
+        <h2 class="section-title">Keynote Presentation Deck (12 Slides)</h2>
+        <p class="section-subtitle">
+          Examine the complete verified defense presentation synced with the manuscript and clean hardware benchmarks. Use arrow keys or the thumbnail strip to navigate.
+        </p>
+      </div>
+
+      <div class="keynote-theater">
+        <div class="keynote-screen">
+          <img id="mainSlideImg" src="assets/slides/slide_001.png" alt="Slide 1 Preview">
+        </div>
+
+        <div class="keynote-bar">
+          <div>
+            <div id="slideCounter" style="font-size:0.75rem; color:#86868b; text-transform:uppercase;">Slide 1 of 12</div>
+            <div id="slideTitleText" class="keynote-title">Title: <strong>Soybean Leaf Disease Classification</strong></div>
+          </div>
+
+          <div style="display:flex; gap:8px;">
+            <button id="slidePrevBtn" class="btn btn-secondary btn-sm" type="button" disabled>Previous</button>
+            <button id="slideNextBtn" class="btn btn-secondary btn-sm" type="button">Next</button>
+            <button id="slideFullscreenBtn" class="btn btn-primary btn-sm" type="button">Fullscreen</button>
+          </div>
+        </div>
+
+        <div id="slideThumbsStrip" class="keynote-strip">
+          <!-- Populated by script.js -->
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Publication & Citations -->
+  <section id="publication" class="section">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-tag">Open Science</span>
+        <h2 class="section-title">Publication &amp; Citation</h2>
+        <p class="section-subtitle">
+          Full transparency and open science artifacts: frozen splits, per-image predictions, and raw execution logs accompany the submission.
+        </p>
+      </div>
+
+      <div class="grid-2">
+        <div class="card-inset">
+          <h3 style="font-size:1.25rem; margin-bottom:12px;">Manuscript Information</h3>
+          <p>
+            <strong>Title:</strong> Soybean Leaf Disease Classification
+          </p>
+          <p style="margin-top:8px;">
+            <strong>Target Journal:</strong> <em>Computers and Electronics in Agriculture</em> (Elsevier 3p layout, 14 pages).
+          </p>
+          <div style="margin-top:20px; display:flex; gap:10px; flex-wrap:wrap;">
+            <a href="assets/pdf/MHsoy2_manuscript.pdf" class="btn btn-primary" target="_blank" rel="noopener">
+              Download PDF (14 pages)
+            </a>
+            <a href="https://doi.org/10.17632/hkbgh5s3b7.1" class="btn btn-secondary" target="_blank" rel="noopener">
+              Dataset DOI: 10.17632/hkbgh5s3b7.1
+            </a>
+          </div>
+        </div>
+
+        <div class="doc-box">
+          <div class="doc-header">
+            <span class="doc-title">BibTeX Citation</span>
+            <button id="copyCitationBtn" class="btn btn-secondary btn-sm" type="button">
+              Copy BibTeX
+            </button>
+          </div>
+          <pre><code id="bibtexCode">@article{shinde2025dataset,
+  author  = {Shinde, Sayali and Attar, Vahida},
+  title   = {An {Indian} {UAV} and leaf image dataset for integrated crop health assessment of soybean crop},
+  journal = {Data in Brief},
+  volume  = {60},
+  pages   = {111517},
+  year    = {2025},
+  doi     = {10.1016/j.dib.2025.111517}
+}
+
+@article{mhsoy2benchmark2026,
+  title   = {Soybean Leaf Disease Classification},
+  journal = {Computers and Electronics in Agriculture},
+  year    = {2026},
+  note    = {Under Review}
+}</code></pre>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Native Modal Dialogs (HIG Sheets) -->
+  <dialog id="cameraModal" closedby="any" aria-labelledby="cameraModalTitle">
+    <div class="sheet-header">
+      <h3 id="cameraModalTitle">Camera Disease Capture</h3>
+      <form method="dialog">
+        <button id="btnCloseCamera" type="submit" class="btn-icon" aria-label="Close camera" autofocus>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="sheet-body">
+      <video id="cameraVideo" autoplay playsinline style="max-width:100%; max-height:55vh; border-radius:var(--radius-md);"></video>
+      <canvas id="cameraCanvas" style="display:none;"></canvas>
+    </div>
+    <div class="sheet-footer" style="display:flex; justify-content:space-between; align-items:center;">
+      <span style="font-size:0.8125rem; color:var(--system-text-tertiary);">Ensure leaf surface is well lit and centered</span>
+      <div style="display:flex; gap:8px;">
+        <form method="dialog"><button type="submit" class="btn btn-secondary btn-sm">Cancel</button></form>
+        <button id="btnCapturePhoto" class="btn btn-primary btn-sm" type="button">Snap &amp; Diagnose</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog id="imageLightboxModal" closedby="any" aria-labelledby="lightboxTitle">
+    <div class="sheet-header">
+      <h3 id="lightboxTitle">Detailed Inspection</h3>
+      <form method="dialog">
+        <button type="submit" class="btn-icon" aria-label="Close dialog" autofocus>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+            <line x1="18" y1="6" x2="6" y2="18"></line>
+            <line x1="6" y1="6" x2="18" y2="18"></line>
+          </svg>
+        </button>
+      </form>
+    </div>
+    <div class="sheet-body">
+      <img id="lightboxImg" src="assets/slides/slide_001.png" alt="Inspection View">
+    </div>
+    <div class="sheet-footer">
+      <form method="dialog">
+        <button type="submit" class="btn btn-secondary btn-sm">Done (Esc)</button>
+      </form>
+    </div>
+  </dialog>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-nav">
+        <a href="#studio">Recognition Studio</a>
+        <a href="#leaderboard">Leaderboard</a>
+        <a href="#methodology">Protocol</a>
+        <a href="#diagnostics">Diagnostics</a>
+        <a href="#presentation">Keynote Deck</a>
+        <a href="assets/pdf/MHsoy2_manuscript.pdf" target="_blank">Manuscript PDF</a>
+        <a href="https://doi.org/10.17632/hkbgh5s3b7.1" target="_blank">Mendeley Dataset</a>
+      </div>
+      <div class="footer-legal">
+        <div>&copy; 2026 MHsoy2 Benchmark Initiative. Open-source benchmark repository.</div>
+        <div>Accessible web interface with offline diagnosis fallback.</div>
+      </div>
+    </div>
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>
