@@ -1,0 +1,964 @@
+{
+  "shinde2025dataset": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.dib.2025.111517",
+    "title": "An Indian UAV and leaf image dataset for integrated crop health assessment of soybean crop",
+    "authors": [
+      "Shinde, Sayali",
+      "Attar, Vahida"
+    ],
+    "journal": "Data in Brief",
+    "volume": "60",
+    "pages": "111517",
+    "year": 2025
+  },
+  "mohanty2016using": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.3389/fpls.2016.01419",
+    "title": "Using Deep Learning for Image-Based Plant Disease Detection",
+    "authors": [
+      "Mohanty, Sharada P.",
+      "Hughes, David P.",
+      "Salathé, Marcel"
+    ],
+    "journal": "Frontiers in Plant Science",
+    "volume": "7",
+    "pages": "",
+    "year": 2016
+  },
+  "barbedo2018impact": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.compag.2018.08.013",
+    "title": "Impact of dataset size and variety on the effectiveness of deep learning and transfer learning for plant disease classification",
+    "authors": [
+      "Barbedo, Jayme Garcia Arnal"
+    ],
+    "journal": "Computers and Electronics in Agriculture",
+    "volume": "153",
+    "pages": "46-53",
+    "year": 2018
+  },
+  "ferentinos2018deep": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.compag.2018.01.009",
+    "title": "Deep learning models for plant disease detection and diagnosis",
+    "authors": [
+      "Ferentinos, Konstantinos P."
+    ],
+    "journal": "Computers and Electronics in Agriculture",
+    "volume": "145",
+    "pages": "311-318",
+    "year": 2018
+  },
+  "too2019comparative": {
+    "status": "VERIFIED_RECORD",
+    "doi": "10.1016/j.compag.2018.03.032",
+    "title": "A comparative study of fine-tuning deep learning models for plant disease identification",
+    "authors": [
+      "Too, Edna Chebet",
+      "Yujian, Li",
+      "Njuki, Sam",
+      "Yingchun, Liu"
+    ],
+    "journal": "Computers and Electronics in Agriculture",
+    "volume": "161",
+    "pages": "272–279",
+    "year": 2019
+  },
+  "kaufman2012leakage": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1145/2382577.2382579",
+    "title": "Leakage in data mining",
+    "authors": [
+      "Kaufman, Shachar",
+      "Rosset, Saharon",
+      "Perlich, Claudia",
+      "Stitelman, Ori"
+    ],
+    "journal": "ACM Transactions on Knowledge Discovery from Data",
+    "volume": "6",
+    "pages": "1-21",
+    "year": 2012
+  },
+  "roberts2017cross": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1111/ecog.02881",
+    "title": "Cross‐validation strategies for data with temporal, spatial, hierarchical, or phylogenetic structure",
+    "authors": [
+      "Roberts, David R.",
+      "Bahn, Volker",
+      "Ciuti, Simone",
+      "Boyce, Mark S.",
+      "Elith, Jane",
+      "Guillera‐Arroita, Gurutzeta",
+      "Hauenstein, Severin",
+      "Lahoz‐Monfort, José J.",
+      "Schröder, Boris",
+      "Thuiller, Wilfried",
+      "Warton, David I.",
+      "Wintle, Brendan A.",
+      "Hartig, Florian",
+      "Dormann, Carsten F."
+    ],
+    "journal": "Ecography",
+    "volume": "40",
+    "pages": "913-929",
+    "year": 2017
+  },
+  "mohanty2026multiscale": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1038/s41598-026-56162-9",
+    "title": "A multi-scale supervised contrastive framework for cross-domain soybean disease classification using leaf and UAV imagery",
+    "authors": [
+      "Mohanty, Shreeya Smita",
+      "Maheshwari, Vaibhav",
+      "Aithal, Prakash K.",
+      "Jathanna, Roshan David"
+    ],
+    "journal": "Scientific Reports",
+    "volume": "16",
+    "pages": "",
+    "year": 2026
+  },
+  "barbedo2019plant": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.biosystemseng.2019.02.002",
+    "title": "Plant disease identification from individual lesions and spots using deep learning",
+    "authors": [
+      "Arnal Barbedo, Jayme Garcia"
+    ],
+    "journal": "Biosystems Engineering",
+    "volume": "180",
+    "pages": "96-107",
+    "year": 2019
+  },
+  "singh2020plantdoc": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1145/3371158.3371196",
+    "title": "PlantDoc",
+    "authors": [
+      "Singh, Davinder",
+      "Jain, Naman",
+      "Jain, Pranjali",
+      "Kayal, Pratik",
+      "Kumawat, Sudhakar",
+      "Batra, Nipun"
+    ],
+    "journal": "Proceedings of the 7th ACM IKDD CoDS and 25th COMAD",
+    "volume": "",
+    "pages": "249-253",
+    "year": 2020
+  },
+  "atila2021plant": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.ecoinf.2020.101182",
+    "title": "Plant leaf disease classification using EfficientNet deep learning model",
+    "authors": [
+      "Atila, Ümit",
+      "Uçar, Murat",
+      "Akyol, Kemal",
+      "Uçar, Emine"
+    ],
+    "journal": "Ecological Informatics",
+    "volume": "61",
+    "pages": "101182",
+    "year": 2021
+  },
+  "karthik2020attention": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.asoc.2019.105933",
+    "title": "Attention embedded residual CNN for disease detection in tomato leaves",
+    "authors": [
+      "Karthik, R.",
+      "Hariharan, M.",
+      "Anand, Sundar",
+      "Mathikshara, Priyanka",
+      "Johnson, Annie",
+      "Menaka, R."
+    ],
+    "journal": "Applied Soft Computing",
+    "volume": "86",
+    "pages": "105933",
+    "year": 2020
+  },
+  "shinde2026spgt": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/ACCESS.2026.3701278",
+    "title": "A Data-Centric SPGT-ConvTransformer Framework for UAV-Based Soybean Disease Classification",
+    "authors": [
+      "Shinde, Sayali",
+      "Attar, Vahida Z."
+    ],
+    "journal": "IEEE Access",
+    "volume": "14",
+    "pages": "87881-87898",
+    "year": 2026
+  },
+  "nath2026smart": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/ESIC68176.2026.11495636",
+    "title": "Smart Farming Using Deep Learning: Detection of Soybean Leaf Disease from UAV-Captured Images",
+    "authors": [
+      "Nath, Swarnali",
+      "Biswas, Saroj Kr.",
+      "Majumdar, Sounak",
+      "Kumar, Kunal",
+      "Acharjee, Tapodhir"
+    ],
+    "journal": "2026 International Conference on Emerging Systems and Intelligent Computing (ESIC)",
+    "volume": "",
+    "pages": "109-114",
+    "year": 2026
+  },
+  "deng2009imagenet": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/CVPR.2009.5206848",
+    "title": "ImageNet: A large-scale hierarchical image database",
+    "authors": [
+      "Deng, Jia",
+      "Dong, Wei",
+      "Socher, Richard",
+      "Li, Li-Jia",
+      "Kai Li, ",
+      "Li Fei-Fei, "
+    ],
+    "journal": "2009 IEEE Conference on Computer Vision and Pattern Recognition",
+    "volume": "",
+    "pages": "248-255",
+    "year": 2009
+  },
+  "mcnemar1947note": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1007/BF02295996",
+    "title": "Note on the Sampling Error of the Difference Between Correlated Proportions or Percentages",
+    "authors": [
+      "McNemar, Quinn"
+    ],
+    "journal": "Psychometrika",
+    "volume": "12",
+    "pages": "153-157",
+    "year": 1947
+  },
+  "dietterich1998approximate": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1162/089976698300017197",
+    "title": "Approximate Statistical Tests for Comparing Supervised Classification Learning Algorithms",
+    "authors": [
+      "Dietterich, Thomas G."
+    ],
+    "journal": "Neural Computation",
+    "volume": "10",
+    "pages": "1895-1923",
+    "year": 1998
+  },
+  "geirhos2020shortcut": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1038/s42256-020-00257-z",
+    "title": "Shortcut learning in deep neural networks",
+    "authors": [
+      "Geirhos, Robert",
+      "Jacobsen, Jörn-Henrik",
+      "Michaelis, Claudio",
+      "Zemel, Richard",
+      "Brendel, Wieland",
+      "Bethge, Matthias",
+      "Wichmann, Felix A."
+    ],
+    "journal": "Nature Machine Intelligence",
+    "volume": "2",
+    "pages": "665-673",
+    "year": 2020
+  },
+  "selvaraju2017gradcam": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/ICCV.2017.74",
+    "title": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization",
+    "authors": [
+      "Selvaraju, Ramprasaath R.",
+      "Cogswell, Michael",
+      "Das, Abhishek",
+      "Vedantam, Ramakrishna",
+      "Parikh, Devi",
+      "Batra, Dhruv"
+    ],
+    "journal": "2017 IEEE International Conference on Computer Vision (ICCV)",
+    "volume": "",
+    "pages": "618-626",
+    "year": 2017
+  },
+  "northcutt2021confident": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1613/jair.1.12125",
+    "title": "Confident Learning: Estimating Uncertainty in Dataset Labels",
+    "authors": [
+      "Northcutt, Curtis",
+      "Jiang, Lu",
+      "Chuang, Isaac"
+    ],
+    "journal": "Journal of Artificial Intelligence Research",
+    "volume": "70",
+    "pages": "1373-1411",
+    "year": 2021
+  },
+  "lin2017focal": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/ICCV.2017.324",
+    "title": "Focal Loss for Dense Object Detection",
+    "authors": [
+      "Lin, Tsung-Yi",
+      "Goyal, Priya",
+      "Girshick, Ross",
+      "He, Kaiming",
+      "Dollar, Piotr"
+    ],
+    "journal": "2017 IEEE International Conference on Computer Vision (ICCV)",
+    "volume": "",
+    "pages": "2999-3007",
+    "year": 2017
+  },
+  "cui2019classbalanced": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/CVPR.2019.00949",
+    "title": "Class-Balanced Loss Based on Effective Number of Samples",
+    "authors": [
+      "Cui, Yin",
+      "Jia, Menglin",
+      "Lin, Tsung-Yi",
+      "Song, Yang",
+      "Belongie, Serge"
+    ],
+    "journal": "2019 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "volume": "",
+    "pages": "9260-9269",
+    "year": 2019
+  },
+  "nadeau2003inference": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1023/A:1024068626366",
+    "title": "Inference for the Generalization Error",
+    "authors": [
+      "Nadeau, Claude",
+      "Bengio, Yoshua"
+    ],
+    "journal": "Machine Learning",
+    "volume": "52",
+    "pages": "239-281",
+    "year": 2003
+  },
+  "bouckaert2004evaluating": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1007/978-3-540-24775-3_3",
+    "title": "Evaluating the Replicability of Significance Tests for Comparing Learning Algorithms",
+    "authors": [
+      "Bouckaert, Remco R.",
+      "Frank, Eibe"
+    ],
+    "journal": "Lecture Notes in Computer Science",
+    "volume": "",
+    "pages": "3-12",
+    "year": 2004
+  },
+  "he2016deep": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/CVPR.2016.90",
+    "title": "Deep Residual Learning for Image Recognition",
+    "authors": [
+      "He, Kaiming",
+      "Zhang, Xiangyu",
+      "Ren, Shaoqing",
+      "Sun, Jian"
+    ],
+    "journal": "2016 IEEE Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "volume": "",
+    "pages": "770-778",
+    "year": 2016
+  },
+  "tu2022maxvit": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1007/978-3-031-20053-3_27",
+    "title": "MaxViT: Multi-axis Vision Transformer",
+    "authors": [
+      "Tu, Zhengzhong",
+      "Talebi, Hossein",
+      "Zhang, Han",
+      "Yang, Feng",
+      "Milanfar, Peyman",
+      "Bovik, Alan",
+      "Li, Yinxiao"
+    ],
+    "journal": "Lecture Notes in Computer Science",
+    "volume": "",
+    "pages": "459-479",
+    "year": 2022
+  },
+  "matthews1975comparison": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/0005-2795(75)90109-9",
+    "title": "Comparison of the predicted and observed secondary structure of T4 phage lysozyme",
+    "authors": [
+      "Matthews, B.W."
+    ],
+    "journal": "Biochimica et Biophysica Acta (BBA) - Protein Structure",
+    "volume": "405",
+    "pages": "442-451",
+    "year": 1975
+  },
+  "cohen1960coefficient": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1177/001316446002000104",
+    "title": "A Coefficient of Agreement for Nominal Scales",
+    "authors": [
+      "Cohen, Jacob"
+    ],
+    "journal": "Educational and Psychological Measurement",
+    "volume": "20",
+    "pages": "37-46",
+    "year": 1960
+  },
+  "wightman2019timm": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.5281/zenodo.4414861",
+    "title": "rwightman/pytorch-image-models: v0.8.10dev0 Release",
+    "authors": [
+      "Wightman, Ross",
+      "Raw, Nathan",
+      "Soare, Alexander",
+      "Arora, Aman",
+      "Ha, Chris",
+      "Reich, Christoph",
+      "Guan, Fredo",
+      "Kaczmarzyk, Jakub",
+      ", ",
+      ", Mike",
+      ", ",
+      ", ",
+      "Rizin, Mohammed",
+      ", ",
+      "Kertész, Csaba",
+      ", ",
+      "Cucurull, Guillem",
+      ", ",
+      ", ",
+      "Tatsunami, Yuki",
+      "Lavin, Andrew",
+      ", ",
+      "Hollemans, Matthijs",
+      "Rashad, Mohamed",
+      "Sameni, Sepehr",
+      "Shults, Vyacheslav",
+      ", ",
+      "Wang, Xiao",
+      ", ",
+      "Uchida, Yusuke"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2023
+  },
+  "friedman1937use": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1080/01621459.1937.10503522",
+    "title": "The Use of Ranks to Avoid the Assumption of Normality Implicit in the Analysis of Variance",
+    "authors": [
+      "Friedman, Milton"
+    ],
+    "journal": "Journal of the American Statistical Association",
+    "volume": "32",
+    "pages": "675-701",
+    "year": 1937
+  },
+  "sandler2018mobilenetv2": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/CVPR.2018.00474",
+    "title": "MobileNetV2: Inverted Residuals and Linear Bottlenecks",
+    "authors": [
+      "Sandler, Mark",
+      "Howard, Andrew",
+      "Zhu, Menglong",
+      "Zhmoginov, Andrey",
+      "Chen, Liang-Chieh"
+    ],
+    "journal": "2018 IEEE/CVF Conference on Computer Vision and Pattern Recognition",
+    "volume": "",
+    "pages": "4510-4520",
+    "year": 2018
+  },
+  "howard2019searching": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/ICCV.2019.00140",
+    "title": "Searching for MobileNetV3",
+    "authors": [
+      "Howard, Andrew",
+      "Sandler, Mark",
+      "Chen, Bo",
+      "Wang, Weijun",
+      "Chen, Liang-Chieh",
+      "Tan, Mingxing",
+      "Chu, Grace",
+      "Vasudevan, Vijay",
+      "Zhu, Yukun",
+      "Pang, Ruoming",
+      "Adam, Hartwig",
+      "Le, Quoc"
+    ],
+    "journal": "2019 IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "volume": "",
+    "pages": "1314-1324",
+    "year": 2019
+  },
+  "liu2021swin": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/ICCV48922.2021.00986",
+    "title": "Swin Transformer: Hierarchical Vision Transformer using Shifted Windows",
+    "authors": [
+      "Liu, Ze",
+      "Lin, Yutong",
+      "Cao, Yue",
+      "Hu, Han",
+      "Wei, Yixuan",
+      "Zhang, Zheng",
+      "Lin, Stephen",
+      "Guo, Baining"
+    ],
+    "journal": "2021 IEEE/CVF International Conference on Computer Vision (ICCV)",
+    "volume": "",
+    "pages": "9992-10002",
+    "year": 2021
+  },
+  "liu2022convnet": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/CVPR52688.2022.01167",
+    "title": "A ConvNet for the 2020s",
+    "authors": [
+      "Liu, Zhuang",
+      "Mao, Hanzi",
+      "Wu, Chao-Yuan",
+      "Feichtenhofer, Christoph",
+      "Darrell, Trevor",
+      "Xie, Saining"
+    ],
+    "journal": "2022 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "volume": "",
+    "pages": "11966-11976",
+    "year": 2022
+  },
+  "woo2023convnextv2": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/CVPR52729.2023.01548",
+    "title": "ConvNeXt V2: Co-designing and Scaling ConvNets with Masked Autoencoders",
+    "authors": [
+      "Woo, Sanghyun",
+      "Debnath, Shoubhik",
+      "Hu, Ronghang",
+      "Chen, Xinlei",
+      "Liu, Zhuang",
+      "Kweon, In So",
+      "Xie, Saining"
+    ],
+    "journal": "2023 IEEE/CVF Conference on Computer Vision and Pattern Recognition (CVPR)",
+    "volume": "",
+    "pages": "16133-16142",
+    "year": 2023
+  },
+  "karlekar2020soynet": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.compag.2020.105342",
+    "title": "SoyNet: Soybean leaf diseases classification",
+    "authors": [
+      "Karlekar, Aditya",
+      "Seal, Ayan"
+    ],
+    "journal": "Computers and Electronics in Agriculture",
+    "volume": "172",
+    "pages": "105342",
+    "year": 2020
+  },
+  "elfatimi2022beans": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/ACCESS.2022.3142817",
+    "title": "Beans Leaf Diseases Classification Using MobileNet Models",
+    "authors": [
+      "Elfatimi, Elhoucine",
+      "Eryigit, Recep",
+      "Elfatimi, Lahcen"
+    ],
+    "journal": "IEEE Access",
+    "volume": "10",
+    "pages": "9471-9482",
+    "year": 2022
+  },
+  "bevers2022asdid": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.compag.2022.107449",
+    "title": "Soybean disease identification using original field images and transfer learning with convolutional neural networks",
+    "authors": [
+      "Bevers, Noah",
+      "Sikora, Edward J.",
+      "Hardy, Nate B."
+    ],
+    "journal": "Computers and Electronics in Agriculture",
+    "volume": "203",
+    "pages": "107449",
+    "year": 2022
+  },
+  "wu2023improved": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1038/s41598-023-46492-3",
+    "title": "A classification method for soybean leaf diseases based on an improved ConvNeXt model",
+    "authors": [
+      "Wu, Qinghai",
+      "Ma, Xiao",
+      "Liu, Haifeng",
+      "Bi, Cunguang",
+      "Yu, Helong",
+      "Liang, Meijing",
+      "Zhang, Jicheng",
+      "Li, Qi",
+      "Tang, You",
+      "Ye, Guanshi"
+    ],
+    "journal": "Scientific Reports",
+    "volume": "13",
+    "pages": "",
+    "year": 2023
+  },
+  "zhang2023longtail": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1109/TPAMI.2023.3268118",
+    "title": "Deep Long-Tailed Learning: A Survey",
+    "authors": [
+      "Zhang, Yifan",
+      "Kang, Bingyi",
+      "Hooi, Bryan",
+      "Yan, Shuicheng",
+      "Feng, Jiashi"
+    ],
+    "journal": "IEEE Transactions on Pattern Analysis and Machine Intelligence",
+    "volume": "45",
+    "pages": "10795-10816",
+    "year": 2023
+  },
+  "vallabhajosyula2024hierarchical": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.heliyon.2024.e29912",
+    "title": "A novel hierarchical framework for plant leaf disease detection using residual vision transformer",
+    "authors": [
+      "Vallabhajosyula, Sasikala",
+      "Sistla, Venkatramaphanikumar",
+      "Kolli, Venkata Krishna Kishore"
+    ],
+    "journal": "Heliyon",
+    "volume": "10",
+    "pages": "e29912",
+    "year": 2024
+  },
+  "zhu2024uav": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.3389/fpls.2024.1435016",
+    "title": "Intelligent agriculture: deep learning in UAV-based remote sensing imagery for crop diseases and pests detection",
+    "authors": [
+      "Zhu, Hongyan",
+      "Lin, Chengzhi",
+      "Liu, Gengqi",
+      "Wang, Dani",
+      "Qin, Shuai",
+      "Li, Anjie",
+      "Xu, Jun-Li",
+      "He, Yong"
+    ],
+    "journal": "Frontiers in Plant Science",
+    "volume": "15",
+    "pages": "",
+    "year": 2024
+  },
+  "duhan2025lightweight": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1016/j.cpb.2025.100459",
+    "title": "RTR_Lite_MobileNetV2: A lightweight and efficient model for plant disease detection and classification",
+    "authors": [
+      "Duhan, Sangeeta",
+      "Gulia, Preeti",
+      "Gill, Nasib Singh",
+      "Narwal, Ekta"
+    ],
+    "journal": "Current Plant Biology",
+    "volume": "42",
+    "pages": "100459",
+    "year": 2025
+  },
+  "holm1979simple": {
+    "status": "VERIFIED_RECORD",
+    "doi": "",
+    "title": "A Simple Sequentially Rejective Multiple Test Procedure",
+    "authors": [
+      "Holm, Sture"
+    ],
+    "journal": "Scandinavian Journal of Statistics",
+    "volume": "6",
+    "pages": "65-70",
+    "year": 1979
+  },
+  "efron1993bootstrap": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.1201/9780429246593",
+    "title": "An Introduction to the Bootstrap",
+    "authors": [
+      "Efron, Bradley",
+      "Tibshirani, R.J."
+    ],
+    "journal": [],
+    "volume": "",
+    "pages": "",
+    "year": 1994
+  },
+  "hughes2015open": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.1511.08060",
+    "title": "An open access repository of images on plant health to enable the development of mobile disease diagnostics",
+    "authors": [
+      "Hughes, David. P.",
+      "Salathe, Marcel"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2015,
+    "note_venue": "arXiv:1511.08060"
+  },
+  "tan2019efficientnet": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.1905.11946",
+    "title": "EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks",
+    "authors": [
+      "Tan, Mingxing",
+      "Le, Quoc V."
+    ],
+    "journal": "arXiv",
+    "volume": "",
+    "pages": "",
+    "year": 2019,
+    "note_venue": "ICML 2019"
+  },
+  "mehta2022mobilevit": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.2110.02178",
+    "title": "MobileViT: Light-weight, General-purpose, and Mobile-friendly Vision Transformer",
+    "authors": [
+      "Mehta, Sachin",
+      "Rastegari, Mohammad"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2021,
+    "note_venue": "ICLR 2022"
+  },
+  "mehta2023separable": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.2206.02680",
+    "title": "Separable Self-attention for Mobile Vision Transformers",
+    "authors": [
+      "Mehta, Sachin",
+      "Rastegari, Mohammad"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2022,
+    "note_venue": "TMLR 2023"
+  },
+  "raghu2021vision": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.2108.08810",
+    "title": "Do Vision Transformers See Like Convolutional Neural Networks?",
+    "authors": [
+      "Raghu, Maithra",
+      "Unterthiner, Thomas",
+      "Kornblith, Simon",
+      "Zhang, Chiyuan",
+      "Dosovitskiy, Alexey"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2021,
+    "note_venue": "NeurIPS 2021"
+  },
+  "bouthillier2021accounting": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.2103.03098",
+    "title": "Accounting for Variance in Machine Learning Benchmarks",
+    "authors": [
+      "Bouthillier, Xavier",
+      "Delaunay, Pierre",
+      "Bronzi, Mirko",
+      "Trofimov, Assya",
+      "Nichyporuk, Brennan",
+      "Szeto, Justin",
+      "Sepah, Naz",
+      "Raff, Edward",
+      "Madan, Kanika",
+      "Voleti, Vikram",
+      "Kahou, Samira Ebrahimi",
+      "Michalski, Vincent",
+      "Serdyuk, Dmitriy",
+      "Arbel, Tal",
+      "Pal, Chris",
+      "Varoquaux, Gaël",
+      "Vincent, Pascal"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2021,
+    "note_venue": "MLSys 2021"
+  },
+  "noyan2022uncovering": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.2206.04374",
+    "title": "Uncovering bias in the PlantVillage dataset",
+    "authors": [
+      "Noyan, Mehmet Alican"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2022,
+    "note_venue": "arXiv:2206.04374"
+  },
+  "guo2017calibration": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.1706.04599",
+    "title": "On Calibration of Modern Neural Networks",
+    "authors": [
+      "Guo, Chuan",
+      "Pleiss, Geoff",
+      "Sun, Yu",
+      "Weinberger, Kilian Q."
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2017,
+    "note_venue": "ICML 2017"
+  },
+  "demsar2006statistical": {
+    "status": "VERIFIED_RECORD",
+    "doi": "",
+    "title": "Statistical comparisons of classifiers over multiple data sets",
+    "authors": [
+      "Demšar, Janez"
+    ],
+    "journal": "Journal of Machine Learning Research",
+    "volume": "7",
+    "pages": "1–30",
+    "year": 2006
+  },
+  "dosovitskiy2021image": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.2010.11929",
+    "title": "An Image is Worth 16x16 Words: Transformers for Image Recognition at Scale",
+    "authors": [
+      "Dosovitskiy, Alexey",
+      "Beyer, Lucas",
+      "Kolesnikov, Alexander",
+      "Weissenborn, Dirk",
+      "Zhai, Xiaohua",
+      "Unterthiner, Thomas",
+      "Dehghani, Mostafa",
+      "Minderer, Matthias",
+      "Heigold, Georg",
+      "Gelly, Sylvain",
+      "Uszkoreit, Jakob",
+      "Houlsby, Neil"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2020,
+    "note_venue": "ICLR 2021"
+  },
+  "touvron2021training": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.2012.12877",
+    "title": "Training data-efficient image transformers & distillation through attention",
+    "authors": [
+      "Touvron, Hugo",
+      "Cord, Matthieu",
+      "Douze, Matthijs",
+      "Massa, Francisco",
+      "Sablayrolles, Alexandre",
+      "Jégou, Hervé"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2020,
+    "note_venue": "ICML 2021"
+  },
+  "hendrycks2019benchmarking": {
+    "status": "VERIFIED_DOI_ORG",
+    "doi": "10.48550/arXiv.1903.12261",
+    "title": "Benchmarking Neural Network Robustness to Common Corruptions and Perturbations",
+    "authors": [
+      "Hendrycks, Dan",
+      "Dietterich, Thomas"
+    ],
+    "journal": "",
+    "volume": "",
+    "pages": "",
+    "year": 2019,
+    "note_venue": "ICLR 2019"
+  },
+  "nemenyi1963distribution": {
+    "status": "VERIFIED_RECORD",
+    "doi": "",
+    "title": "Distribution-free multiple comparisons",
+    "authors": [
+      "Nemenyi, Peter Bjorn"
+    ],
+    "journal": "Ph.D. thesis, Princeton University",
+    "volume": "",
+    "pages": "",
+    "year": 1963
+  },
+  "mendeley_hkbgh5s3b7": {
+    "status": "VERIFIED_MENDELEY_API",
+    "doi": "10.17632/hkbgh5s3b7.1",
+    "title": "MH-SoyaHealthVision: An Indian UAV and Leaf Image Dataset for Integrated Crop Health Assessment",
+    "authors": [
+      "Shinde, Sayali",
+      "Attar, Vahida"
+    ],
+    "year": "2024",
+    "version": 1,
+    "license": "CC BY 4.0"
+  },
+  "mendeley_6fhphxg297": {
+    "status": "VERIFIED_MENDELEY_API",
+    "doi": "10.17632/6fhphxg297.2",
+    "title": "Multi-Class Soybean Leaf Disease Dataset: Healthy and Diseased Leaf Images for Machine Learning",
+    "authors": [
+      "Thorwat, Madhuri",
+      "Magdum, Pranali",
+      "Jadhav, Shweta",
+      "Sutar, Anushka",
+      "Oswal, Riya"
+    ],
+    "year": "2026",
+    "version": 2,
+    "license": "CC BY 4.0"
+  },
+  "mendeley_bycbh73438": {
+    "status": "VERIFIED_MENDELEY_API",
+    "doi": "10.17632/bycbh73438.1",
+    "title": "Images of Soybean Leaves",
+    "authors": [
+      "Mignoni, Maria Eloisa"
+    ],
+    "year": "2021",
+    "version": 1,
+    "license": "CC BY 4.0"
+  }
+}

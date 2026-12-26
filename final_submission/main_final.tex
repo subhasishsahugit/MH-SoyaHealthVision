@@ -1,0 +1,59 @@
+\documentclass[3p,times,nopreprintline]{elsarticle}
+\usepackage[T1]{fontenc}
+\usepackage{amsmath,amssymb}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{array}
+\usepackage{url}
+\usepackage[colorlinks=true,allcolors=black,citecolor=blue,urlcolor=blue]{hyperref}
+\graphicspath{{figures/}}
+\journal{Computers and Electronics in Agriculture}
+
+\begin{document}
+\begin{frontmatter}
+\title{Acquisition-Bias Auditing, Session-Blocked Evaluation, and Hard-Class Analysis for Six-Class Soybean Leaf Disease Recognition}
+\author{Anonymous Author(s)\corref{cor1}}
+\cortext[cor1]{Double-blind peer review manuscript.}
+
+\begin{abstract}
+Reported accuracies for field soybean disease classification depend heavily on which diagnostic classes are retained and whether evaluation splits prevent acquisition-session leakage. We audit the MH-SoyaHealthVision collection (2,782 raw leaf photographs; 2,842 raw UAV frames) \cite{shinde2025dataset,mendeley_hkbgh5s3b7} and uncover three critical confounders. First, SHA-256 hashing removes 13 exact duplicate leaf files and 7 UAV files, with 13/13 leaf and 4/7 UAV pairs spanning conflicting class labels. Second, a 100.0\% EXIF hardware census of all 2,769 curated leaf images reveals complete camera separation: 204/204 healthy leaves were captured in 2023 on a Samsung SM-A135F (3.07~MB median), whereas 2,565/2,565 diseased leaves were captured in 2024 on a Samsung Galaxy F34 5G (1.91--1.98~MB median). Metadata-only classifiers achieve 88.17\% Healthy F1 (collapsing to 3.77\% after 1:1 re-encoding), while background-only CNNs with zero central leaf tissue still score 97.62\%--98.80\% Healthy F1. Third, across a full 5-fold $\times$ 3-seed cross-validation (90 runs), enforcing 0.00\% capture-date overlap reduces ConvNeXt-Tiny from 74.99\% to 72.92\% Macro-F1, Swin-Tiny from 74.62\% to 73.01\%, and MobileViT-v2 from 73.33\% to 72.07\% (Friedman $p=0.4493$). Zero-shot evaluation on $N=1{,}027$ external non-Samsung leaves \cite{singh2020plantdoc,mendeley_6fhphxg297,mendeley_bycbh73438} collapses Healthy Recall to 19.79\%--32.29\% on Motorola/Canon imagery. Calibrated $448\times 448$ Residual-HNSR fusion improves 5-fold ConvNeXt-Tiny Macro-F1 from 75.41\% to 76.21\% (+5.03~pp Frog-eye F1), OOF Confident Learning flags 8.34\% (231/2,769) disputed labels, and hardware profiling exposes an ONNX dynamic INT8 agreement collapse (20.76\%) for MobileViT-v2.
+\end{abstract}
+
+\begin{keyword}
+Soybean \sep leaf disease classification \sep acquisition bias \sep session-blocked CV \sep shortcut learning \sep calibration \sep external validation \sep edge deployment
+\end{keyword}
+\end{frontmatter}
+
+\section{Introduction}
+Soybean underpins oilseed production in Maharashtra ($\sim$3.8 million hectares), where foliar disease and insect damage reduce yields \cite{shinde2025dataset}. Prior benchmarks on MH-SoyaHealthVision dropped \textit{Septoria} brown spot and frog-eye leaf spot \cite{mohanty2026multiscale} or relied on image-level random splits \cite{too2019comparative,kaufman2012leakage,roberts2017cross,shinde2026spgt,nath2026smart}. We investigate four research questions spanning six-to-four class decomposition (RQ1), camera acquisition bias and session-blocked cross-validation plus external generalization (RQ2), nine-backbone comparisons and $448\times 448$ Hierarchical Necrotic-Spot Refinement (RQ3), and calibration, Grad-CAM deletion faithfulness, label-noise auditing, and ONNX deployment (RQ4).
+
+\section{Related Work}
+Plant disease recognition evolved from PlantVillage \cite{hughes2015open,mohanty2016using,ferentinos2018deep} and field benchmarks such as PlantDoc \cite{singh2020plantdoc,barbedo2018impact,barbedo2019plant} to soybean-specific CNN and transformer architectures \cite{karlekar2020soynet,elfatimi2022beans,bevers2022asdid,wu2023improved,zhang2023longtail,vallabhajosyula2024hierarchical,zhu2024uav,duhan2025lightweight}. Modern vision backbones encompass ConvNeXt \cite{liu2022convnet}, ConvNeXt V2 \cite{woo2023convnextv2}, Swin \cite{liu2021swin}, MobileViT-v2 \cite{mehta2022mobilevit,mehta2023separable}, ResNet-50 \cite{he2016deep}, EfficientNet \cite{tan2019efficientnet}, ViT \cite{dosovitskiy2021image}, DeiT \cite{touvron2021training}, and MaxViT \cite{tu2022maxvit}.
+
+\section{Data, EXIF Hardware Forensics, and Split Protocols}
+MH-SoyaHealthVision \cite{shinde2025dataset} provides 2,782 raw leaf images and 2,842 raw UAV frames (confirmed independently by HuggingFace AgML). SHA-256 hashing identifies 13 exact duplicate pairs in leaf (13/13 cross-class conflicts) and 7 in UAV (4/7 conflicts), yielding 2,769 leaf and 2,835 UAV images (Figs.~\ref{fig:ex}--\ref{fig:exif}). Full EXIF inspection across all 2,769 leaf images proves 204/204 healthy images came from a 2023 Samsung SM-A135F, while 2,565/2,565 diseased images came from a 2024 Samsung Galaxy F34 5G. Group-stratified splitting retains 95.67\% capture-date overlap in Fold~0, enabling metadata GBDTs to reach 88.17\% Healthy F1 (96.47\% with dates, collapsing to 3.77\% after 1:1 re-encoding). We construct strict 0.00\%-overlap session-blocked 5-fold splits via \texttt{StratifiedGroupKFold}.
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.95\linewidth]{fig01_class_examples.pdf}\caption{Representative $320\times 320$ samples across all six foliar classes.}\label{fig:ex}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig02_dataset_exif_splits.pdf}\caption{Class counts, 100\% EXIF hardware separation, and split session overlap.}\label{fig:exif}\end{figure}
+
+\section{Methodology}
+All models train for 15 epochs ($320\times 320$, batch 16, 2 warm-up + 13 cosine epochs, AdamW, AMP FP16) across five rotating folds ($f_{\text{test}}=f$, $f_{\text{val}}=(f+1)\bmod 5$) and three seeds (42, 43, 44). We compare Hard-HNSR and Val-calibrated Residual-HNSR ($448\times 448$ specialists with CB-Focal loss \cite{lin2017focal,cui2019classbalanced}), acquisition-invariant augmentation, 9 stress perturbations \cite{hendrycks2019benchmarking}, 1:1 re-encoding, leaf-only vs. background-only probes \cite{geirhos2020shortcut,noyan2022uncovering}, zero-shot external evaluation \cite{singh2020plantdoc,mendeley_6fhphxg297,mendeley_bycbh73438}, temperature scaling \cite{guo2017calibration}, Grad-CAM deletion AUC \cite{selvaraju2017gradcam}, OOF Confident Learning \cite{northcutt2021confident}, hardware profiling, and formal statistics \cite{friedman1937use,demsar2006statistical,nadeau2003inference,bouckaert2004evaluating,holm1979simple,mcnemar1947note}.
+
+\section{Results}
+Across 90 five-fold runs (Fig.~\ref{fig:cv}), session blocking drops Macro-F1 by 2.07~pp for ConvNeXt-Tiny (74.99\% to 72.92\%), 1.60~pp for Swin-Tiny (74.62\% to 73.01\%), and 1.27~pp for MobileViT-v2 (73.33\% to 72.07\%; Friedman $p=0.4493$). On Fold~0 (Figs.~\ref{fig:pc}--\ref{fig:base}), ViT-Small (75.67\%) and ResNet-50 (74.62\%) match ConvNeXt-Tiny (75.85%), while ConvNeXt-V2 recovers from 61.14\% (lr=3e-4) to 74.56\% at lr=1e-4. Background-only CNNs score 97.62\%--98.80\% Healthy F1, and external Healthy Recall collapses to 19.79\%--32.29\% on Motorola/Canon leaves (Fig.~\ref{fig:ext}). Calibrated Residual-HNSR lifts 5-fold ConvNeXt-Tiny Macro-F1 to 76.21\% (+5.03~pp Frog-eye F1, Fig.~\ref{fig:hnsr}). OOF Confident Learning flags 231/2,769 (8.34\%) disputed labels (0\% Healthy vs. 15.4\% Frog-eye), Grad-CAM deletion confirms MobileViT-v2 (+0.0918 gap, Fig.~\ref{fig:cam}), and ONNX profiling exposes MobileViT-v2 dynamic INT8 collapse (20.76\% agreement, 512.3~ms vs. 34.4~ms FP32, Fig.~\ref{fig:eff}).
+
+\begin{figure}[htbp]\centering\includegraphics[width=0.95\linewidth]{fig05_training_curves_verified.pdf}\caption{Verified per-epoch validation Macro-F1 curves from CSV logs.}\label{fig:tr}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.95\linewidth]{fig03_cv_group_vs_session.pdf}\caption{5-Fold $\times$ 3-Seed Group vs. Session-Blocked Macro-F1.}\label{fig:cv}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig04_confusion_and_perclass.pdf}\caption{Pooled OOF ($N=2{,}769$) per-class F1 and confusion matrix.}\label{fig:pc}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig06_controlled_6to4_and_baselines.pdf}\caption{Controlled 6-to-4 decomposition and 9-architecture leaderboard.}\label{fig:base}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig07_shortcut_and_external_proof.pdf}\caption{Stress perturbations, background-only probes, and external validation.}\label{fig:ext}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.95\linewidth]{fig08_hnsr_5fold_comparison.pdf}\caption{5-Fold HNSR and Calibrated Residual-HNSR comparison.}\label{fig:hnsr}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=0.75\linewidth]{fig09_gradcam_faithfulness.pdf}\caption{10-step Grad-CAM deletion AUC faithfulness ($n=120$).}\label{fig:cam}\end{figure}
+\begin{figure}[htbp]\centering\includegraphics[width=\linewidth]{fig10_efficiency_deployment.pdf}\caption{GMACs vs. true GFLOPs, GPU-busy fraction, and ONNX FP32 vs. INT8.}\label{fig:eff}\end{figure}
+
+\section{Discussion and Conclusion}
+Strict session-blocked evaluation, causal background probes, and $N=1{,}027$ zero-shot external validation confirm that camera hardware shortcuts drive 100\% in-domain Healthy F1 while necrotic spot confusion represents a genuine annotation ceiling (8.34\% disputed labels). Deploying MobileViT-v2 in FP32 ONNX (34.4~ms, 99.82\% agreement) avoids INT8 collapse.
+
+\bibliographystyle{elsarticle-num}
+\bibliography{references}
+\end{document}
