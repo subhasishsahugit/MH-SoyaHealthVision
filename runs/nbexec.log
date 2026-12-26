@@ -1,0 +1,1448 @@
+
+########## RUN START 2026-10-29 17:33:43 ##########
+
+===== CELL 2 START 2026-10-29 17:33:44 =====
+[*] Engine: PyTorch 2.14.1+cu130 | CUDA: True | Device: cuda
+[*] Workspace: D:\MHsoy2
+[*] Dataset  : D:\MH-SoyaHealthVision\MH-SoyaHealthVision An Indian UAV and Leaf Image Dataset for Integrated Crop Health Assessment
+[*] Compute Target: NVIDIA GeForce RTX 4050 Laptop GPU | VRAM: 6.00 GB | Compute Capability: sm_89
+----- CELL 2 DONE 17:33:53 -----
+
+===== CELL 4 START 2026-10-29 17:33:53 =====
+[+] Environment manifest written to runs/environment.txt
+----- CELL 4 DONE 17:33:53 -----
+
+===== CELL 6 START 2026-10-29 17:33:53 =====
+[+] Source dataset: D:\MH-SoyaHealthVision\MH-SoyaHealthVision An Indian UAV and Leaf Image Dataset for Integrated Crop Health Assessment
+  leaf pest_attack              582
+  leaf healthy                  204
+  leaf frog_eye_leaf_spot       169
+  leaf mosaic_virus             707
+  leaf rust                     852
+  leaf septoria_brown_spot      268
+  uav  healthy                  280
+  uav  pest_attack              790
+  uav  mosaic_virus             772
+  uav  rust                    1000
+
+[+] Materialized 5624 images under D:\MHsoy2\data\images
+
+Source image inventory:
+task  cls                
+leaf  frog_eye_leaf_spot      169
+      healthy                 204
+      mosaic_virus            707
+      pest_attack             582
+      rust                    852
+      septoria_brown_spot     268
+uav   healthy                 280
+      mosaic_virus            772
+      pest_attack             790
+      rust                   1000
+
+Total: 5624 images across 10 class folders
+----- CELL 6 DONE 17:34:30 -----
+
+===== CELL 8 START 2026-10-29 17:34:30 =====
+[*] Auditing 5624 images...
+  audited 500/5624 images
+  audited 1000/5624 images
+  audited 1500/5624 images
+  audited 2000/5624 images
+  audited 2500/5624 images
+  audited 3000/5624 images
+  audited 3500/5624 images
+  audited 4000/5624 images
+  audited 4500/5624 images
+  audited 5000/5624 images
+  audited 5500/5624 images
+
+Reconciliation against Shinde & Attar (Data in Brief 2025):
+                          archive  paper  delta
+leaf frog_eye_leaf_spot       169    222    -53
+     healthy                  204    204      0
+     mosaic_virus             707    707      0
+     pest_attack              582    582      0
+     rust                     852    852      0
+     septoria_brown_spot      268    268      0
+uav  healthy                  280    281     -1
+     mosaic_virus             772    773     -1
+     pest_attack              790    790      0
+     rust                    1000   1001     -1
+
+Discrepancy Note: Frog-eye leaf spot archive holds 169 images, 53 short of the published 222.
+----- CELL 8 DONE 17:34:34 -----
+
+===== CELL 10 START 2026-10-29 17:34:34 =====
+  SHA-256 500/5624
+  SHA-256 1000/5624
+  SHA-256 1500/5624
+  SHA-256 2000/5624
+  SHA-256 2500/5624
+  SHA-256 3000/5624
+  SHA-256 3500/5624
+  SHA-256 4000/5624
+  SHA-256 4500/5624
+  SHA-256 5000/5624
+  SHA-256 5500/5624
+[+] Exact byte-identical duplicates purged: 20
+  dHash 500/5604
+  dHash 1000/5604
+  dHash 1500/5604
+  dHash 2000/5604
+  dHash 2500/5604
+  dHash 3000/5604
+  dHash 3500/5604
+  dHash 4000/5604
+  dHash 4500/5604
+  dHash 5000/5604
+  dHash 5500/5604
+[+] Near-duplicate clusters (>1 image): 71
+
+[+] Zero-leakage verification passed. Folds successfully established:
+split  test  train  val
+task                   
+leaf    554   1661  554
+uav     567   1701  567
+----- CELL 10 DONE 17:39:45 -----
+
+===== CELL 12 START 2026-10-29 17:39:45 =====
+[*] Cache entries to generate: 5604
+  cache 500/5604
+  cache 1000/5604
+  cache 1500/5604
+  cache 2000/5604
+  cache 2500/5604
+  cache 3000/5604
+  cache 3500/5604
+  cache 4000/5604
+  cache 4500/5604
+  cache 5000/5604
+  cache 5500/5604
+[+] Resize cache ready: 5604 cached files (0.47 GB)
+----- CELL 12 DONE 17:43:26 -----
+
+===== CELL 14 START 2026-10-29 17:43:26 =====
+----- CELL 14 DONE 17:43:26 -----
+
+===== CELL 16 START 2026-10-29 17:43:26 =====
+----- CELL 16 DONE 17:43:26 -----
+
+===== CELL 18 START 2026-10-29 17:43:26 =====
+
+================================================================================
+     BENCHMARKING THREE ARCHITECTURES ON 6-CLASS LEAF TASK
+================================================================================
+
+[*] Training leaf6/convnext_tiny ...
+  ep01 | loss: 1.199 | val_macroF1: 0.6608 | time: 26.0s
+  ep02 | loss: 1.026 | val_macroF1: 0.6752 | time: 27.7s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.135 | val_macroF1: 0.6390 | time: 37.3s
+  ep04 | loss: 0.991 | val_macroF1: 0.6707 | time: 35.3s
+  ep05 | loss: 0.920 | val_macroF1: 0.6731 | time: 36.2s
+  ep06 | loss: 0.891 | val_macroF1: 0.7372 | time: 35.9s
+  ep07 | loss: 0.821 | val_macroF1: 0.7458 | time: 35.6s
+  ep08 | loss: 0.745 | val_macroF1: 0.7439 | time: 35.1s
+  ep09 | loss: 0.719 | val_macroF1: 0.7126 | time: 32.5s
+  ep10 | loss: 0.665 | val_macroF1: 0.7096 | time: 32.1s
+  ep11 | loss: 0.599 | val_macroF1: 0.7254 | time: 31.9s
+  ep12 | loss: 0.576 | val_macroF1: 0.7185 | time: 31.7s
+  ep13 | loss: 0.563 | val_macroF1: 0.7471 | time: 31.8s
+  ep14 | loss: 0.537 | val_macroF1: 0.7588 | time: 32.0s
+  ep15 | loss: 0.531 | val_macroF1: 0.7540 | time: 34.4s
+
+[+] Peak Val Macro-F1: 0.7588 | HELD-OUT TEST Macro-F1: 0.7585 | Accuracy: 0.7762 (N=554)
+
+[*] Training leaf6/swin_t ...
+  ep01 | loss: 1.275 | val_macroF1: 0.5792 | time: 28.7s
+  ep02 | loss: 1.136 | val_macroF1: 0.6641 | time: 28.7s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.521 | val_macroF1: 0.6310 | time: 42.2s
+  ep04 | loss: 1.095 | val_macroF1: 0.6643 | time: 42.6s
+  ep05 | loss: 1.083 | val_macroF1: 0.6477 | time: 42.3s
+  ep06 | loss: 1.021 | val_macroF1: 0.7029 | time: 42.6s
+  ep07 | loss: 0.984 | val_macroF1: 0.6384 | time: 42.4s
+  ep08 | loss: 0.938 | val_macroF1: 0.6311 | time: 42.5s
+  ep09 | loss: 0.886 | val_macroF1: 0.7135 | time: 42.6s
+  ep10 | loss: 0.875 | val_macroF1: 0.7216 | time: 42.5s
+  ep11 | loss: 0.797 | val_macroF1: 0.7230 | time: 42.4s
+  ep12 | loss: 0.755 | val_macroF1: 0.7449 | time: 42.5s
+  ep13 | loss: 0.735 | val_macroF1: 0.7218 | time: 42.4s
+  ep14 | loss: 0.710 | val_macroF1: 0.7393 | time: 43.0s
+  ep15 | loss: 0.702 | val_macroF1: 0.7369 | time: 43.2s
+
+[+] Peak Val Macro-F1: 0.7449 | HELD-OUT TEST Macro-F1: 0.7113 | Accuracy: 0.7184 (N=554)
+
+[*] Training leaf6/mobilevitv2_100 ...
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+  ep01 | loss: 1.339 | val_macroF1: 0.5368 | time: 28.7s
+  ep02 | loss: 1.150 | val_macroF1: 0.6218 | time: 26.4s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.030 | val_macroF1: 0.6707 | time: 32.5s
+  ep04 | loss: 0.885 | val_macroF1: 0.6641 | time: 29.1s
+  ep05 | loss: 0.850 | val_macroF1: 0.7099 | time: 29.4s
+  ep06 | loss: 0.807 | val_macroF1: 0.7031 | time: 30.5s
+  ep07 | loss: 0.759 | val_macroF1: 0.6893 | time: 31.0s
+  ep08 | loss: 0.716 | val_macroF1: 0.7138 | time: 30.1s
+  ep09 | loss: 0.714 | val_macroF1: 0.7272 | time: 30.0s
+  ep10 | loss: 0.667 | val_macroF1: 0.7171 | time: 29.9s
+  ep11 | loss: 0.655 | val_macroF1: 0.7152 | time: 29.8s
+  ep12 | loss: 0.659 | val_macroF1: 0.7289 | time: 30.3s
+  ep13 | loss: 0.640 | val_macroF1: 0.7315 | time: 30.0s
+  ep14 | loss: 0.623 | val_macroF1: 0.7333 | time: 30.0s
+  ep15 | loss: 0.617 | val_macroF1: 0.7519 | time: 29.9s
+
+[+] Peak Val Macro-F1: 0.7519 | HELD-OUT TEST Macro-F1: 0.7415 | Accuracy: 0.7581 (N=554)
+
+6-Class Foliar Benchmark Results (Held-Out Test Fold N=554):
+           arch  params_M  val_macro_f1  accuracy  macro_f1
+  convnext_tiny 27.824742      0.758796  0.776173  0.758523
+mobilevitv2_100  4.391919      0.751856  0.758123  0.741499
+         swin_t 27.523968      0.744925  0.718412  0.711300
+----- CELL 18 DONE 18:09:36 -----
+
+===== CELL 20 START 2026-10-29 18:09:36 =====
+
+95% Bootstrap Confidence Intervals (Macro-F1, 2000 Resamples):
+           arch  macro_f1    ci_lo    ci_hi  accuracy  n_test  ci_width
+  convnext_tiny  0.758523 0.717372 0.796061  0.776173     554  0.078690
+mobilevitv2_100  0.741499 0.702393 0.780931  0.758123     554  0.078539
+         swin_t  0.711300 0.671366 0.748554  0.718412     554  0.077188
+----- CELL 20 DONE 18:09:44 -----
+
+===== CELL 22 START 2026-10-29 18:09:44 =====
+
+================================================================================
+     MATCHED 4-CLASS EXPERIMENT: ISOLATING THE COST OF DROPPED CLASSES
+================================================================================
+
+[*] Training leaf4/convnext_tiny ...
+  ep01 | loss: 0.805 | val_macroF1: 0.7994 | time: 23.9s
+  ep02 | loss: 0.659 | val_macroF1: 0.7996 | time: 23.2s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 0.858 | val_macroF1: 0.8145 | time: 29.2s
+  ep04 | loss: 0.695 | val_macroF1: 0.7738 | time: 29.4s
+  ep05 | loss: 0.635 | val_macroF1: 0.8351 | time: 29.5s
+  ep06 | loss: 0.614 | val_macroF1: 0.8412 | time: 29.4s
+  ep07 | loss: 0.571 | val_macroF1: 0.8466 | time: 29.4s
+  ep08 | loss: 0.556 | val_macroF1: 0.8366 | time: 29.4s
+  ep09 | loss: 0.536 | val_macroF1: 0.8381 | time: 29.3s
+  ep10 | loss: 0.528 | val_macroF1: 0.8472 | time: 29.4s
+  ep11 | loss: 0.466 | val_macroF1: 0.8402 | time: 29.2s
+  ep12 | loss: 0.438 | val_macroF1: 0.8446 | time: 29.1s
+  ep13 | loss: 0.425 | val_macroF1: 0.8397 | time: 29.3s
+  ep14 | loss: 0.416 | val_macroF1: 0.8530 | time: 29.5s
+  ep15 | loss: 0.411 | val_macroF1: 0.8519 | time: 29.8s
+
+[+] Peak Val Macro-F1: 0.8530 | HELD-OUT TEST Macro-F1: 0.8886 | Accuracy: 0.8694 (N=467)
+
+[*] Training leaf4/swin_t ...
+  ep01 | loss: 0.828 | val_macroF1: 0.7683 | time: 24.8s
+  ep02 | loss: 0.712 | val_macroF1: 0.7607 | time: 24.4s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.054 | val_macroF1: 0.8191 | time: 36.8s
+  ep04 | loss: 0.771 | val_macroF1: 0.8093 | time: 36.8s
+  ep05 | loss: 0.703 | val_macroF1: 0.8206 | time: 36.9s
+  ep06 | loss: 0.689 | val_macroF1: 0.8070 | time: 36.7s
+  ep07 | loss: 0.670 | val_macroF1: 0.8535 | time: 36.8s
+  ep08 | loss: 0.622 | val_macroF1: 0.7814 | time: 36.7s
+  ep09 | loss: 0.596 | val_macroF1: 0.8426 | time: 36.6s
+  ep10 | loss: 0.592 | val_macroF1: 0.8209 | time: 36.5s
+  ep11 | loss: 0.557 | val_macroF1: 0.8672 | time: 36.2s
+  ep12 | loss: 0.568 | val_macroF1: 0.8470 | time: 36.0s
+  ep13 | loss: 0.531 | val_macroF1: 0.8481 | time: 36.0s
+  ep14 | loss: 0.493 | val_macroF1: 0.8571 | time: 36.1s
+  ep15 | loss: 0.513 | val_macroF1: 0.8603 | time: 36.0s
+
+[+] Peak Val Macro-F1: 0.8672 | HELD-OUT TEST Macro-F1: 0.8663 | Accuracy: 0.8437 (N=467)
+
+[*] Training leaf4/mobilevitv2_100 ...
+  ep01 | loss: 0.941 | val_macroF1: 0.7555 | time: 21.8s
+  ep02 | loss: 0.761 | val_macroF1: 0.7639 | time: 21.8s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 0.720 | val_macroF1: 0.8114 | time: 24.2s
+  ep04 | loss: 0.634 | val_macroF1: 0.7981 | time: 24.4s
+  ep05 | loss: 0.623 | val_macroF1: 0.8470 | time: 24.2s
+  ep06 | loss: 0.595 | val_macroF1: 0.8502 | time: 24.3s
+  ep07 | loss: 0.560 | val_macroF1: 0.8497 | time: 24.3s
+  ep08 | loss: 0.538 | val_macroF1: 0.8391 | time: 23.9s
+  ep09 | loss: 0.500 | val_macroF1: 0.8384 | time: 24.3s
+  ep10 | loss: 0.494 | val_macroF1: 0.8466 | time: 24.2s
+  ep11 | loss: 0.491 | val_macroF1: 0.8553 | time: 24.3s
+  ep12 | loss: 0.494 | val_macroF1: 0.8578 | time: 24.4s
+  ep13 | loss: 0.477 | val_macroF1: 0.8556 | time: 24.3s
+  ep14 | loss: 0.493 | val_macroF1: 0.8543 | time: 24.4s
+  ep15 | loss: 0.471 | val_macroF1: 0.8538 | time: 24.2s
+
+[+] Peak Val Macro-F1: 0.8578 | HELD-OUT TEST Macro-F1: 0.8649 | Accuracy: 0.8415 (N=467)
+
+Direct Isolation of the Cost of Retaining Septoria & Frogeye:
+classes          4-class  6-class   delta
+arch                                     
+convnext_tiny     0.8886   0.7585 -0.1301
+mobilevitv2_100   0.8649   0.7415 -0.1234
+swin_t            0.8663   0.7113 -0.1550
+
+Conclusion: Retaining the two fine-grained spot classes induces an architecture-independent penalty of ~11.05 Macro-F1 points.
+----- CELL 22 DONE 18:31:47 -----
+
+===== CELL 24 START 2026-10-29 18:31:47 =====
+
+================================================================================
+     THREE-SEED REPRODUCIBILITY STUDY (SEEDS 42, 43, 44)
+================================================================================
+
+[*] Training leaf6_s42/convnext_tiny ...
+  ep01 | loss: 1.199 | val_macroF1: 0.6608 | time: 25.8s
+  ep02 | loss: 1.026 | val_macroF1: 0.6752 | time: 26.4s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.135 | val_macroF1: 0.6390 | time: 35.5s
+  ep04 | loss: 0.991 | val_macroF1: 0.6707 | time: 45.1s
+  ep05 | loss: 0.920 | val_macroF1: 0.6731 | time: 35.1s
+  ep06 | loss: 0.891 | val_macroF1: 0.7372 | time: 35.3s
+  ep07 | loss: 0.821 | val_macroF1: 0.7458 | time: 35.4s
+  ep08 | loss: 0.745 | val_macroF1: 0.7439 | time: 34.8s
+  ep09 | loss: 0.719 | val_macroF1: 0.7126 | time: 35.0s
+  ep10 | loss: 0.665 | val_macroF1: 0.7096 | time: 35.1s
+  ep11 | loss: 0.599 | val_macroF1: 0.7254 | time: 34.9s
+  ep12 | loss: 0.576 | val_macroF1: 0.7185 | time: 34.9s
+  ep13 | loss: 0.563 | val_macroF1: 0.7471 | time: 35.4s
+  ep14 | loss: 0.537 | val_macroF1: 0.7588 | time: 35.3s
+  ep15 | loss: 0.531 | val_macroF1: 0.7540 | time: 34.8s
+
+[+] Peak Val Macro-F1: 0.7588 | HELD-OUT TEST Macro-F1: 0.7585 | Accuracy: 0.7762 (N=554)
+
+[*] Training leaf6_s42/swin_t ...
+  ep01 | loss: 1.275 | val_macroF1: 0.5792 | time: 29.7s
+  ep02 | loss: 1.136 | val_macroF1: 0.6641 | time: 29.8s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.521 | val_macroF1: 0.6310 | time: 43.9s
+  ep04 | loss: 1.095 | val_macroF1: 0.6643 | time: 44.2s
+  ep05 | loss: 1.083 | val_macroF1: 0.6477 | time: 44.0s
+  ep06 | loss: 1.021 | val_macroF1: 0.7029 | time: 44.1s
+  ep07 | loss: 0.984 | val_macroF1: 0.6384 | time: 44.1s
+  ep08 | loss: 0.938 | val_macroF1: 0.6311 | time: 44.0s
+  ep09 | loss: 0.886 | val_macroF1: 0.7135 | time: 44.2s
+  ep10 | loss: 0.875 | val_macroF1: 0.7216 | time: 44.2s
+  ep11 | loss: 0.797 | val_macroF1: 0.7230 | time: 44.2s
+  ep12 | loss: 0.755 | val_macroF1: 0.7449 | time: 44.2s
+  ep13 | loss: 0.735 | val_macroF1: 0.7218 | time: 40.7s
+  ep14 | loss: 0.710 | val_macroF1: 0.7393 | time: 40.3s
+  ep15 | loss: 0.702 | val_macroF1: 0.7369 | time: 40.8s
+
+[+] Peak Val Macro-F1: 0.7449 | HELD-OUT TEST Macro-F1: 0.7113 | Accuracy: 0.7184 (N=554)
+
+[*] Training leaf6_s42/mobilevitv2_100 ...
+  ep01 | loss: 1.339 | val_macroF1: 0.5368 | time: 24.5s
+  ep02 | loss: 1.150 | val_macroF1: 0.6218 | time: 27.0s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.030 | val_macroF1: 0.6707 | time: 30.5s
+  ep04 | loss: 0.885 | val_macroF1: 0.6641 | time: 30.1s
+  ep05 | loss: 0.850 | val_macroF1: 0.7099 | time: 28.4s
+  ep06 | loss: 0.807 | val_macroF1: 0.7031 | time: 28.5s
+  ep07 | loss: 0.759 | val_macroF1: 0.6893 | time: 31.7s
+  ep08 | loss: 0.716 | val_macroF1: 0.7138 | time: 32.3s
+  ep09 | loss: 0.714 | val_macroF1: 0.7272 | time: 30.9s
+  ep10 | loss: 0.667 | val_macroF1: 0.7171 | time: 27.1s
+  ep11 | loss: 0.655 | val_macroF1: 0.7152 | time: 29.2s
+  ep12 | loss: 0.659 | val_macroF1: 0.7289 | time: 30.4s
+  ep13 | loss: 0.640 | val_macroF1: 0.7315 | time: 30.3s
+  ep14 | loss: 0.623 | val_macroF1: 0.7333 | time: 30.4s
+  ep15 | loss: 0.617 | val_macroF1: 0.7519 | time: 28.6s
+
+[+] Peak Val Macro-F1: 0.7519 | HELD-OUT TEST Macro-F1: 0.7415 | Accuracy: 0.7581 (N=554)
+
+[*] Training leaf6_s43/convnext_tiny ...
+  ep01 | loss: 1.196 | val_macroF1: 0.6137 | time: 28.2s
+  ep02 | loss: 1.034 | val_macroF1: 0.6906 | time: 27.8s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.221 | val_macroF1: 0.6436 | time: 34.0s
+  ep04 | loss: 0.969 | val_macroF1: 0.7080 | time: 34.6s
+  ep05 | loss: 0.897 | val_macroF1: 0.6627 | time: 34.6s
+  ep06 | loss: 0.849 | val_macroF1: 0.7428 | time: 34.4s
+  ep07 | loss: 0.823 | val_macroF1: 0.7205 | time: 34.3s
+  ep08 | loss: 0.777 | val_macroF1: 0.7035 | time: 34.0s
+  ep09 | loss: 0.703 | val_macroF1: 0.7355 | time: 34.2s
+  ep10 | loss: 0.653 | val_macroF1: 0.7261 | time: 34.1s
+  ep11 | loss: 0.598 | val_macroF1: 0.7326 | time: 36.3s
+  ep12 | loss: 0.569 | val_macroF1: 0.7309 | time: 32.3s
+  ep13 | loss: 0.540 | val_macroF1: 0.7175 | time: 32.1s
+  ep14 | loss: 0.532 | val_macroF1: 0.7270 | time: 31.7s
+  ep15 | loss: 0.512 | val_macroF1: 0.7256 | time: 31.8s
+
+[+] Peak Val Macro-F1: 0.7428 | HELD-OUT TEST Macro-F1: 0.7247 | Accuracy: 0.7437 (N=554)
+
+[*] Training leaf6_s43/swin_t ...
+  ep01 | loss: 1.286 | val_macroF1: 0.5978 | time: 26.1s
+  ep02 | loss: 1.113 | val_macroF1: 0.5330 | time: 26.2s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.356 | val_macroF1: 0.6225 | time: 39.6s
+  ep04 | loss: 1.124 | val_macroF1: 0.7052 | time: 39.9s
+  ep05 | loss: 1.062 | val_macroF1: 0.6331 | time: 40.6s
+  ep06 | loss: 1.025 | val_macroF1: 0.6743 | time: 42.8s
+  ep07 | loss: 0.961 | val_macroF1: 0.6827 | time: 41.3s
+  ep08 | loss: 0.941 | val_macroF1: 0.7223 | time: 41.8s
+  ep09 | loss: 0.904 | val_macroF1: 0.7094 | time: 40.6s
+  ep10 | loss: 0.866 | val_macroF1: 0.7329 | time: 40.7s
+  ep11 | loss: 0.795 | val_macroF1: 0.7557 | time: 40.4s
+  ep12 | loss: 0.744 | val_macroF1: 0.7385 | time: 39.8s
+  ep13 | loss: 0.726 | val_macroF1: 0.7478 | time: 39.6s
+  ep14 | loss: 0.688 | val_macroF1: 0.7368 | time: 39.8s
+  ep15 | loss: 0.678 | val_macroF1: 0.7301 | time: 39.7s
+
+[+] Peak Val Macro-F1: 0.7557 | HELD-OUT TEST Macro-F1: 0.7131 | Accuracy: 0.7310 (N=554)
+
+[*] Training leaf6_s43/mobilevitv2_100 ...
+  ep01 | loss: 1.337 | val_macroF1: 0.5799 | time: 23.6s
+  ep02 | loss: 1.168 | val_macroF1: 0.6133 | time: 23.2s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.029 | val_macroF1: 0.6528 | time: 27.3s
+  ep04 | loss: 0.897 | val_macroF1: 0.6809 | time: 27.3s
+  ep05 | loss: 0.854 | val_macroF1: 0.7081 | time: 27.5s
+  ep06 | loss: 0.795 | val_macroF1: 0.6972 | time: 27.2s
+  ep07 | loss: 0.752 | val_macroF1: 0.7109 | time: 27.3s
+  ep08 | loss: 0.709 | val_macroF1: 0.6921 | time: 27.2s
+  ep09 | loss: 0.692 | val_macroF1: 0.7252 | time: 27.4s
+  ep10 | loss: 0.672 | val_macroF1: 0.7438 | time: 27.4s
+  ep11 | loss: 0.629 | val_macroF1: 0.7230 | time: 27.3s
+  ep12 | loss: 0.626 | val_macroF1: 0.7208 | time: 27.4s
+  ep13 | loss: 0.614 | val_macroF1: 0.7227 | time: 27.2s
+  ep14 | loss: 0.615 | val_macroF1: 0.7225 | time: 27.4s
+  ep15 | loss: 0.622 | val_macroF1: 0.7240 | time: 27.3s
+
+[+] Peak Val Macro-F1: 0.7438 | HELD-OUT TEST Macro-F1: 0.7073 | Accuracy: 0.7292 (N=554)
+
+[*] Training leaf6_s44/convnext_tiny ...
+  ep01 | loss: 1.218 | val_macroF1: 0.6451 | time: 24.9s
+  ep02 | loss: 1.031 | val_macroF1: 0.6384 | time: 24.4s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.162 | val_macroF1: 0.6398 | time: 31.8s
+  ep04 | loss: 0.959 | val_macroF1: 0.6667 | time: 31.8s
+  ep05 | loss: 0.906 | val_macroF1: 0.7053 | time: 32.3s
+  ep06 | loss: 0.836 | val_macroF1: 0.7071 | time: 31.9s
+  ep07 | loss: 0.833 | val_macroF1: 0.7185 | time: 32.0s
+  ep08 | loss: 0.783 | val_macroF1: 0.7406 | time: 31.9s
+  ep09 | loss: 0.677 | val_macroF1: 0.6893 | time: 32.3s
+  ep10 | loss: 0.654 | val_macroF1: 0.7319 | time: 31.9s
+  ep11 | loss: 0.604 | val_macroF1: 0.7387 | time: 31.9s
+  ep12 | loss: 0.572 | val_macroF1: 0.7564 | time: 31.9s
+  ep13 | loss: 0.534 | val_macroF1: 0.7335 | time: 32.4s
+  ep14 | loss: 0.530 | val_macroF1: 0.7242 | time: 32.7s
+  ep15 | loss: 0.515 | val_macroF1: 0.7359 | time: 32.2s
+
+[+] Peak Val Macro-F1: 0.7564 | HELD-OUT TEST Macro-F1: 0.7418 | Accuracy: 0.7653 (N=554)
+
+[*] Training leaf6_s44/swin_t ...
+  ep01 | loss: 1.261 | val_macroF1: 0.5653 | time: 26.5s
+  ep02 | loss: 1.111 | val_macroF1: 0.6758 | time: 26.5s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.482 | val_macroF1: 0.5643 | time: 39.9s
+  ep04 | loss: 1.159 | val_macroF1: 0.6584 | time: 39.8s
+  ep05 | loss: 1.098 | val_macroF1: 0.5865 | time: 40.1s
+  ep06 | loss: 1.023 | val_macroF1: 0.6597 | time: 40.2s
+  ep07 | loss: 1.004 | val_macroF1: 0.6789 | time: 40.1s
+  ep08 | loss: 0.955 | val_macroF1: 0.6783 | time: 40.0s
+  ep09 | loss: 0.920 | val_macroF1: 0.7240 | time: 40.1s
+  ep10 | loss: 0.860 | val_macroF1: 0.7044 | time: 40.1s
+  ep11 | loss: 0.797 | val_macroF1: 0.7054 | time: 40.0s
+  ep12 | loss: 0.758 | val_macroF1: 0.7132 | time: 40.0s
+  ep13 | loss: 0.714 | val_macroF1: 0.7260 | time: 40.0s
+  ep14 | loss: 0.710 | val_macroF1: 0.7277 | time: 40.2s
+  ep15 | loss: 0.718 | val_macroF1: 0.7383 | time: 40.3s
+
+[+] Peak Val Macro-F1: 0.7383 | HELD-OUT TEST Macro-F1: 0.7418 | Accuracy: 0.7509 (N=554)
+
+[*] Training leaf6_s44/mobilevitv2_100 ...
+  ep01 | loss: 1.362 | val_macroF1: 0.5506 | time: 24.5s
+  ep02 | loss: 1.166 | val_macroF1: 0.5909 | time: 24.0s
+  -> Epoch 03: Backbone unfrozen for end-to-end representation tuning
+  ep03 | loss: 1.026 | val_macroF1: 0.6951 | time: 27.5s
+  ep04 | loss: 0.906 | val_macroF1: 0.6902 | time: 27.6s
+  ep05 | loss: 0.832 | val_macroF1: 0.7012 | time: 27.5s
+  ep06 | loss: 0.803 | val_macroF1: 0.6841 | time: 27.5s
+  ep07 | loss: 0.755 | val_macroF1: 0.7202 | time: 27.7s
+  ep08 | loss: 0.722 | val_macroF1: 0.7233 | time: 27.6s
+  ep09 | loss: 0.684 | val_macroF1: 0.7021 | time: 27.5s
+  ep10 | loss: 0.654 | val_macroF1: 0.7260 | time: 27.6s
+  ep11 | loss: 0.638 | val_macroF1: 0.7164 | time: 27.6s
+  ep12 | loss: 0.641 | val_macroF1: 0.6955 | time: 27.4s
+  ep13 | loss: 0.636 | val_macroF1: 0.7158 | time: 27.8s
+  ep14 | loss: 0.616 | val_macroF1: 0.7039 | time: 27.3s
+  ep15 | loss: 0.611 | val_macroF1: 0.7088 | time: 27.8s
+
+[+] Peak Val Macro-F1: 0.7260 | HELD-OUT TEST Macro-F1: 0.7447 | Accuracy: 0.7563 (N=554)
+
+Empirical Seed Variance Table:
+                 Seeds  Mean Macro-F1    SD    min    max
+arch                                                     
+convnext_tiny        3          74.17  1.69  72.47  75.85
+mobilevitv2_100      3          73.12  2.07  70.73  74.47
+swin_t               3          72.21  1.71  71.13  74.18
+----- CELL 24 DONE 19:47:50 -----
+
+===== CELL 26 START 2026-10-29 19:47:50 =====
+
+Measured Hardware Execution Cost on Host GPU:
+           arch  params_M  gflops_224  ms_fp32_320  ms_fp16_320
+  convnext_tiny    27.825       4.467         7.01         7.11
+mobilevitv2_100     4.392       1.455        12.00        13.07
+         swin_t    27.524       4.505        17.46        18.15
+----- CELL 26 DONE 19:47:56 -----
+
+===== CELL 28 START 2026-10-29 19:47:56 =====
+
+================================================================================
+     McNEMAR'S EXACT HYPOTHESIS TESTING (CORRECTED DISCORDANCE)
+================================================================================
+
+Per-Class F1 Performance Matrix:
+                     convnext_tiny  swin_t  mobilevitv2_100             best
+frog_eye_leaf_spot          0.5974  0.5287           0.6000  mobilevitv2_100
+healthy                     1.0000  0.9880           1.0000    convnext_tiny
+mosaic_virus                0.8826  0.8444           0.8551    convnext_tiny
+pest_attack                 0.7411  0.6783           0.7143    convnext_tiny
+rust                        0.7665  0.7067           0.7658    convnext_tiny
+septoria_brown_spot         0.5636  0.5217           0.5138    convnext_tiny
+
+Exact McNemar Tests on 554 Identical Test Samples:
+              A               B  macro_f1_A_minus_B  only_A_correct  only_B_correct  mcnemar_p  significant_0.05
+  convnext_tiny          swin_t              0.0472              61              29     0.0010              True
+  convnext_tiny mobilevitv2_100              0.0170              42              32     0.2954             False
+mobilevitv2_100          swin_t              0.0302              58              36     0.0298              True
+----- CELL 28 DONE 19:47:56 -----
+
+===== CELL 30 START 2026-10-29 19:47:56 =====
+
+================================================================================
+     SYNTHESIZING 300-DPI PUBLICATION FIGURES & CAPTIONS.md
+================================================================================
+  -> Generated: fig03_six_class_performance.png / fig03_six_class_performance.pdf
+  -> Generated: fig05_confusion_six_class_normalised.png / fig05_confusion_six_class_normalised.pdf
+  -> Generated: fig07_six_vs_four.png / fig07_six_vs_four.pdf
+  -> Generated: fig09_edge_cost.png / fig09_edge_cost.pdf
+
+================================================================================
+🎉 MASTER PUBLICATION BENCHMARK COMPLETE!
+• Output Figures : D:\MHsoy2\runs\figures\paper
+• Audit Report   : D:\MHsoy2\runs\report.json
+================================================================================
+----- CELL 30 DONE 19:47:57 -----
+########## RUN END 2026-10-29 19:48:00 elapsed=8057s ##########
+
+########## RUN START 2026-10-29 19:53:04 ##########
+
+===== CELL 2 START 2026-10-29 19:53:05 =====
+[*] Engine: PyTorch 2.14.1+cu130 | CUDA: True | Device: cuda
+[*] Workspace: D:\MHsoy2
+[*] Dataset  : D:\MH-SoyaHealthVision\MH-SoyaHealthVision An Indian UAV and Leaf Image Dataset for Integrated Crop Health Assessment
+[*] Compute Target: NVIDIA GeForce RTX 4050 Laptop GPU | VRAM: 6.00 GB | Compute Capability: sm_89
+----- CELL 2 DONE 19:53:14 -----
+
+===== CELL 4 START 2026-10-29 19:53:14 =====
+[+] Environment manifest written to runs/environment.txt
+----- CELL 4 DONE 19:53:14 -----
+
+===== CELL 6 START 2026-10-29 19:53:14 =====
+[+] Source dataset: D:\MH-SoyaHealthVision\MH-SoyaHealthVision An Indian UAV and Leaf Image Dataset for Integrated Crop Health Assessment
+  leaf pest_attack              582
+  leaf healthy                  204
+  leaf frog_eye_leaf_spot       169
+  leaf mosaic_virus             707
+  leaf rust                     852
+  leaf septoria_brown_spot      268
+  uav  healthy                  280
+  uav  pest_attack              790
+  uav  mosaic_virus             772
+  uav  rust                    1000
+
+[+] Materialized 5624 images under D:\MHsoy2\data\images
+
+Source image inventory:
+task  cls                
+leaf  frog_eye_leaf_spot      169
+      healthy                 204
+      mosaic_virus            707
+      pest_attack             582
+      rust                    852
+      septoria_brown_spot     268
+uav   healthy                 280
+      mosaic_virus            772
+      pest_attack             790
+      rust                   1000
+
+Total: 5624 images across 10 class folders
+----- CELL 6 DONE 19:53:14 -----
+
+===== CELL 8 START 2026-10-29 19:53:14 =====
+[*] Auditing 5624 images...
+  audited 500/5624 images
+  audited 1000/5624 images
+  audited 1500/5624 images
+  audited 2000/5624 images
+  audited 2500/5624 images
+  audited 3000/5624 images
+  audited 3500/5624 images
+  audited 4000/5624 images
+  audited 4500/5624 images
+  audited 5000/5624 images
+  audited 5500/5624 images
+
+Reconciliation against Shinde & Attar (Data in Brief 2025):
+                          archive  paper  delta
+leaf frog_eye_leaf_spot       169    222    -53
+     healthy                  204    204      0
+     mosaic_virus             707    707      0
+     pest_attack              582    582      0
+     rust                     852    852      0
+     septoria_brown_spot      268    268      0
+uav  healthy                  280    281     -1
+     mosaic_virus             772    773     -1
+     pest_attack              790    790      0
+     rust                    1000   1001     -1
+
+Discrepancy Note: Frog-eye leaf spot archive holds 169 images, 53 short of the published 222.
+----- CELL 8 DONE 19:53:17 -----
+
+===== CELL 10 START 2026-10-29 19:53:17 =====
+  SHA-256 500/5624
+  SHA-256 1000/5624
+  SHA-256 1500/5624
+  SHA-256 2000/5624
+  SHA-256 2500/5624
+  SHA-256 3000/5624
+  SHA-256 3500/5624
+  SHA-256 4000/5624
+  SHA-256 4500/5624
+  SHA-256 5000/5624
+  SHA-256 5500/5624
+[+] Exact byte-identical duplicates purged: 20
+  dHash 500/5604
+  dHash 1000/5604
+  dHash 1500/5604
+  dHash 2000/5604
+  dHash 2500/5604
+  dHash 3000/5604
+  dHash 3500/5604
+  dHash 4000/5604
+  dHash 4500/5604
+  dHash 5000/5604
+  dHash 5500/5604
+[+] Near-duplicate clusters (>1 image): 71
+
+[+] Zero-leakage verification passed. Folds successfully established:
+split  test  train  val
+task                   
+leaf    554   1661  554
+uav     567   1701  567
+----- CELL 10 DONE 19:58:15 -----
+
+===== CELL 12 START 2026-10-29 19:58:15 =====
+[*] Cache entries to generate: 0
+[+] Resize cache ready: 5604 cached files (0.47 GB)
+----- CELL 12 DONE 19:58:15 -----
+
+===== CELL 14 START 2026-10-29 19:58:15 =====
+----- CELL 14 DONE 19:58:15 -----
+
+===== CELL 16 START 2026-10-29 19:58:15 =====
+----- CELL 16 DONE 19:58:15 -----
+
+===== CELL 18 START 2026-10-29 19:58:15 =====
+
+================================================================================
+     BENCHMARKING THREE ARCHITECTURES ON 6-CLASS LEAF TASK
+================================================================================
+[Reuse] leaf6/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+6-Class Foliar Benchmark Results (Held-Out Test Fold N=554):
+           arch  params_M  val_macro_f1  accuracy  macro_f1
+  convnext_tiny 27.824742      0.758796  0.776173  0.758523
+mobilevitv2_100  4.391919      0.751856  0.758123  0.741499
+         swin_t 27.523968      0.744925  0.718412  0.711300
+----- CELL 18 DONE 19:58:15 -----
+
+===== CELL 20 START 2026-10-29 19:58:15 =====
+
+95% Bootstrap Confidence Intervals (Macro-F1, 2000 Resamples):
+           arch  macro_f1    ci_lo    ci_hi  accuracy  n_test  ci_width
+  convnext_tiny  0.758523 0.717372 0.796061  0.776173     554  0.078690
+mobilevitv2_100  0.741499 0.702393 0.780931  0.758123     554  0.078539
+         swin_t  0.711300 0.671366 0.748554  0.718412     554  0.077188
+----- CELL 20 DONE 19:58:23 -----
+
+===== CELL 22 START 2026-10-29 19:58:23 =====
+
+================================================================================
+     MATCHED 4-CLASS EXPERIMENT: ISOLATING THE COST OF DROPPED CLASSES
+================================================================================
+[Reuse] leaf4/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Direct Isolation of the Cost of Retaining Septoria & Frogeye:
+classes          4-class  6-class   delta
+arch                                     
+convnext_tiny     0.8886   0.7585 -0.1301
+mobilevitv2_100   0.8649   0.7415 -0.1234
+swin_t            0.8663   0.7113 -0.1550
+
+Conclusion: Retaining the two fine-grained spot classes costs a mean 0.14 Macro-F1 points (range 0.12-0.15) across the three architectures on identical folds.
+----- CELL 22 DONE 19:58:23 -----
+
+===== CELL 24 START 2026-10-29 19:58:23 =====
+
+================================================================================
+     THREE-SEED REPRODUCIBILITY STUDY (SEEDS 42, 43, 44)
+================================================================================
+[Reuse] leaf6_s42/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Empirical Seed Variance Table:
+                 Seeds  Mean Macro-F1    SD    min    max
+arch                                                     
+convnext_tiny        3          74.17  1.69  72.47  75.85
+mobilevitv2_100      3          73.12  2.07  70.73  74.47
+swin_t               3          72.21  1.71  71.13  74.18
+----- CELL 24 DONE 19:58:23 -----
+
+===== CELL 26 START 2026-10-29 19:58:23 =====
+
+Measured Hardware Execution Cost on Host GPU:
+           arch  params_M  gflops_224  ms_fp32_320  ms_fp16_320
+  convnext_tiny    27.825       4.467         7.23         7.15
+mobilevitv2_100     4.392       1.455        11.82        12.89
+         swin_t    27.524       4.505        17.65        17.88
+----- CELL 26 DONE 19:58:32 -----
+
+===== CELL 28 START 2026-10-29 19:58:32 =====
+
+================================================================================
+     McNEMAR'S EXACT HYPOTHESIS TESTING (CORRECTED DISCORDANCE)
+================================================================================
+
+Per-Class F1 Performance Matrix:
+                     convnext_tiny  swin_t  mobilevitv2_100             best
+frog_eye_leaf_spot          0.5974  0.5287           0.6000  mobilevitv2_100
+healthy                     1.0000  0.9880           1.0000    convnext_tiny
+mosaic_virus                0.8826  0.8444           0.8551    convnext_tiny
+pest_attack                 0.7411  0.6783           0.7143    convnext_tiny
+rust                        0.7665  0.7067           0.7658    convnext_tiny
+septoria_brown_spot         0.5636  0.5217           0.5138    convnext_tiny
+
+Exact McNemar Tests on 554 Identical Test Samples:
+              A               B  macro_f1_A_minus_B  only_A_correct  only_B_correct  mcnemar_p  significant_0.05
+  convnext_tiny          swin_t              0.0472              61              29     0.0010              True
+  convnext_tiny mobilevitv2_100              0.0170              42              32     0.2954             False
+mobilevitv2_100          swin_t              0.0302              58              36     0.0298              True
+----- CELL 28 DONE 19:58:32 -----
+
+===== CELL 30 START 2026-10-29 19:58:32 =====
+
+================================================================================
+     SYNTHESIZING 300-DPI PUBLICATION FIGURES & CAPTIONS.md
+================================================================================
+  -> Generated: fig03_six_class_performance.png / fig03_six_class_performance.pdf
+  -> Generated: fig05_confusion_six_class_normalised.png / fig05_confusion_six_class_normalised.pdf
+  -> Generated: fig07_six_vs_four.png / fig07_six_vs_four.pdf
+  -> Generated: fig09_edge_cost.png / fig09_edge_cost.pdf
+
+================================================================================
+🎉 MASTER PUBLICATION BENCHMARK COMPLETE!
+• Output Figures : D:\MHsoy2\runs\figures\paper
+• Audit Report   : D:\MHsoy2\runs\report.json
+================================================================================
+----- CELL 30 DONE 19:58:34 -----
+########## RUN END 2026-10-29 19:58:35 elapsed=331s ##########
+
+########## RUN START 2026-10-29 20:02:21 ##########
+
+===== CELL 2 START 2026-10-29 20:02:22 =====
+[*] Engine: PyTorch 2.14.1+cu130 | CUDA: True | Device: cuda
+[*] Workspace: D:\MHsoy2
+[*] Dataset  : D:\MH-SoyaHealthVision\MH-SoyaHealthVision An Indian UAV and Leaf Image Dataset for Integrated Crop Health Assessment
+[*] Compute Target: NVIDIA GeForce RTX 4050 Laptop GPU | VRAM: 6.00 GB | Compute Capability: sm_89
+----- CELL 2 DONE 20:02:31 -----
+
+===== CELL 4 START 2026-10-29 20:02:31 =====
+[+] Environment manifest written to runs/environment.txt
+----- CELL 4 DONE 20:02:31 -----
+
+===== CELL 6 START 2026-10-29 20:02:31 =====
+[+] Source dataset: D:\MH-SoyaHealthVision\MH-SoyaHealthVision An Indian UAV and Leaf Image Dataset for Integrated Crop Health Assessment
+  leaf pest_attack              582
+  leaf healthy                  204
+  leaf frog_eye_leaf_spot       169
+  leaf mosaic_virus             707
+  leaf rust                     852
+  leaf septoria_brown_spot      268
+  uav  healthy                  280
+  uav  pest_attack              790
+  uav  mosaic_virus             772
+  uav  rust                    1000
+
+[+] Materialized 5624 images under D:\MHsoy2\data\images
+
+Source image inventory:
+task  cls                
+leaf  frog_eye_leaf_spot      169
+      healthy                 204
+      mosaic_virus            707
+      pest_attack             582
+      rust                    852
+      septoria_brown_spot     268
+uav   healthy                 280
+      mosaic_virus            772
+      pest_attack             790
+      rust                   1000
+
+Total: 5624 images across 10 class folders
+----- CELL 6 DONE 20:02:31 -----
+
+===== CELL 8 START 2026-10-29 20:02:31 =====
+[*] Auditing 5624 images...
+  audited 500/5624 images
+  audited 1000/5624 images
+  audited 1500/5624 images
+  audited 2000/5624 images
+  audited 2500/5624 images
+  audited 3000/5624 images
+  audited 3500/5624 images
+  audited 4000/5624 images
+  audited 4500/5624 images
+  audited 5000/5624 images
+  audited 5500/5624 images
+
+Reconciliation against Shinde & Attar (Data in Brief 2025):
+                          archive  paper  delta
+leaf frog_eye_leaf_spot       169    222    -53
+     healthy                  204    204      0
+     mosaic_virus             707    707      0
+     pest_attack              582    582      0
+     rust                     852    852      0
+     septoria_brown_spot      268    268      0
+uav  healthy                  280    281     -1
+     mosaic_virus             772    773     -1
+     pest_attack              790    790      0
+     rust                    1000   1001     -1
+
+Discrepancy Note: Frog-eye leaf spot archive holds 169 images, 53 short of the published 222.
+----- CELL 8 DONE 20:02:33 -----
+
+===== CELL 10 START 2026-10-29 20:02:33 =====
+  SHA-256 500/5624
+  SHA-256 1000/5624
+  SHA-256 1500/5624
+  SHA-256 2000/5624
+  SHA-256 2500/5624
+  SHA-256 3000/5624
+  SHA-256 3500/5624
+  SHA-256 4000/5624
+  SHA-256 4500/5624
+  SHA-256 5000/5624
+  SHA-256 5500/5624
+[+] Exact byte-identical duplicates purged: 20
+  dHash 500/5604
+  dHash 1000/5604
+  dHash 1500/5604
+  dHash 2000/5604
+  dHash 2500/5604
+  dHash 3000/5604
+  dHash 3500/5604
+  dHash 4000/5604
+  dHash 4500/5604
+  dHash 5000/5604
+  dHash 5500/5604
+[+] Near-duplicate clusters (>1 image): 71
+
+[+] Zero-leakage verification passed. Folds successfully established:
+split  test  train  val
+task                   
+leaf    554   1661  554
+uav     567   1701  567
+----- CELL 10 DONE 20:07:28 -----
+
+===== CELL 12 START 2026-10-29 20:07:28 =====
+[*] Cache entries to generate: 0
+[+] Resize cache ready: 5604 cached files (0.47 GB)
+----- CELL 12 DONE 20:07:28 -----
+
+===== CELL 14 START 2026-10-29 20:07:28 =====
+----- CELL 14 DONE 20:07:28 -----
+
+===== CELL 16 START 2026-10-29 20:07:28 =====
+----- CELL 16 DONE 20:07:28 -----
+
+===== CELL 18 START 2026-10-29 20:07:28 =====
+
+================================================================================
+     BENCHMARKING THREE ARCHITECTURES ON 6-CLASS LEAF TASK
+================================================================================
+[Reuse] leaf6/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+6-Class Foliar Benchmark Results (Held-Out Test Fold N=554):
+           arch  params_M  val_macro_f1  accuracy  macro_f1
+  convnext_tiny 27.824742      0.758796  0.776173  0.758523
+mobilevitv2_100  4.391919      0.751856  0.758123  0.741499
+         swin_t 27.523968      0.744925  0.718412  0.711300
+----- CELL 18 DONE 20:07:28 -----
+
+===== CELL 20 START 2026-10-29 20:07:28 =====
+
+95% Bootstrap Confidence Intervals (Macro-F1, 2000 Resamples):
+           arch  macro_f1    ci_lo    ci_hi  accuracy  n_test  ci_width
+  convnext_tiny  0.758523 0.717372 0.796061  0.776173     554  0.078690
+mobilevitv2_100  0.741499 0.702393 0.780931  0.758123     554  0.078539
+         swin_t  0.711300 0.671366 0.748554  0.718412     554  0.077188
+----- CELL 20 DONE 20:07:36 -----
+
+===== CELL 22 START 2026-10-29 20:07:36 =====
+
+================================================================================
+     MATCHED 4-CLASS EXPERIMENT: ISOLATING THE COST OF DROPPED CLASSES
+================================================================================
+[Reuse] leaf4/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Direct Isolation of the Cost of Retaining Septoria & Frogeye:
+classes          4-class  6-class   delta
+arch                                     
+convnext_tiny     0.8886   0.7585 -0.1301
+mobilevitv2_100   0.8649   0.7415 -0.1234
+swin_t            0.8663   0.7113 -0.1550
+
+Conclusion: Retaining the two fine-grained spot classes costs a mean 13.62 Macro-F1 points (range 12.34-15.50) across the three architectures on identical folds.
+----- CELL 22 DONE 20:07:36 -----
+
+===== CELL 24 START 2026-10-29 20:07:36 =====
+
+================================================================================
+     THREE-SEED REPRODUCIBILITY STUDY (SEEDS 42, 43, 44)
+================================================================================
+[Reuse] leaf6_s42/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Empirical Seed Variance Table:
+                 Seeds  Mean Macro-F1    SD    min    max
+arch                                                     
+convnext_tiny        3          74.17  1.69  72.47  75.85
+mobilevitv2_100      3          73.12  2.07  70.73  74.47
+swin_t               3          72.21  1.71  71.13  74.18
+----- CELL 24 DONE 20:07:36 -----
+
+===== CELL 26 START 2026-10-29 20:07:36 =====
+
+Measured Hardware Execution Cost on Host GPU:
+           arch  params_M  gflops_224  ms_fp32_320  ms_fp16_320
+  convnext_tiny    27.825       4.467         7.16         7.29
+mobilevitv2_100     4.392       1.455        13.94        12.97
+         swin_t    27.524       4.505        17.40        18.60
+----- CELL 26 DONE 20:07:44 -----
+
+===== CELL 28 START 2026-10-29 20:07:44 =====
+
+================================================================================
+     McNEMAR'S EXACT HYPOTHESIS TESTING (CORRECTED DISCORDANCE)
+================================================================================
+
+Per-Class F1 Performance Matrix:
+                     convnext_tiny  swin_t  mobilevitv2_100             best
+frog_eye_leaf_spot          0.5974  0.5287           0.6000  mobilevitv2_100
+healthy                     1.0000  0.9880           1.0000    convnext_tiny
+mosaic_virus                0.8826  0.8444           0.8551    convnext_tiny
+pest_attack                 0.7411  0.6783           0.7143    convnext_tiny
+rust                        0.7665  0.7067           0.7658    convnext_tiny
+septoria_brown_spot         0.5636  0.5217           0.5138    convnext_tiny
+
+Exact McNemar Tests on 554 Identical Test Samples:
+              A               B  macro_f1_A_minus_B  only_A_correct  only_B_correct  mcnemar_p  significant_0.05
+  convnext_tiny          swin_t              0.0472              61              29     0.0010              True
+  convnext_tiny mobilevitv2_100              0.0170              42              32     0.2954             False
+mobilevitv2_100          swin_t              0.0302              58              36     0.0298              True
+----- CELL 28 DONE 20:07:44 -----
+
+===== CELL 30 START 2026-10-29 20:07:44 =====
+
+================================================================================
+     SYNTHESIZING 300-DPI PUBLICATION FIGURES & CAPTIONS.md
+================================================================================
+  -> Generated: fig03_six_class_performance.png / fig03_six_class_performance.pdf
+  -> Generated: fig05_confusion_six_class_normalised.png / fig05_confusion_six_class_normalised.pdf
+  -> Generated: fig07_six_vs_four.png / fig07_six_vs_four.pdf
+  -> Generated: fig09_edge_cost.png / fig09_edge_cost.pdf
+
+================================================================================
+🎉 MASTER PUBLICATION BENCHMARK COMPLETE!
+• Output Figures : D:\MHsoy2\runs\figures\paper
+• Audit Report   : D:\MHsoy2\runs\report.json
+================================================================================
+----- CELL 30 DONE 20:07:45 -----
+########## RUN END 2026-10-29 20:07:47 elapsed=326s ##########
+
+########## RUN START 2026-11-01 12:30:44 ##########
+
+===== CELL 2 START 2026-11-01 12:30:45 =====
+[*] Engine: PyTorch 2.14.1+cu130 | CUDA: True | Device: cuda
+[*] Workspace: D:\MHsoy2
+[*] Dataset  : D:\MH-SoyaHealthVision\MH-SoyaHealthVision An Indian UAV and Leaf Image Dataset for Integrated Crop Health Assessment
+[*] Compute Target: NVIDIA GeForce RTX 4050 Laptop GPU | VRAM: 6.00 GB | Compute Capability: sm_89
+----- CELL 2 DONE 12:31:02 -----
+
+===== CELL 4 START 2026-11-01 12:31:02 =====
+[+] Environment manifest written to runs/environment.txt
+----- CELL 4 DONE 12:31:02 -----
+
+===== CELL 6 START 2026-11-01 12:31:02 =====
+[+] Reusing 5624 images already materialised under D:\MHsoy2\data\images (source archives not required)
+
+[+] Materialized 5624 images under D:\MHsoy2\data\images
+
+Image inventory:
+task  cls                
+leaf  frog_eye_leaf_spot      169
+      healthy                 204
+      mosaic_virus            707
+      pest_attack             582
+      rust                    852
+      septoria_brown_spot     268
+uav   healthy                 280
+      mosaic_virus            772
+      pest_attack             790
+      rust                   1000
+
+Total: 5624 images across 10 class folders
+----- CELL 6 DONE 12:31:02 -----
+
+===== CELL 8 START 2026-11-01 12:31:02 =====
+[*] Auditing 5624 images...
+  audited 500/5624 images
+  audited 1000/5624 images
+  audited 1500/5624 images
+  audited 2000/5624 images
+  audited 2500/5624 images
+  audited 3000/5624 images
+  audited 3500/5624 images
+  audited 4000/5624 images
+  audited 4500/5624 images
+  audited 5000/5624 images
+  audited 5500/5624 images
+
+Reconciliation against Shinde & Attar (Data in Brief 2025):
+                          archive  paper  delta
+leaf frog_eye_leaf_spot       169    222    -53
+     healthy                  204    204      0
+     mosaic_virus             707    707      0
+     pest_attack              582    582      0
+     rust                     852    852      0
+     septoria_brown_spot      268    268      0
+uav  healthy                  280    281     -1
+     mosaic_virus             772    773     -1
+     pest_attack              790    790      0
+     rust                    1000   1001     -1
+
+Discrepancy Note: Frog-eye leaf spot archive holds 169 images, 53 short of the published 222.
+----- CELL 8 DONE 12:31:04 -----
+
+===== CELL 10 START 2026-11-01 12:31:04 =====
+  SHA-256 500/5624
+  SHA-256 1000/5624
+  SHA-256 1500/5624
+  SHA-256 2000/5624
+  SHA-256 2500/5624
+  SHA-256 3000/5624
+  SHA-256 3500/5624
+  SHA-256 4000/5624
+  SHA-256 4500/5624
+  SHA-256 5000/5624
+  SHA-256 5500/5624
+[+] Exact byte-identical duplicates purged: 20
+  dHash 500/5604
+  dHash 1000/5604
+  dHash 1500/5604
+  dHash 2000/5604
+  dHash 2500/5604
+  dHash 3000/5604
+  dHash 3500/5604
+  dHash 4000/5604
+  dHash 4500/5604
+  dHash 5000/5604
+  dHash 5500/5604
+[+] Near-duplicate clusters (>1 image): 71
+
+[+] Zero-leakage verification passed. Folds successfully established:
+split  test  train  val
+task                   
+leaf    554   1661  554
+uav     567   1701  567
+----- CELL 10 DONE 12:35:44 -----
+
+===== CELL 12 START 2026-11-01 12:35:44 =====
+[*] Cache entries to generate: 0
+[+] Resize cache ready: 5604 cached files (0.47 GB)
+----- CELL 12 DONE 12:35:44 -----
+
+===== CELL 14 START 2026-11-01 12:35:44 =====
+----- CELL 14 DONE 12:35:44 -----
+
+===== CELL 16 START 2026-11-01 12:35:44 =====
+----- CELL 16 DONE 12:35:44 -----
+
+===== CELL 18 START 2026-11-01 12:35:44 =====
+
+================================================================================
+     BENCHMARKING THREE ARCHITECTURES ON 6-CLASS LEAF TASK
+================================================================================
+[Reuse] leaf6/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+6-Class Foliar Benchmark Results (Held-Out Test Fold N=554):
+           arch  params_M  val_macro_f1  accuracy  macro_f1
+  convnext_tiny 27.824742      0.758796  0.776173  0.758523
+mobilevitv2_100  4.391919      0.751856  0.758123  0.741499
+         swin_t 27.523968      0.744925  0.718412  0.711300
+----- CELL 18 DONE 12:35:44 -----
+
+===== CELL 20 START 2026-11-01 12:35:44 =====
+
+95% Bootstrap Confidence Intervals (Macro-F1, 2000 Resamples):
+           arch  macro_f1    ci_lo    ci_hi  accuracy  n_test  ci_width
+  convnext_tiny  0.758523 0.717372 0.796061  0.776173     554  0.078690
+mobilevitv2_100  0.741499 0.702393 0.780931  0.758123     554  0.078539
+         swin_t  0.711300 0.671366 0.748554  0.718412     554  0.077188
+----- CELL 20 DONE 12:35:51 -----
+
+===== CELL 22 START 2026-11-01 12:35:51 =====
+
+================================================================================
+     MATCHED 4-CLASS EXPERIMENT: ISOLATING THE COST OF DROPPED CLASSES
+================================================================================
+[Reuse] leaf4/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Direct Isolation of the Cost of Retaining Septoria & Frogeye:
+classes          4-class  6-class   delta
+arch                                     
+convnext_tiny     0.8886   0.7585 -0.1301
+mobilevitv2_100   0.8649   0.7415 -0.1234
+swin_t            0.8663   0.7113 -0.1550
+
+Conclusion: Retaining the two fine-grained spot classes costs a mean 13.62 Macro-F1 points (range 12.34-15.50) across the three architectures on identical folds.
+----- CELL 22 DONE 12:35:51 -----
+
+===== CELL 24 START 2026-11-01 12:35:51 =====
+
+================================================================================
+     THREE-SEED REPRODUCIBILITY STUDY (SEEDS 42, 43, 44)
+================================================================================
+[Reuse] leaf6_s42/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Empirical Seed Variance Table:
+                 Seeds  Mean Macro-F1    SD    min    max
+arch                                                     
+convnext_tiny        3          74.17  1.69  72.47  75.85
+mobilevitv2_100      3          73.12  2.07  70.73  74.47
+swin_t               3          72.21  1.71  71.13  74.18
+----- CELL 24 DONE 12:35:51 -----
+
+===== CELL 26 START 2026-11-01 12:35:51 =====
+
+Measured Hardware Execution Cost on Host GPU:
+           arch  params_M  gflops_224  ms_fp32_320  ms_fp16_320
+  convnext_tiny    27.825       4.467         6.60         6.62
+mobilevitv2_100     4.392       1.455        11.64        12.07
+         swin_t    27.524       4.505        16.57        17.28
+----- CELL 26 DONE 12:36:00 -----
+
+===== CELL 28 START 2026-11-01 12:36:00 =====
+
+================================================================================
+     McNEMAR'S EXACT HYPOTHESIS TESTING (CORRECTED DISCORDANCE)
+================================================================================
+
+Per-Class F1 Performance Matrix:
+                     convnext_tiny  swin_t  mobilevitv2_100             best
+frog_eye_leaf_spot          0.5974  0.5287           0.6000  mobilevitv2_100
+healthy                     1.0000  0.9880           1.0000    convnext_tiny
+mosaic_virus                0.8826  0.8444           0.8551    convnext_tiny
+pest_attack                 0.7411  0.6783           0.7143    convnext_tiny
+rust                        0.7665  0.7067           0.7658    convnext_tiny
+septoria_brown_spot         0.5636  0.5217           0.5138    convnext_tiny
+
+Exact McNemar Tests on 554 Identical Test Samples:
+              A               B  macro_f1_A_minus_B  only_A_correct  only_B_correct  mcnemar_p  significant_0.05
+  convnext_tiny          swin_t              0.0472              61              29     0.0010              True
+  convnext_tiny mobilevitv2_100              0.0170              42              32     0.2954             False
+mobilevitv2_100          swin_t              0.0302              58              36     0.0298              True
+----- CELL 28 DONE 12:36:00 -----
+
+===== CELL 30 START 2026-11-01 12:36:00 =====
+
+================================================================================
+     SYNTHESIZING 300-DPI PUBLICATION FIGURES & CAPTIONS.md
+================================================================================
+  -> Generated: fig03_six_class_performance.png / fig03_six_class_performance.pdf
+  -> Generated: fig05_confusion_six_class_normalised.png / fig05_confusion_six_class_normalised.pdf
+  -> Generated: fig07_six_vs_four.png / fig07_six_vs_four.pdf
+  -> Generated: fig09_edge_cost.png / fig09_edge_cost.pdf
+
+================================================================================
+🎉 MASTER PUBLICATION BENCHMARK COMPLETE!
+• Output Figures : D:\MHsoy2\runs\figures\paper
+• Audit Report   : D:\MHsoy2\runs\report.json
+================================================================================
+----- CELL 30 DONE 12:36:02 -----
+########## RUN END 2026-11-01 12:36:04 elapsed=320s ##########
+
+########## RUN START 2026-11-01 12:37:27 ##########
+
+===== CELL 2 START 2026-11-01 12:37:28 =====
+[*] Engine: PyTorch 2.14.1+cu130 | CUDA: True | Device: cuda
+[*] Workspace: D:\MHsoy2
+[*] Images   : D:\MHsoy2\data\images  (single materialised copy)
+[*] Archives : D:\MH-SoyaHealthVision\MH-SoyaHealthVision An Indian UAV and Leaf Image Dataset for Integrated Crop Health Assessment  (used only if images are not yet materialised)
+[*] Compute Target: NVIDIA GeForce RTX 4050 Laptop GPU | VRAM: 6.00 GB | Compute Capability: sm_89
+----- CELL 2 DONE 12:37:36 -----
+
+===== CELL 4 START 2026-11-01 12:37:36 =====
+[+] Environment manifest written to runs/environment.txt
+----- CELL 4 DONE 12:37:36 -----
+
+===== CELL 6 START 2026-11-01 12:37:36 =====
+[+] Reusing 5624 images already materialised under D:\MHsoy2\data\images (source archives not required)
+
+[+] Materialized 5624 images under D:\MHsoy2\data\images
+
+Image inventory:
+task  cls                
+leaf  frog_eye_leaf_spot      169
+      healthy                 204
+      mosaic_virus            707
+      pest_attack             582
+      rust                    852
+      septoria_brown_spot     268
+uav   healthy                 280
+      mosaic_virus            772
+      pest_attack             790
+      rust                   1000
+
+Total: 5624 images across 10 class folders
+----- CELL 6 DONE 12:37:36 -----
+
+===== CELL 8 START 2026-11-01 12:37:36 =====
+[*] Auditing 5624 images...
+  audited 500/5624 images
+  audited 1000/5624 images
+  audited 1500/5624 images
+  audited 2000/5624 images
+  audited 2500/5624 images
+  audited 3000/5624 images
+  audited 3500/5624 images
+  audited 4000/5624 images
+  audited 4500/5624 images
+  audited 5000/5624 images
+  audited 5500/5624 images
+
+Reconciliation against Shinde & Attar (Data in Brief 2025):
+                          archive  paper  delta
+leaf frog_eye_leaf_spot       169    222    -53
+     healthy                  204    204      0
+     mosaic_virus             707    707      0
+     pest_attack              582    582      0
+     rust                     852    852      0
+     septoria_brown_spot      268    268      0
+uav  healthy                  280    281     -1
+     mosaic_virus             772    773     -1
+     pest_attack              790    790      0
+     rust                    1000   1001     -1
+
+Discrepancy Note: Frog-eye leaf spot archive holds 169 images, 53 short of the published 222.
+----- CELL 8 DONE 12:37:38 -----
+
+===== CELL 10 START 2026-11-01 12:37:38 =====
+  SHA-256 500/5624
+  SHA-256 1000/5624
+  SHA-256 1500/5624
+  SHA-256 2000/5624
+  SHA-256 2500/5624
+  SHA-256 3000/5624
+  SHA-256 3500/5624
+  SHA-256 4000/5624
+  SHA-256 4500/5624
+  SHA-256 5000/5624
+  SHA-256 5500/5624
+[+] Exact byte-identical duplicates purged: 20
+  dHash 500/5604
+  dHash 1000/5604
+  dHash 1500/5604
+  dHash 2000/5604
+  dHash 2500/5604
+  dHash 3000/5604
+  dHash 3500/5604
+  dHash 4000/5604
+  dHash 4500/5604
+  dHash 5000/5604
+  dHash 5500/5604
+[+] Near-duplicate clusters (>1 image): 71
+
+[+] Zero-leakage verification passed. Folds successfully established:
+split  test  train  val
+task                   
+leaf    554   1661  554
+uav     567   1701  567
+----- CELL 10 DONE 12:42:25 -----
+
+===== CELL 12 START 2026-11-01 12:42:25 =====
+[*] Cache entries to generate: 0
+[+] Resize cache ready: 5604 cached files (0.47 GB)
+----- CELL 12 DONE 12:42:25 -----
+
+===== CELL 14 START 2026-11-01 12:42:25 =====
+----- CELL 14 DONE 12:42:25 -----
+
+===== CELL 16 START 2026-11-01 12:42:25 =====
+----- CELL 16 DONE 12:42:25 -----
+
+===== CELL 18 START 2026-11-01 12:42:25 =====
+
+================================================================================
+     BENCHMARKING THREE ARCHITECTURES ON 6-CLASS LEAF TASK
+================================================================================
+[Reuse] leaf6/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+6-Class Foliar Benchmark Results (Held-Out Test Fold N=554):
+           arch  params_M  val_macro_f1  accuracy  macro_f1
+  convnext_tiny 27.824742      0.758796  0.776173  0.758523
+mobilevitv2_100  4.391919      0.751856  0.758123  0.741499
+         swin_t 27.523968      0.744925  0.718412  0.711300
+----- CELL 18 DONE 12:42:25 -----
+
+===== CELL 20 START 2026-11-01 12:42:25 =====
+
+95% Bootstrap Confidence Intervals (Macro-F1, 2000 Resamples):
+           arch  macro_f1    ci_lo    ci_hi  accuracy  n_test  ci_width
+  convnext_tiny  0.758523 0.717372 0.796061  0.776173     554  0.078690
+mobilevitv2_100  0.741499 0.702393 0.780931  0.758123     554  0.078539
+         swin_t  0.711300 0.671366 0.748554  0.718412     554  0.077188
+----- CELL 20 DONE 12:42:32 -----
+
+===== CELL 22 START 2026-11-01 12:42:32 =====
+
+================================================================================
+     MATCHED 4-CLASS EXPERIMENT: ISOLATING THE COST OF DROPPED CLASSES
+================================================================================
+[Reuse] leaf4/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Direct Isolation of the Cost of Retaining Septoria & Frogeye:
+classes          4-class  6-class   delta
+arch                                     
+convnext_tiny     0.8886   0.7585 -0.1301
+mobilevitv2_100   0.8649   0.7415 -0.1234
+swin_t            0.8663   0.7113 -0.1550
+
+Conclusion: Retaining the two fine-grained spot classes costs a mean 13.62 Macro-F1 points (range 12.34-15.50) across the three architectures on identical folds.
+----- CELL 22 DONE 12:42:32 -----
+
+===== CELL 24 START 2026-11-01 12:42:32 =====
+
+================================================================================
+     THREE-SEED REPRODUCIBILITY STUDY (SEEDS 42, 43, 44)
+================================================================================
+[Reuse] leaf6_s42/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Empirical Seed Variance Table:
+                 Seeds  Mean Macro-F1    SD    min    max
+arch                                                     
+convnext_tiny        3          74.17  1.69  72.47  75.85
+mobilevitv2_100      3          73.12  2.07  70.73  74.47
+swin_t               3          72.21  1.71  71.13  74.18
+----- CELL 24 DONE 12:42:32 -----
+
+===== CELL 26 START 2026-11-01 12:42:32 =====
+
+Measured Hardware Execution Cost on Host GPU:
+           arch  params_M  gflops_224  ms_fp32_320  ms_fp16_320
+  convnext_tiny    27.825       4.467         6.89         6.64
+mobilevitv2_100     4.392       1.455        11.61        12.27
+         swin_t    27.524       4.505        18.49        18.44
+----- CELL 26 DONE 12:42:42 -----
+
+===== CELL 28 START 2026-11-01 12:42:42 =====
+
+================================================================================
+     McNEMAR'S EXACT HYPOTHESIS TESTING (CORRECTED DISCORDANCE)
+================================================================================
+
+Per-Class F1 Performance Matrix:
+                     convnext_tiny  swin_t  mobilevitv2_100             best
+frog_eye_leaf_spot          0.5974  0.5287           0.6000  mobilevitv2_100
+healthy                     1.0000  0.9880           1.0000    convnext_tiny
+mosaic_virus                0.8826  0.8444           0.8551    convnext_tiny
+pest_attack                 0.7411  0.6783           0.7143    convnext_tiny
+rust                        0.7665  0.7067           0.7658    convnext_tiny
+septoria_brown_spot         0.5636  0.5217           0.5138    convnext_tiny
+
+Exact McNemar Tests on 554 Identical Test Samples:
+              A               B  macro_f1_A_minus_B  only_A_correct  only_B_correct  mcnemar_p  significant_0.05
+  convnext_tiny          swin_t              0.0472              61              29     0.0010              True
+  convnext_tiny mobilevitv2_100              0.0170              42              32     0.2954             False
+mobilevitv2_100          swin_t              0.0302              58              36     0.0298              True
+----- CELL 28 DONE 12:42:42 -----
+
+===== CELL 30 START 2026-11-01 12:42:42 =====
+
+================================================================================
+     SYNTHESIZING 300-DPI PUBLICATION FIGURES & CAPTIONS.md
+================================================================================
+  -> Generated: fig03_six_class_performance.png / fig03_six_class_performance.pdf
+  -> Generated: fig05_confusion_six_class_normalised.png / fig05_confusion_six_class_normalised.pdf
+  -> Generated: fig07_six_vs_four.png / fig07_six_vs_four.pdf
+  -> Generated: fig09_edge_cost.png / fig09_edge_cost.pdf
+
+================================================================================
+🎉 MASTER PUBLICATION BENCHMARK COMPLETE!
+• Output Figures : D:\MHsoy2\runs\figures\paper
+• Audit Report   : D:\MHsoy2\runs\report.json
+================================================================================
+----- CELL 30 DONE 12:42:43 -----
+########## RUN END 2026-11-01 12:42:45 elapsed=318s ##########

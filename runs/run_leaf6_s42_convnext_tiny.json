@@ -1,0 +1,13 @@
+{
+  "tag": "leaf6_s42",
+  "task": "leaf",
+  "arch": "convnext_tiny",
+  "classes": 6,
+  "params_M": 27.824742,
+  "val_macro_f1": 0.7587964826691881,
+  "accuracy": 0.776173285198556,
+  "macro_f1": 0.7585232888431207,
+  "n_test": 554,
+  "train_s": 523.3,
+  "peak_GB": 2.286646842956543
+}

@@ -1,0 +1,13 @@
+{
+  "tag": "leaf6_s43",
+  "task": "leaf",
+  "arch": "mobilevitv2_100",
+  "classes": 6,
+  "params_M": 4.391919,
+  "val_macro_f1": 0.7438377459294442,
+  "accuracy": 0.7292418772563177,
+  "macro_f1": 0.7073061323580271,
+  "n_test": 554,
+  "train_s": 406.0,
+  "peak_GB": 2.137087345123291
+}

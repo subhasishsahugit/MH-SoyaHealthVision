@@ -1,0 +1,19 @@
+{
+  "tag": "uav4_e15",
+  "task": "uav",
+  "arch": "swin_t",
+  "classes": 4,
+  "params_M": 27.52243,
+  "val_macro_f1": 0.9912341230369008,
+  "accuracy": 0.9929453262786596,
+  "macro_f1": 0.9942720852881541,
+  "n_test": 567,
+  "train_s": 598.2,
+  "peak_GB": 2.6926918029785156,
+  "epochs": 15,
+  "seed": 42,
+  "warmup": 2,
+  "lr": 0.003,
+  "res": 320,
+  "batch": 16
+}

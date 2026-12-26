@@ -1,0 +1,7 @@
+,convnext_tiny,swin_t,mobilevitv2_100,best
+frog_eye_leaf_spot,0.5974,0.5287,0.6,mobilevitv2_100
+healthy,1.0,0.988,1.0,convnext_tiny
+mosaic_virus,0.8826,0.8444,0.8551,convnext_tiny
+pest_attack,0.7411,0.6783,0.7143,convnext_tiny
+rust,0.7665,0.7067,0.7658,convnext_tiny
+septoria_brown_spot,0.5636,0.5217,0.5138,convnext_tiny

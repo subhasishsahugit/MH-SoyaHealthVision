@@ -1,0 +1,265 @@
+{
+  "dataset": {
+    "name": "MH-SoyaHealthVision",
+    "doi": "10.17632/hkbgh5s3b7.1",
+    "usable_images": 5604,
+    "exact_duplicates_removed": 20
+  },
+  "protocol": {
+    "resolution": 320,
+    "epochs": 15,
+    "batch_size": 16,
+    "optimizer": "AdamW",
+    "warmup": 2,
+    "tasks": [
+      "leaf6",
+      "leaf4",
+      "uav4"
+    ]
+  },
+  "results_leaf6": [
+    {
+      "tag": "leaf6",
+      "task": "leaf",
+      "arch": "convnext_tiny",
+      "classes": 6,
+      "params_M": 27.824742,
+      "val_macro_f1": 0.7587964826691881,
+      "accuracy": 0.776173285198556,
+      "macro_f1": 0.7585232888431207,
+      "n_test": 554,
+      "train_s": 501.8,
+      "peak_GB": 2.288844108581543
+    },
+    {
+      "tag": "leaf6",
+      "task": "leaf",
+      "arch": "mobilevitv2_100",
+      "classes": 6,
+      "params_M": 4.391919,
+      "val_macro_f1": 0.7518563976099295,
+      "accuracy": 0.7581227436823105,
+      "macro_f1": 0.741498940316235,
+      "n_test": 554,
+      "train_s": 451.6,
+      "peak_GB": 2.137087345123291
+    },
+    {
+      "tag": "leaf6",
+      "task": "leaf",
+      "arch": "swin_t",
+      "classes": 6,
+      "params_M": 27.523968,
+      "val_macro_f1": 0.7449245595131334,
+      "accuracy": 0.7184115523465704,
+      "macro_f1": 0.7112997584206558,
+      "n_test": 554,
+      "train_s": 615.7,
+      "peak_GB": 2.689436912536621
+    }
+  ],
+  "results_leaf4": [
+    {
+      "tag": "leaf4",
+      "task": "leaf",
+      "arch": "convnext_tiny",
+      "classes": 4,
+      "params_M": 27.823204,
+      "val_macro_f1": 0.8529682124910526,
+      "accuracy": 0.8693790149892934,
+      "macro_f1": 0.8885757402724528,
+      "n_test": 467,
+      "train_s": 432.8,
+      "peak_GB": 2.286776542663574
+    },
+    {
+      "tag": "leaf4",
+      "task": "leaf",
+      "arch": "swin_t",
+      "classes": 4,
+      "params_M": 27.52243,
+      "val_macro_f1": 0.8671568627450981,
+      "accuracy": 0.8436830835117773,
+      "macro_f1": 0.8662525354969575,
+      "n_test": 467,
+      "train_s": 527.6,
+      "peak_GB": 2.689541816711426
+    },
+    {
+      "tag": "leaf4",
+      "task": "leaf",
+      "arch": "mobilevitv2_100",
+      "classes": 4,
+      "params_M": 4.390893,
+      "val_macro_f1": 0.8577848247717615,
+      "accuracy": 0.841541755888651,
+      "macro_f1": 0.8648936054503159,
+      "n_test": 467,
+      "train_s": 362.9,
+      "peak_GB": 2.1370720863342285
+    }
+  ],
+  "bootstrap_ci": [
+    {
+      "arch": "convnext_tiny",
+      "macro_f1": 0.7585232888431207,
+      "ci_lo": 0.7173715034343121,
+      "ci_hi": 0.7960611414530969,
+      "accuracy": 0.776173285198556,
+      "n_test": 554,
+      "ci_width": 0.07868963801878481
+    },
+    {
+      "arch": "mobilevitv2_100",
+      "macro_f1": 0.741498940316235,
+      "ci_lo": 0.7023926890244648,
+      "ci_hi": 0.7809312631629177,
+      "accuracy": 0.7581227436823105,
+      "n_test": 554,
+      "ci_width": 0.07853857413845289
+    },
+    {
+      "arch": "swin_t",
+      "macro_f1": 0.7112997584206558,
+      "ci_lo": 0.6713658454952033,
+      "ci_hi": 0.7485539747257678,
+      "accuracy": 0.7184115523465704,
+      "n_test": 554,
+      "ci_width": 0.0771881292305645
+    }
+  ],
+  "seed_variance": {
+    "convnext_tiny": {
+      "Seeds": 3,
+      "Mean Macro-F1": 74.17,
+      "SD": 1.69,
+      "min": 72.47,
+      "max": 75.85
+    },
+    "mobilevitv2_100": {
+      "Seeds": 3,
+      "Mean Macro-F1": 73.12,
+      "SD": 2.07,
+      "min": 70.73,
+      "max": 74.47
+    },
+    "swin_t": {
+      "Seeds": 3,
+      "Mean Macro-F1": 72.21,
+      "SD": 1.71,
+      "min": 71.13,
+      "max": 74.18
+    }
+  },
+  "edge_hardware": [
+    {
+      "arch": "convnext_tiny",
+      "params_M": 27.825,
+      "gflops_224": 4.467,
+      "ms_fp32_320": 6.89,
+      "ms_fp16_320": 6.64
+    },
+    {
+      "arch": "mobilevitv2_100",
+      "params_M": 4.392,
+      "gflops_224": 1.455,
+      "ms_fp32_320": 11.61,
+      "ms_fp16_320": 12.27
+    },
+    {
+      "arch": "swin_t",
+      "params_M": 27.524,
+      "gflops_224": 4.505,
+      "ms_fp32_320": 18.49,
+      "ms_fp16_320": 18.44
+    }
+  ],
+  "mcnemar_tests": [
+    {
+      "A": "convnext_tiny",
+      "B": "swin_t",
+      "macro_f1_A_minus_B": 0.0472,
+      "only_A_correct": 61,
+      "only_B_correct": 29,
+      "mcnemar_p": 0.001,
+      "significant_0.05": true
+    },
+    {
+      "A": "convnext_tiny",
+      "B": "mobilevitv2_100",
+      "macro_f1_A_minus_B": 0.017,
+      "only_A_correct": 42,
+      "only_B_correct": 32,
+      "mcnemar_p": 0.2954,
+      "significant_0.05": false
+    },
+    {
+      "A": "mobilevitv2_100",
+      "B": "swin_t",
+      "macro_f1_A_minus_B": 0.0302,
+      "only_A_correct": 58,
+      "only_B_correct": 36,
+      "mcnemar_p": 0.0298,
+      "significant_0.05": true
+    }
+  ],
+  "results_uav4": [
+    {
+      "tag": "uav4",
+      "task": "uav",
+      "arch": "convnext_tiny",
+      "classes": 4,
+      "params_M": 27.823204,
+      "val_macro_f1": 0.992663120461628,
+      "accuracy": 0.9876543209876544,
+      "macro_f1": 0.9899721295606582,
+      "n_test": 567,
+      "train_s": 490.2,
+      "peak_GB": 2.288302421569824,
+      "epochs": 15,
+      "seed": 42,
+      "warmup": 2,
+      "lr": 0.003,
+      "res": 320,
+      "batch": 16
+    },
+    {
+      "tag": "uav4",
+      "task": "uav",
+      "arch": "swin_t",
+      "classes": 4,
+      "params_M": 27.52243,
+      "val_macro_f1": 0.9912341230369008,
+      "accuracy": 0.9929453262786596,
+      "macro_f1": 0.994272085288154,
+      "n_test": 567,
+      "train_s": 598.2,
+      "peak_GB": 2.692691802978516,
+      "epochs": 15,
+      "seed": 42,
+      "warmup": 2,
+      "lr": 0.003,
+      "res": 320,
+      "batch": 16
+    },
+    {
+      "tag": "uav4",
+      "task": "uav",
+      "arch": "mobilevitv2_100",
+      "classes": 4,
+      "params_M": 4.390893,
+      "val_macro_f1": 0.9939069015561552,
+      "accuracy": 0.9947089947089948,
+      "macro_f1": 0.9957113200946218,
+      "n_test": 567,
+      "train_s": 417.3,
+      "peak_GB": 2.692691802978516,
+      "epochs": 15,
+      "seed": 42,
+      "warmup": 2,
+      "lr": 0.003,
+      "res": 320,
+      "batch": 16
+    }
+  ]
+}

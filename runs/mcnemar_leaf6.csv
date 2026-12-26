@@ -1,0 +1,4 @@
+A,B,macro_f1_A_minus_B,only_A_correct,only_B_correct,mcnemar_p,significant_0.05
+convnext_tiny,swin_t,0.0472,61,29,0.001,True
+convnext_tiny,mobilevitv2_100,0.017,42,32,0.2954,False
+mobilevitv2_100,swin_t,0.0302,58,36,0.0298,True

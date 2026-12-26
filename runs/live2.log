@@ -1,0 +1,145 @@
+
+########## LIVE MONITOR ATTACHED 2026-10-29 19:55:01 ##########
+  dHash 2000/5604
+  dHash 2500/5604
+  dHash 3000/5604
+  dHash 3500/5604
+  dHash 4000/5604
+  dHash 4500/5604
+  dHash 5000/5604
+  dHash 5500/5604
+[+] Near-duplicate clusters (>1 image): 71
+
+[+] Zero-leakage verification passed. Folds successfully established:
+split  test  train  val
+task                   
+leaf    554   1661  554
+uav     567   1701  567
+----- IDLE @ 19:58:15
+
+----- EXEC 6 @ 19:58:15: SHORT, QUALITY = 352, 92
+[*] Cache entries to generate: 0
+[+] Resize cache ready: 5604 cached files (0.47 GB)
+----- IDLE @ 19:58:15
+
+----- EXEC 7 @ 19:58:15: MEAN, STD = [0.485, 0.456, 0.406], [0.229, 0.224, 0.225]
+----- IDLE @ 19:58:15
+
+----- EXEC 8 @ 19:58:15: def train_model(arch, task="leaf", classes_keep=None, epochs=EPOCHS, warmup=2, lr=3e-3, res=IMGSZ, b
+----- IDLE @ 19:58:15
+
+----- EXEC 9 @ 19:58:15: RESULTS, PREDS = [], {}
+
+================================================================================
+     BENCHMARKING THREE ARCHITECTURES ON 6-CLASS LEAF TASK
+================================================================================
+[Reuse] leaf6/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+6-Class Foliar Benchmark Results (Held-Out Test Fold N=554):
+           arch  params_M  val_macro_f1  accuracy  macro_f1
+  convnext_tiny 27.824742      0.758796  0.776173  0.758523
+mobilevitv2_100  4.391919      0.751856  0.758123  0.741499
+         swin_t 27.523968      0.744925  0.718412  0.711300
+----- IDLE @ 19:58:15
+
+----- EXEC 10 @ 19:58:15: def bootstrap_macro_f1(y, p, n=2000, seed=SEED):
+
+95% Bootstrap Confidence Intervals (Macro-F1, 2000 Resamples):
+           arch  macro_f1    ci_lo    ci_hi  accuracy  n_test  ci_width
+  convnext_tiny  0.758523 0.717372 0.796061  0.776173     554  0.078690
+mobilevitv2_100  0.741499 0.702393 0.780931  0.758123     554  0.078539
+         swin_t  0.711300 0.671366 0.748554  0.718412     554  0.077188
+----- IDLE @ 19:58:23
+
+----- EXEC 11 @ 19:58:23: LEAF4 = ["healthy", "mosaic_virus", "rust", "pest_attack"]
+
+================================================================================
+     MATCHED 4-CLASS EXPERIMENT: ISOLATING THE COST OF DROPPED CLASSES
+================================================================================
+[Reuse] leaf4/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf4/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Direct Isolation of the Cost of Retaining Septoria & Frogeye:
+classes          4-class  6-class   delta
+arch                                     
+convnext_tiny     0.8886   0.7585 -0.1301
+mobilevitv2_100   0.8649   0.7415 -0.1234
+swin_t            0.8663   0.7113 -0.1550
+
+Conclusion: Retaining the two fine-grained spot classes costs a mean 0.14 Macro-F1 points (range 0.12-0.15) across the three architectures on identical folds.
+----- IDLE @ 19:58:23
+
+----- EXEC 12 @ 19:58:23: print("\n" + "="*80)
+
+================================================================================
+     THREE-SEED REPRODUCIBILITY STUDY (SEEDS 42, 43, 44)
+================================================================================
+[Reuse] leaf6_s42/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s42/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s43/mobilevitv2_100: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/convnext_tiny: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/swin_t: Checkpoint and test predictions verified on disk
+[Reuse] leaf6_s44/mobilevitv2_100: Checkpoint and test predictions verified on disk
+
+Empirical Seed Variance Table:
+                 Seeds  Mean Macro-F1    SD    min    max
+arch                                                     
+convnext_tiny        3          74.17  1.69  72.47  75.85
+mobilevitv2_100      3          73.12  2.07  70.73  74.47
+swin_t               3          72.21  1.71  71.13  74.18
+----- IDLE @ 19:58:23
+
+----- EXEC 13 @ 19:58:23: def latency_ms(model, size=320, half=False, iters=50, warmup=10):
+
+Measured Hardware Execution Cost on Host GPU:
+           arch  params_M  gflops_224  ms_fp32_320  ms_fp16_320
+  convnext_tiny    27.825       4.467         7.23         7.15
+mobilevitv2_100     4.392       1.455        11.82        12.89
+         swin_t    27.524       4.505        17.65        17.88
+----- IDLE @ 19:58:32
+
+----- EXEC 14 @ 19:58:32: print("\n" + "="*80)
+
+================================================================================
+     McNEMAR'S EXACT HYPOTHESIS TESTING (CORRECTED DISCORDANCE)
+================================================================================
+
+Per-Class F1 Performance Matrix:
+                     convnext_tiny  swin_t  mobilevitv2_100             best
+frog_eye_leaf_spot          0.5974  0.5287           0.6000  mobilevitv2_100
+healthy                     1.0000  0.9880           1.0000    convnext_tiny
+mosaic_virus                0.8826  0.8444           0.8551    convnext_tiny
+pest_attack                 0.7411  0.6783           0.7143    convnext_tiny
+rust                        0.7665  0.7067           0.7658    convnext_tiny
+septoria_brown_spot         0.5636  0.5217           0.5138    convnext_tiny
+
+Exact McNemar Tests on 554 Identical Test Samples:
+              A               B  macro_f1_A_minus_B  only_A_correct  only_B_correct  mcnemar_p  significant_0.05
+  convnext_tiny          swin_t              0.0472              61              29     0.0010              True
+  convnext_tiny mobilevitv2_100              0.0170              42              32     0.2954             False
+mobilevitv2_100          swin_t              0.0302              58              36     0.0298              True
+----- IDLE @ 19:58:32
+
+----- EXEC 15 @ 19:58:32: print("\n" + "="*80)
+
+================================================================================
+     SYNTHESIZING 300-DPI PUBLICATION FIGURES & CAPTIONS.md
+================================================================================
+  -> Generated: fig03_six_class_performance.png / fig03_six_class_performance.pdf
+  -> Generated: fig05_confusion_six_class_normalised.png / fig05_confusion_six_class_normalised.pdf
+  -> Generated: fig07_six_vs_four.png / fig07_six_vs_four.pdf
+  -> Generated: fig09_edge_cost.png / fig09_edge_cost.pdf
+
+================================================================================
+🎉 MASTER PUBLICATION BENCHMARK COMPLETE!
+• Output Figures : D:\MHsoy2\runs\figures\paper
+• Audit Report   : D:\MHsoy2\runs\report.json
+================================================================================
+----- IDLE @ 19:58:34
+----- IDLE @ 19:58:34

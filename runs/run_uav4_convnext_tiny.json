@@ -1,0 +1,19 @@
+{
+  "tag": "uav4_e15",
+  "task": "uav",
+  "arch": "convnext_tiny",
+  "classes": 4,
+  "params_M": 27.823204,
+  "val_macro_f1": 0.9926631204616279,
+  "accuracy": 0.9876543209876543,
+  "macro_f1": 0.9899721295606582,
+  "n_test": 567,
+  "train_s": 490.2,
+  "peak_GB": 2.288302421569824,
+  "epochs": 15,
+  "seed": 42,
+  "warmup": 2,
+  "lr": 0.003,
+  "res": 320,
+  "batch": 16
+}

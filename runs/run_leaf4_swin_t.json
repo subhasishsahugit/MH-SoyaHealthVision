@@ -1,0 +1,13 @@
+{
+  "tag": "leaf4",
+  "task": "leaf",
+  "arch": "swin_t",
+  "classes": 4,
+  "params_M": 27.52243,
+  "val_macro_f1": 0.8671568627450981,
+  "accuracy": 0.8436830835117773,
+  "macro_f1": 0.8662525354969575,
+  "n_test": 467,
+  "train_s": 527.6,
+  "peak_GB": 2.689541816711426
+}

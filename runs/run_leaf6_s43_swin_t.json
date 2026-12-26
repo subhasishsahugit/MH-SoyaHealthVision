@@ -1,0 +1,13 @@
+{
+  "tag": "leaf6_s43",
+  "task": "leaf",
+  "arch": "swin_t",
+  "classes": 6,
+  "params_M": 27.523968,
+  "val_macro_f1": 0.755732908268019,
+  "accuracy": 0.7310469314079422,
+  "macro_f1": 0.7130877508235999,
+  "n_test": 554,
+  "train_s": 584.0,
+  "peak_GB": 2.689436912536621
+}

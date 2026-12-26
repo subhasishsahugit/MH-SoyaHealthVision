@@ -1,0 +1,4 @@
+arch,params_M,gflops_224,ms_fp32_320,ms_fp16_320
+convnext_tiny,27.825,4.467,6.89,6.64
+mobilevitv2_100,4.392,1.455,11.61,12.27
+swin_t,27.524,4.505,18.49,18.44
